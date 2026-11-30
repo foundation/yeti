@@ -1,0 +1,38 @@
+{
+  "$schema": "../../../schema/manifest.schema.json",
+  "name": "notices",
+  "kind": "component",
+  "group": "Feedback",
+  "description": "A region in a corner of the screen, above the page, where messages that arrive on their own stack up: also called toasts or snackbars.",
+  "class": "notices",
+  "attributes": [
+    { "name": "data-placement", "type": "enum", "values": ["bottom", "top"], "default": "bottom", "description": "Which corner the region sits in: the bottom or the top, at the inline end, so the right in a left-to-right page. The stack runs newest last in both." }
+  ],
+  "classes": [],
+  "children": [
+    { "selector": "> .alert", "min": 0, "max": null, "description": "A message. The region is empty until one arrives." }
+  ],
+  "markers": [
+    { "name": "data-timeout", "type": "string", "on": "> .alert", "description": "Seconds before notify.js closes this notice" }
+  ],
+  "tokens": [
+    { "name": "--yeti-space-md", "public": true, "description": "The margin between the region and the edges of the screen." },
+    { "name": "--yeti-space-sm", "public": true, "description": "The gap between messages." },
+    { "name": "--yeti-width-xs", "public": true, "description": "The widest the region grows; it is always narrower than the screen by a margin each side." },
+    { "name": "--yeti-duration-fast", "public": true, "description": "How long a message takes to fade in." },
+    { "name": "--yeti-ease", "public": true, "description": "The curve of that fade." }
+  ],
+  "a11y": {
+    "requiredAttributes": ["aria-live", "aria-label | aria-labelledby"],
+    "keyboard": [],
+    "notes": "The region is the live region: aria-live=\"polite\", so each message added to it is announced when the reader pauses, and a name such as aria-label=\"Notifications\". It must be open before the first message arrives, which notify.js does on load. A message that must interrupt carries role=\"alert\". Escape does not close the region, and nothing in it takes focus on its own. While a modal dialog is open, a notice cannot be focused or clicked."
+  },
+  "js": null,
+  "support": {
+    "unguarded": ["popover", "@starting-style", "dvh unit"],
+    "guarded": []
+  },
+  "since": "7.0.0",
+  "example": "example.html",
+  "demo": { "height": "sm" }
+}

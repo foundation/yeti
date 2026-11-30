@@ -1,0 +1,61 @@
+/* Notices: the region in a corner where messages that arrive on their own
+   stack up, also called toasts or snackbars. The region is a manual popover,
+   so it sits in the top layer above the page and nothing closes it but
+   script; notify.js opens it on load. It draws nothing of its own: each
+   message is an .alert, and the region only places them. */
+@layer yeti.components {
+	.notices {
+		/* The user agent centers a popover with inset 0 and an auto margin,
+		   gives it a border, a canvas background and padding. The region is a
+		   transparent box pinned to a corner instead. */
+		position: fixed;
+		inset: auto;
+		inset-inline-end: var(--yeti-space-md);
+		inset-block-end: var(--yeti-space-md);
+		/* The base layer's flow rule gives a top margin to a child of body or
+		   main that follows another, which would push a top region off its
+		   corner. An auto margin outranks it, and against one auto inset in
+		   each axis an auto margin comes to nothing, as a drawer's does. */
+		margin: auto;
+		padding: 0;
+		border: 0;
+		background-color: transparent;
+		color: inherit;
+		/* The xs width, or the viewport less a margin each side on a narrow
+		   screen. The viewport, not 100%, since a fixed box's percentage would
+		   be the same thing said less plainly. */
+		inline-size: min(var(--yeti-width-xs), 100vw - 2 * var(--yeti-space-md));
+		/* Taller than the screen, the stack scrolls inside the margins. */
+		max-block-size: calc(100dvh - 2 * var(--yeti-space-md));
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		/* The box covers a corner of the page, so it passes every click
+		   through; only its messages take them. */
+		pointer-events: none;
+	}
+	.notices[data-placement="top"] {
+		inset-block-end: auto;
+		inset-block-start: var(--yeti-space-md);
+	}
+
+	/* Only an open region is laid out. A display set on .notices alone would
+	   outrank the user agent's display: none on a closed popover and show it. */
+	.notices:popover-open {
+		display: flex;
+		flex-direction: column;
+		gap: var(--yeti-space-sm);
+	}
+
+	/* Newest last, in both placements, so what is seen and the reading order
+	   agree. Each message takes clicks again and fades in when it arrives,
+	   over the fast duration, which reduced motion collapses. Nothing slides. */
+	.notices > * {
+		flex: none;
+		margin: 0;
+		pointer-events: auto;
+		transition: opacity var(--yeti-duration-fast) var(--yeti-ease);
+	}
+	@starting-style {
+		.notices > * { opacity: 0; }
+	}
+}

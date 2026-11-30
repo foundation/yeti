@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Notices fixture</title>
+	<link rel="stylesheet" href="../../../../src/yeti.css">
+	<style>#stage { inline-size: 100%; }</style>
+</head>
+<body>
+	<main>
+		<h1>Notices component</h1>
+		<div id="stage">
+			<p>The page behind the notices, which stays usable while they show.</p>
+			<button class="button" type="button" id="behind">A button behind the region</button>
+		</div>
+		<div class="notices" id="notices" popover="manual" aria-live="polite" aria-label="Notifications">
+			<div class="alert" id="first" data-variant="success">
+				<div>Saved.</div>
+				<button type="button" data-close aria-label="Dismiss">×</button>
+			</div>
+			<div class="alert" id="second">
+				<div>Link copied.</div>
+				<button type="button" data-close aria-label="Dismiss">×</button>
+			</div>
+		</div>
+		<div class="notices" id="top" popover="manual" aria-live="polite" aria-label="Notifications at the top" data-placement="top">
+			<div class="alert" id="top-first"><div>Upload started.</div></div>
+		</div>
+	</main>
+</body>
+</html>

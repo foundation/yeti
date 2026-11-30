@@ -57,6 +57,7 @@
 @import "components/subnav/subnav.css";
 @import "components/tabnav/tabnav.css";
 @import "components/alert/alert.css";
+@import "components/notices/notices.css";
 @import "components/progress/progress.css";
 @import "components/spinner/spinner.css";
 @import "components/accordion/accordion.css";
