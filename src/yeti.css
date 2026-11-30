@@ -51,6 +51,7 @@
 @import "components/nav/nav.css";
 @import "components/breadcrumbs/breadcrumbs.css";
 @import "components/pagination/pagination.css";
+@import "components/steps/steps.css";
 @import "components/toc/toc.css";
 @import "components/subnav/subnav.css";
 @import "components/tabnav/tabnav.css";

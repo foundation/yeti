@@ -1,0 +1,151 @@
+/* Steps: a process with a current position. aria-current="step" on one item
+   is the whole state: the items before it are drawn as done, the items after
+   it as upcoming, and with no current item every step is upcoming. Each item
+   has a numbered marker from a counter, a check once it is done, and a rail
+   joins the markers. The list is its own container: a column below
+   data-threshold (default sm, 24rem), a row at or above it. */
+@layer yeti.components {
+	.steps {
+		--_yeti-marker: calc(var(--_yeti-size-text) * 2);
+		--_yeti-rail: calc(var(--yeti-border-width) * 2);
+		container-type: inline-size;
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--yeti-space-md) var(--_yeti-size-space);
+		padding: 0;
+		list-style: none;
+		counter-reset: yeti-steps;
+		font-size: var(--_yeti-size-text);
+	}
+	.steps:not([data-variant]) { --_yeti-variant: var(--yeti-color-primary); --_yeti-variant-subtle: var(--yeti-color-primary-subtle); --_yeti-variant-soft: var(--yeti-color-primary-soft); --_yeti-variant-strong: var(--yeti-color-primary-strong); --_yeti-variant-text: var(--yeti-color-primary-text); --_yeti-on-variant: var(--yeti-on-primary); }
+	.steps:not([data-size]) { --_yeti-size-text: var(--yeti-text-md); --_yeti-size-space: var(--yeti-space-sm); }
+
+	/* An item, in a column: the marker at the start, the label beside it,
+	   its first line centred on the marker. */
+	.steps > li {
+		position: relative;
+		flex: 1 1 100%;
+		min-inline-size: 0;
+		min-block-size: var(--_yeti-marker);
+		margin: 0;
+		padding-block-start: max(0px, (var(--_yeti-marker) - 1lh) / 2);
+		padding-inline-start: calc(var(--_yeti-marker) + var(--_yeti-size-space));
+		overflow-wrap: break-word;
+		counter-increment: yeti-steps;
+	}
+
+	/* The marker. Its number and its check are decoration: the alternative
+	   text after the slash is empty, so neither joins the item's accessible
+	   name. An engine without that syntax drops the declaration and keeps
+	   the empty content before it, a silent marker drawn by its fill. */
+	.steps > li::before {
+		content: "";
+		content: counter(yeti-steps) / "";
+		position: absolute;
+		inset-block-start: 0;
+		inset-inline-start: 0;
+		display: grid;
+		place-items: center;
+		inline-size: var(--_yeti-marker);
+		block-size: var(--_yeti-marker);
+		border: var(--_yeti-rail) solid var(--yeti-color-border-strong);
+		border-radius: var(--yeti-radius-full);
+		color: var(--yeti-color-text-muted);
+		font-size: calc(var(--_yeti-size-text) * 0.875);
+		font-weight: var(--yeti-weight-strong);
+		font-variant-numeric: tabular-nums;
+		line-height: 1;
+	}
+
+	/* The rail, from the edge of one marker to the edge of the next: down
+	   the start edge in a column, across the gap below the item. The last
+	   item has none. */
+	.steps > li:not(:last-child)::after {
+		content: "";
+		position: absolute;
+		inset-block: var(--_yeti-marker) calc(-1 * var(--yeti-space-md));
+		inset-inline: calc((var(--_yeti-marker) - var(--_yeti-rail)) / 2) auto;
+		inline-size: var(--_yeti-rail);
+		background-color: var(--yeti-color-border);
+	}
+
+	/* Upcoming: every item that is neither current nor before it. */
+	.steps > li:not([aria-current="step"], :has(~ [aria-current="step"])) { color: var(--yeti-color-text-muted); }
+	.steps > li[aria-current="step"] { font-weight: var(--yeti-weight-strong); }
+
+	/* Done and current: the marker filled with the variant. A done marker
+	   shows a check instead of its number, and the rail after it takes the
+	   variant too. */
+	.steps > li:is([aria-current="step"], :has(~ [aria-current="step"]))::before {
+		border-color: var(--_yeti-variant);
+		background-color: var(--_yeti-variant);
+		color: var(--_yeti-on-variant);
+	}
+	.steps > li:has(~ [aria-current="step"])::before {
+		content: "";
+		content: "\2713" / "";
+	}
+	.steps > li:has(~ [aria-current="step"])::after { background-color: var(--_yeti-variant); }
+
+	/* Forced colors: the system would replace the fills, so done and current
+	   markers take the highlight, and the rail, drawn only by a background,
+	   keeps its drawing in the text color. Only the marker and the rail opt
+	   out of the system's adjusting. */
+	@media (forced-colors: active) {
+		.steps > li:is([aria-current="step"], :has(~ [aria-current="step"]))::before {
+			forced-color-adjust: none;
+			border-color: Highlight;
+			background-color: Highlight;
+			color: HighlightText;
+		}
+		.steps > li:not(:last-child)::after {
+			forced-color-adjust: none;
+			background-color: CanvasText;
+		}
+	}
+
+	/* A row, at or above the threshold: the items share the width, each
+	   label under its marker, the rail across to the next marker.
+	   Thresholds are the width tokens' defaults, literal because a container
+	   condition cannot read a token; sm (24rem) is the default. */
+	@container (inline-size >= 8rem) {
+		/* 3xs (8rem) */
+		.steps[data-threshold="3xs"] > li { flex-basis: 0%; padding-block-start: calc(var(--_yeti-marker) + var(--yeti-space-xs)); padding-inline-start: 0; }
+		.steps[data-threshold="3xs"] > li:not(:last-child)::after { inset-block: calc((var(--_yeti-marker) - var(--_yeti-rail)) / 2) auto; inset-inline: var(--_yeti-marker) calc(-1 * var(--_yeti-size-space)); inline-size: auto; block-size: var(--_yeti-rail); }
+	}
+	@container (inline-size >= 12rem) {
+		/* 2xs (12rem) */
+		.steps[data-threshold="2xs"] > li { flex-basis: 0%; padding-block-start: calc(var(--_yeti-marker) + var(--yeti-space-xs)); padding-inline-start: 0; }
+		.steps[data-threshold="2xs"] > li:not(:last-child)::after { inset-block: calc((var(--_yeti-marker) - var(--_yeti-rail)) / 2) auto; inset-inline: var(--_yeti-marker) calc(-1 * var(--_yeti-size-space)); inline-size: auto; block-size: var(--_yeti-rail); }
+	}
+	@container (inline-size >= 16rem) {
+		/* xs (16rem) */
+		.steps[data-threshold="xs"] > li { flex-basis: 0%; padding-block-start: calc(var(--_yeti-marker) + var(--yeti-space-xs)); padding-inline-start: 0; }
+		.steps[data-threshold="xs"] > li:not(:last-child)::after { inset-block: calc((var(--_yeti-marker) - var(--_yeti-rail)) / 2) auto; inset-inline: var(--_yeti-marker) calc(-1 * var(--_yeti-size-space)); inline-size: auto; block-size: var(--_yeti-rail); }
+	}
+	@container (inline-size >= 24rem) {
+		/* sm (24rem), the default */
+		.steps:is(:not([data-threshold]), [data-threshold="sm"]) > li { flex-basis: 0%; padding-block-start: calc(var(--_yeti-marker) + var(--yeti-space-xs)); padding-inline-start: 0; }
+		.steps:is(:not([data-threshold]), [data-threshold="sm"]) > li:not(:last-child)::after { inset-block: calc((var(--_yeti-marker) - var(--_yeti-rail)) / 2) auto; inset-inline: var(--_yeti-marker) calc(-1 * var(--_yeti-size-space)); inline-size: auto; block-size: var(--_yeti-rail); }
+	}
+	@container (inline-size >= 32rem) {
+		/* md (32rem) */
+		.steps[data-threshold="md"] > li { flex-basis: 0%; padding-block-start: calc(var(--_yeti-marker) + var(--yeti-space-xs)); padding-inline-start: 0; }
+		.steps[data-threshold="md"] > li:not(:last-child)::after { inset-block: calc((var(--_yeti-marker) - var(--_yeti-rail)) / 2) auto; inset-inline: var(--_yeti-marker) calc(-1 * var(--_yeti-size-space)); inline-size: auto; block-size: var(--_yeti-rail); }
+	}
+	@container (inline-size >= 48rem) {
+		/* lg (48rem) */
+		.steps[data-threshold="lg"] > li { flex-basis: 0%; padding-block-start: calc(var(--_yeti-marker) + var(--yeti-space-xs)); padding-inline-start: 0; }
+		.steps[data-threshold="lg"] > li:not(:last-child)::after { inset-block: calc((var(--_yeti-marker) - var(--_yeti-rail)) / 2) auto; inset-inline: var(--_yeti-marker) calc(-1 * var(--_yeti-size-space)); inline-size: auto; block-size: var(--_yeti-rail); }
+	}
+	@container (inline-size >= 64rem) {
+		/* xl (64rem) */
+		.steps[data-threshold="xl"] > li { flex-basis: 0%; padding-block-start: calc(var(--_yeti-marker) + var(--yeti-space-xs)); padding-inline-start: 0; }
+		.steps[data-threshold="xl"] > li:not(:last-child)::after { inset-block: calc((var(--_yeti-marker) - var(--_yeti-rail)) / 2) auto; inset-inline: var(--_yeti-marker) calc(-1 * var(--_yeti-size-space)); inline-size: auto; block-size: var(--_yeti-rail); }
+	}
+	@container (inline-size >= 80rem) {
+		/* 2xl (80rem) */
+		.steps[data-threshold="2xl"] > li { flex-basis: 0%; padding-block-start: calc(var(--_yeti-marker) + var(--yeti-space-xs)); padding-inline-start: 0; }
+		.steps[data-threshold="2xl"] > li:not(:last-child)::after { inset-block: calc((var(--_yeti-marker) - var(--_yeti-rail)) / 2) auto; inset-inline: var(--_yeti-marker) calc(-1 * var(--_yeti-size-space)); inline-size: auto; block-size: var(--_yeti-rail); }
+	}
+}

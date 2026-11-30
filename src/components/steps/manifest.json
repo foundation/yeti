@@ -1,0 +1,51 @@
+{
+  "$schema": "../../../schema/manifest.schema.json",
+  "name": "steps",
+  "kind": "component",
+  "group": "Navigation",
+  "description": "A process with a current step: numbered markers joined by a rail, the steps before aria-current=\"step\" drawn as done and the steps after it as upcoming, in a row when the list is wide and a column when it is narrow.",
+  "class": "steps",
+  "attributes": [
+    { "name": "data-variant", "type": "enum", "vocabulary": "variant", "default": "primary", "description": "The hue of the done and current markers and of the rail between done steps." },
+    { "name": "data-size", "type": "enum", "vocabulary": "size-control", "default": "md", "description": "The text step; the markers scale with it." },
+    { "name": "data-threshold", "type": "enum", "vocabulary": "width", "default": "sm", "description": "The list's own width at or above which the steps sit in a row; below it they stack in a column." }
+  ],
+  "classes": [],
+  "children": [
+    { "selector": "> li", "min": 2, "max": null, "description": "One step: its label as text, or a link to a done step. The current step carries aria-current=\"step\"." }
+  ],
+  "tokens": [
+    { "name": "--yeti-color-primary", "public": true, "description": "The default variant's color, when data-variant is absent." },
+    { "name": "--yeti-color-primary-subtle", "public": true, "description": "The default variant's tint." },
+    { "name": "--yeti-color-primary-soft", "public": true, "description": "The default variant's soft stop." },
+    { "name": "--yeti-color-primary-strong", "public": true, "description": "The default variant's strong stop." },
+    { "name": "--yeti-color-primary-text", "public": true, "description": "The default variant's text color." },
+    { "name": "--yeti-on-primary", "public": true, "description": "The number or check on the default variant's fill." },
+    { "name": "--yeti-text-md", "public": true, "description": "Text size when data-size is absent; the markers are twice it." },
+    { "name": "--yeti-space-sm", "public": true, "description": "The space step when data-size is absent: the gap between steps in a row and between a marker and its label in a column." },
+    { "name": "--yeti-space-md", "public": true, "description": "Gap between steps in a column." },
+    { "name": "--yeti-space-xs", "public": true, "description": "Space between a marker and its label in a row." },
+    { "name": "--yeti-border-width", "public": true, "description": "Half the width of a marker's outline and of the rail." },
+    { "name": "--yeti-color-border-strong", "public": true, "description": "Outline of an upcoming marker." },
+    { "name": "--yeti-color-border", "public": true, "description": "The rail after the current step." },
+    { "name": "--yeti-color-text-muted", "public": true, "description": "Label and number of an upcoming step." },
+    { "name": "--yeti-radius-full", "public": true, "description": "Corner of a marker; a theme that zeroes it gets square markers." },
+    { "name": "--yeti-weight-strong", "public": true, "description": "Weight of a marker's number and of the current step's label." },
+    { "name": "--_yeti-marker", "public": false },
+    { "name": "--_yeti-rail", "public": false },
+    { "name": "--_yeti-variant", "public": false },
+    { "name": "--_yeti-variant-subtle", "public": false },
+    { "name": "--_yeti-variant-soft", "public": false },
+    { "name": "--_yeti-variant-strong", "public": false },
+    { "name": "--_yeti-variant-text", "public": false },
+    { "name": "--_yeti-on-variant", "public": false },
+    { "name": "--_yeti-size-text", "public": false },
+    { "name": "--_yeti-size-space", "public": false }
+  ],
+  "a11y": { "requiredAttributes": ["role"], "keyboard": [], "notes": "Put role=\"list\" on the ol, since WebKit stops announcing a list whose markers are gone, and an aria-label naming the process where the page does not already. The current step carries aria-current=\"step\", which is announced; it is also what the drawing follows. The numbers and checks are decoration with empty alternative text, so they never join a step's name. Where a visitor must also hear which steps are finished, add visually hidden text such as \"completed\" with the visually-hidden utility." },
+  "js": null,
+  "support": { "unguarded": ["container size queries", ":has()", "alternative text on generated content", "lh unit", "logical properties"], "guarded": [] },
+  "since": "7.0.0",
+  "example": "example.html",
+  "demo": { "height": "sm" }
+}

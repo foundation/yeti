@@ -670,6 +670,7 @@ const CONTAINER_TESTS = [
 	['.nav', (el) => has(el, 'nav')],
 	['.pagination', (el) => has(el, 'pagination')],
 	['.timeline', (el) => has(el, 'timeline')],
+	['.steps', (el) => has(el, 'steps')],
 	['.demo > [data-preview]', (el) => attributes(el).has('data-preview') && Boolean(el.parentNode?.tagName) && has(el.parentNode, 'demo')],
 	['.grid[data-fold]:not([data-tracks])', (el) => has(el, 'grid') && attributes(el).has('data-fold') && !attributes(el).has('data-tracks')],
 	['.grid[data-tracks]', (el) => has(el, 'grid') && attributes(el).has('data-tracks')],

@@ -254,6 +254,18 @@ test.describe('forced colors: states and edges', () => {
 		expect(await style(page, '#single', 'background-color', '::before')).toBe(text);
 		expect(await style(page, '#s1', 'background-color', '::before')).toBe(text);
 	});
+
+	test('steps keep done and current in forced colors', async ({ page }) => {
+		await open(page, 'steps');
+		const highlight = await systemColor(page, 'Highlight');
+		const highlightText = await systemColor(page, 'HighlightText');
+		for (const id of ['#s1', '#s2']) {
+			expect(await style(page, id, 'background-color', '::before'), id).toBe(highlight);
+			expect(await style(page, id, 'color', '::before'), id).toBe(highlightText);
+		}
+		expect(await style(page, '#s3', 'background-color', '::before')).not.toBe(highlight);
+		expect(await style(page, '#s1', 'background-color', '::after')).toBe(await systemColor(page, 'CanvasText'));
+	});
 });
 
 // More contrast: the three borders step up when the visitor asks for it.

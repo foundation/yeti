@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Steps fixture</title>
+	<link rel="stylesheet" href="../../../../src/yeti.css">
+	<style>#stage { inline-size: 100%; }</style>
+</head>
+<body>
+	<main>
+		<h1>Steps component</h1>
+		<div id="stage" class="stack">
+			<ol class="steps" role="list" id="second" aria-label="Checkout, current second">
+				<li id="s1"><a href="#" id="s1-link" data-contrast>Cart</a></li>
+				<li id="s2" aria-current="step" data-contrast>Delivery</li>
+				<li id="s3" data-contrast>Payment</li>
+			</ol>
+			<ol class="steps" role="list" id="first" aria-label="Checkout, current first">
+				<li id="f1" aria-current="step">Cart</li>
+				<li id="f2">Delivery</li>
+				<li id="f3">Payment</li>
+			</ol>
+			<ol class="steps" role="list" id="last" aria-label="Checkout, current last">
+				<li id="l1">Cart</li>
+				<li id="l2">Delivery</li>
+				<li id="l3" aria-current="step">Payment</li>
+			</ol>
+			<ol class="steps" role="list" id="none" aria-label="Checkout, not started">
+				<li id="n1">Cart</li>
+				<li id="n2">Delivery</li>
+				<li id="n3">Payment</li>
+			</ol>
+			<div dir="rtl">
+				<ol class="steps" role="list" id="rtl" aria-label="Checkout, right to left">
+					<li id="r1">Cart</li>
+					<li id="r2" aria-current="step">Delivery</li>
+					<li id="r3">Payment</li>
+				</ol>
+			</div>
+			<ol class="steps" role="list" id="lg" data-threshold="lg" aria-label="Checkout, large threshold">
+				<li id="g1">Cart</li>
+				<li id="g2" aria-current="step">Delivery</li>
+				<li id="g3">Payment</li>
+			</ol>
+			<ol class="steps" role="list" id="variant" data-variant="success" data-size="lg" aria-label="Checkout, success variant">
+				<li id="v1">Cart</li>
+				<li id="v2" aria-current="step">Delivery</li>
+				<li id="v3">Payment</li>
+			</ol>
+		</div>
+	</main>
+</body>
+</html>
