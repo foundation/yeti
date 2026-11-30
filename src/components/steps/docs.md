@@ -19,7 +19,7 @@ Each step has a numbered marker. A done marker shows a check instead of its numb
 
 A step holds text or a link. A link on a done step lets the visitor go back to it.
 
-The list is a row when it is wide enough and a column below that, by its own width, not the screen's. `data-threshold` sets the switch and defaults to `sm`. In a column, each label sits beside its marker. The demo below switches at `lg`: drag its frame narrower and the steps stack.
+The list is a row when it is wide enough and a column below that, by its own width, not the screen's. `data-threshold` sets the switch and defaults to `sm`. With more than four steps, or with long labels, raise `data-threshold`, so the row does not squeeze its labels. In a column, each label sits beside its marker. The demo below switches at `lg`: drag its frame narrower and the steps stack.
 
 ```html demo sm
 <ol class="steps" role="list" aria-label="Account setup" data-threshold="lg" data-variant="success">

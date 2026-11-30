@@ -27,7 +27,7 @@
     { "name": "--yeti-space-xs", "public": true, "description": "Space between a marker and its label in a row." },
     { "name": "--yeti-border-width", "public": true, "description": "Half the width of a marker's outline and of the rail." },
     { "name": "--yeti-color-border-strong", "public": true, "description": "Outline of an upcoming marker." },
-    { "name": "--yeti-color-border", "public": true, "description": "The rail after the current step." },
+    { "name": "--yeti-color-border", "public": true, "description": "The rail from the current step on." },
     { "name": "--yeti-color-text-muted", "public": true, "description": "Label and number of an upcoming step." },
     { "name": "--yeti-radius-full", "public": true, "description": "Corner of a marker; a theme that zeroes it gets square markers." },
     { "name": "--yeti-weight-strong", "public": true, "description": "Weight of a marker's number and of the current step's label." },
