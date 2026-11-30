@@ -245,6 +245,7 @@ Opening on hover changes none of that. The module never touches focus, ARIA, or 
 
 | Token | Description |
 | --- | --- |
+| `--yeti-border-width` | Width of the edge the panel keeps in forced colors. |
 | `--yeti-color-primary-text` | The color of the current page's link and of each parent above it, when no variant scope is set. |
 | `--yeti-weight-strong` | The weight of the current page's link in a panel, and of a grouped panel's headings. |
 | `--yeti-dropdown-surface` | Background of the panel. |

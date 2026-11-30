@@ -1286,7 +1286,7 @@ module: alert.js (optional)
 
 ### When to use it
 
-Something the reader should know now: the form was saved, the trial ends on Friday, the address did not validate. One message, one hue, in the flow of the page where it applies. For a message that arrives and leaves on its own, wait; that is not this.
+Something the reader should know now: the form was saved, the trial ends on Friday, the address did not validate. One message, one hue, in the flow of the page where it applies. For a message that arrives and leaves on its own, put the alert in a `notices` region.
 
 ### How it works
 
@@ -1330,6 +1330,83 @@ Tokens:
 Accessibility contract:
 - Enter / Space: On the close button, removes the alert.
 Use role="status" for the usual notice, which is announced politely, and role="alert" only for something urgent, which interrupts. Content present at page load is not announced by either role; the roles matter for alerts inserted later. Meaning carried by the color must also be in the words. The close button needs a name. Without the module the button does nothing, so leave it out on pages that do not load alert.js.
+
+## avatar (component, class="avatar")
+
+A person's picture, or their initials, in a square box at a control's height.
+
+Attributes:
+- data-variant: primary (default) | secondary | success | warning | alert | danger | neutral | black | white — Which hue tints the initials.
+- data-size: sm | md (default) | lg — The control height the avatar matches, so it lines up with a button or a field of the same size.
+
+### When to use it
+
+A person's picture, or their initials when there is no picture: beside a comment, in a list of people, in a header's account menu.
+
+### How it works
+
+A square box as tall as a control, with a round corner by default. It uses the button's height formula, so an avatar and a button of the same `data-size` line up in a row. A picture inside it fills the box and is cropped, not stretched.
+
+```html demo sm
+<p>
+	<span class="avatar"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%23789'/%3E%3C/svg%3E" alt="Ana Ruiz"></span>
+	<span class="avatar" role="img" aria-label="Joe Workman">JW</span>
+</p>
+```
+
+Initials sit one step smaller than the size's text, in strong weight, on the variant's tint with the variant's text color, as a medium badge is. Keep them to two or three letters.
+
+```html demo sm
+<p>
+	<span class="avatar" data-size="sm" role="img" aria-label="Ana Ruiz">AR</span>
+	<span class="avatar" role="img" aria-label="Joe Workman">JW</span>
+	<span class="avatar" data-size="lg" data-variant="secondary" role="img" aria-label="Sam Lee">SL</span>
+</p>
+```
+
+`--yeti-avatar-radius` sets the corner. It starts as `--yeti-radius-full`, so a theme that zeroes the full radius gets square avatars with no change. Set the token for a rounded square.
+
+### An account menu
+
+An avatar beside a word in a trigger. The name is visible, so the avatar is decoration. Inside a button the avatar sizes to the line of text, not the control, so the button is as tall as one without it.
+
+```html demo
+<div class="dropdown">
+	<button class="button" type="button" popovertarget="avatar-menu" data-emphasis="low">
+		<span class="avatar" aria-hidden="true">JW</span>
+		Account
+	</button>
+	<ul id="avatar-menu" popover role="list">
+		<li><a href="#">Profile</a></li>
+		<li><button type="button">Sign out</button></li>
+	</ul>
+</div>
+```
+
+### Accessibility
+
+A picture's `alt` is the person's name. Initials need `role="img"` and an `aria-label` with the name, or a screen reader spells out the letters. Next to the visible name an avatar is decoration: use `alt=""`, or `aria-hidden="true"` on initials. Initials meet AA in both schemes. In forced colors the avatar gets a border in the text color, so it stays a shape.
+
+Children:
+- > img: at least 0, at most 1. The picture; it fills the box.
+
+Tokens:
+- --yeti-avatar-radius — Corner radius; full makes a circle.
+- --yeti-control-size — The control height an avatar of the default size matches.
+- --yeti-weight-strong — Weight of initials.
+- --yeti-border-width — Border width, drawn in forced colors.
+- --yeti-color-primary — The default variant's color, when data-variant is absent.
+- --yeti-color-primary-subtle — The default variant's tint.
+- --yeti-color-primary-soft — The default variant's soft stop.
+- --yeti-color-primary-strong — The default variant's strong stop.
+- --yeti-color-primary-text — The default variant's text color.
+- --yeti-on-primary — Text on the default variant's color.
+- --yeti-text-md — Text size when data-size is absent.
+- --yeti-space-sm — The space step when data-size is absent.
+- --yeti-leading-tight — The button's line height, which an avatar inside a button keeps as its own line.
+
+Accessibility contract:
+A picture's alt is the person's name. Initials need role="img" and an aria-label with the name, or a screen reader spells out the letters. Beside the visible name an avatar is decoration: alt="", or aria-hidden="true" on initials.
 
 ## badge (component, class="badge")
 
@@ -1437,8 +1514,8 @@ Attributes:
 - data-variant: primary (default) | secondary | success | warning | alert | danger | neutral | black | white — Which hue's ladder the button uses.
 - data-emphasis: high (default) | medium | low — How loud: high is a solid fill, medium an outline, low text alone.
 - data-size: sm | md (default) | lg — Scales the text and the padding together.
-- data-action: copy | share — Read by the module: what a click does. copy puts the text of the element data-target names on the clipboard. share opens the browser's share sheet for the page, or for the link data-target names, and copies the link where the browser has no share sheet.
-- data-target (string) — Read by the module: the id of the element the action works on. For copy, the element whose text is copied, or whose value when it is a form field. For share, a link to share in place of the page.
+- data-action: copy | notify | share — Read by a module: what a click does. copy puts the text of the element data-target names on the clipboard. share opens the browser's share sheet for the page, or for the link data-target names, and copies the link where the browser has no share sheet. Both are button.js. notify is notify.js, from the notices component: it puts a copy of the template data-target names in the page's notices region.
+- data-target (string) — Read by the module: the id of the element the action works on. For copy, the element whose text is copied, or whose value when it is a form field. For share, a link to share in place of the page. For notify, the id of a `template`.
 - data-done (string) — Read by the module: the label the button shows for two seconds once something is on the clipboard, in your own words.
 
 module: button.js (optional)
@@ -1486,7 +1563,7 @@ A link that is a button, `<a class="button">`, is drawn as a button and never un
 
 ### Buttons that copy and share
 
-`data-action` makes a button do one thing that the browser keeps for script. It takes `copy` or `share`. Both need the optional module `button.js`. Without the module such a button does nothing at all, so on a page that does not load it, leave the button out, or add it with the script that loads the module.
+`data-action` makes a button do one thing that the browser keeps for script. It takes `copy` or `share`. Both need the optional module `button.js`. A third value, `notify`, raises a notice; it belongs to `notify.js`, and the [notices](notices.md) page covers it. Without the module such a button does nothing at all, so on a page that does not load it, leave the button out, or add it with the script that loads the module.
 
 ```html
 <pre id="install"><code>npm install @foundation/yeti</code></pre>
@@ -1934,6 +2011,7 @@ Children:
 - > button[data-close]: at least 0, at most 1. A close button in the top end corner. Give it commandfor naming the dialog, command="close", and an aria-label; it closes the dialog with no script.
 
 Tokens:
+- --yeti-border-width — Width of the edge the dialog keeps in forced colors.
 - --yeti-dialog-surface — Background of the dialog.
 - --yeti-dialog-radius — Corner of the dialog.
 - --yeti-dialog-padding — Padding inside.
@@ -2126,6 +2204,7 @@ Children:
 - > [popover]: at least 1, at most 1. The panel: usually ordinary links and buttons, but it takes any content.
 
 Tokens:
+- --yeti-border-width — Width of the edge the panel keeps in forced colors.
 - --yeti-color-primary-text — The color of the current page's link and of each parent above it, when no variant scope is set.
 - --yeti-weight-strong — The weight of the current page's link in a panel, and of a grouped panel's headings.
 - --yeti-dropdown-surface — Background of the panel.
@@ -2542,6 +2621,125 @@ Required: aria-label | aria-labelledby
 - Escape: Closes the open list and returns focus to the toggle.
 Give the nav an aria-label, since a page often has more than one. The toggle needs a name (aria-label or visible text); the browser sets its expanded state. Mark the current page's link with aria-current="page". Put role="list" on the ul, because the reset only removes list markers where that role says the list is decorative. With data-panel="screen" there is no outside to click, so include the close item. With data-panel="bar" every link keeps a visible label beside its icon, and the icon is decoration: aria-hidden on an svg, an empty alt on an img. A split parent's toggle has no text, so give it an aria-label that names its pages. Never write aria-expanded: the browser reports a popover's state, and nav.js sets the attribute on each group's button only while the open panel shows it. The More item's button needs a name, from its visible text, in the page's language. When a link with focus moves into More's closed panel, nav.js puts focus on the More button.
 
+## notices (component, class="notices")
+
+A region in a corner of the screen, above the page, where messages that arrive on their own stack up: also called toasts or snackbars.
+
+Attributes:
+- data-placement: bottom (default) | top — Which corner the region sits in: the bottom or the top, at the inline end, so the right in a left-to-right page. The stack runs newest last in both.
+
+On children:
+- data-timeout on > .alert (string) — Seconds before notify.js closes this notice. The count pauses while the pointer is over it, focus is in it or the page is hidden, and a notice holding a control ignores it.
+
+module: notify.js (optional)
+- event yeti:notify — Dispatched on a notice once it is in the region.
+- event yeti:close — Dispatched on a timed notice after its fade and before it is removed, while it is still in the page, as alert.js does for a close by hand.
+
+### When to use it
+
+Feedback on something that just happened: "Saved", "Link copied", "Upload failed". The page stays usable while a notice shows. For a message that belongs in the flow of the page, next to the thing it is about, use an `alert` on its own.
+
+### How it works
+
+One region per page, written into the page by you, usually at the end of `body`. It carries `popover="manual"`, so it sits in the top layer above everything else, and neither Escape nor a click outside closes it. Each message in it is an ordinary `alert`.
+
+```html demo sm
+<div class="notices" popover="manual" aria-live="polite" aria-label="Notifications">
+	<div class="alert" data-variant="success">
+		<div><strong>Saved.</strong> Your changes are live.</div>
+		<button type="button" data-close aria-label="Dismiss">×</button>
+	</div>
+</div>
+```
+
+The region is fixed at the bottom inline end of the screen, a medium space from the edges: the bottom right in a left-to-right page, the bottom left in a right-to-left one. `data-placement="top"` moves it to the top inline end. Those are its only two values; the inline end is the only side.
+
+```html
+<div class="notices" popover="manual" aria-live="polite" aria-label="Notifications" data-placement="top"></div>
+```
+
+Its width is the `xs` width, or the screen less a margin each side when that is narrower. Messages stack in a column in source order, newest last, with a small gap between them. At the bottom the newest sits nearest the edge; at the top the stack grows downward and the newest is at its foot. The region itself takes no clicks, so the page under its empty corner still works; only the messages do. A stack taller than the screen scrolls.
+
+A message fades in over the fast duration when it arrives, which reduced motion collapses. Nothing slides. The close button is the alert's own `data-close`, which `alert.js` wires up, so a page with notices that can be closed loads `alert.js`.
+
+`notify.js` opens the region on load. A notice already in the region when the page loads, such as a "Saved" after a redirect, shows in the top layer once the module runs. The module dispatches `yeti:notify` on it as soon as it runs, so a listener added by a later script misses it. A screen reader does not announce it either, since it is there before the region opens.
+
+### Loading the modules
+
+A page with notices loads two modules. `notify.js` opens the region, raises notices and closes timed ones. `alert.js` closes a notice when its close button is clicked. `yeti.js` holds both.
+
+Both are optional. Without `notify.js` a region that holds notices when the page loads still shows them, in the same corner, but not in the top layer, so something on the page placed above it can cover it. An empty region shows nothing. Nothing raises a notice from a button, `data-timeout` is ignored, and no `yeti:notify` is dispatched. With `alert.js` loaded, the close button still works.
+
+```html
+<script type="module" src="…/js/alert.js"></script>
+<script type="module" src="…/js/notify.js"></script>
+```
+
+### Raising a notice from a button
+
+Give a button `data-action="notify"` and a `data-target` that names a `template`. A click puts a copy of what the template holds at the end of the region. Each click adds one, so three quick clicks raise three notices. A `data-target` that names no template does nothing, and so does a click on a page with no region.
+
+```html demo sm
+<button class="button" type="button" data-action="notify" data-target="saved">Save</button>
+<template id="saved">
+	<div class="alert" data-variant="success" data-timeout="6">
+		<div><strong>Saved.</strong> Your changes are live.</div>
+		<button type="button" data-close aria-label="Dismiss">×</button>
+	</div>
+</template>
+
+<div class="notices" popover="manual" aria-live="polite" aria-label="Notifications"></div>
+```
+
+The `notify` action belongs to `notify.js`. `button.js` ignores actions it does not know, so a page can load both.
+
+### Raising a notice from script
+
+Append an `.alert` to the region. The module sees it arrive and treats it as one from a button: it reports it and starts its timer.
+
+```js
+const region = document.querySelector('.notices');
+region.append(document.getElementById('saved').content.cloneNode(true));
+```
+
+A stack taller than the screen scrolls. When a notice arrives the region scrolls to its end, so the newest notice is in view.
+
+### Closing on its own
+
+`data-timeout` on the alert closes it after that many seconds. `data-timeout="6"` is six seconds. Fractions such as `7.5` work too. Give a notice at least five seconds, and more when it has more to read. When the time is up the notice fades over the fast duration and is removed, as a click on its close button does. Without `data-timeout`, or with a value that is not a positive number, a notice stays until it is closed.
+
+The count pauses, and picks up where it left off:
+
+- while the pointer is over the notice,
+- while focus is inside it,
+- while the page is hidden, such as in a background tab.
+
+A notice that holds a control ignores `data-timeout`. A control is a link, a field, anything with a `tabindex`, or any button other than the close button. It must not vanish while someone reaches for it. Give such a notice a close button.
+
+### Accessibility
+
+The region is the live region. Give it `aria-live="polite"`, so each message added to it is announced when the reader pauses, and a name, such as `aria-label="Notifications"`. It must be open before the first message arrives, or the live region is not there to hear it. Most notices need no role of their own. A message that must interrupt whatever the reader is doing, such as a failed payment or a lost connection, carries `role="alert"`. Say what happened in the words; the hue is decoration.
+
+### Limits
+
+- While a modal dialog is open, everything outside it is inert, so a notice cannot be focused or clicked. Feedback for something inside a dialog belongs in the dialog.
+- A dropdown or popover opened after the region sits above it in the top layer, so it can cover a notice in the same corner.
+- Without `notify.js` only the notices written into the page show, outside the top layer, and none closes on its own.
+
+Children:
+- > .alert: at least 0. A message. The region is empty until one arrives.
+
+Tokens:
+- --yeti-space-md — The margin between the region and the edges of the screen.
+- --yeti-space-sm — The gap between messages.
+- --yeti-width-xs — The widest the region grows; it is always narrower than the screen by a margin each side.
+- --yeti-duration-fast — How long a message takes to fade in.
+- --yeti-ease — The curve of that fade.
+
+Accessibility contract:
+Required: aria-live, aria-label | aria-labelledby
+The region is the live region: aria-live="polite", so each message added to it is announced when the reader pauses, and a name such as aria-label="Notifications". It must be open before the first message arrives, which notify.js does on load. A message that must interrupt carries role="alert". Escape does not close the region, and nothing in it takes focus on its own. While a modal dialog is open, a notice cannot be focused or clicked.
+
 ## pagination (component, class="pagination")
 
 Links to the pages of a long list, each a square target, the current one filled, shrinking to Previous, the current page, and Next when it is narrow.
@@ -2683,6 +2881,7 @@ Children:
 - > *: at least 1. The contents: ordinary flow content, such as a heading, a sentence, a form or a button.
 
 Tokens:
+- --yeti-border-width — Width of the edge the panel keeps in forced colors.
 - --yeti-popover-surface — Background of the panel.
 - --yeti-popover-radius — Corner of the panel.
 - --yeti-popover-padding — Padding inside the panel.
@@ -2837,6 +3036,168 @@ Tokens:
 
 Accessibility contract:
 Standing alone, give it role="status" and an aria-label such as "Loading", so the wait is announced once. Inside a button that carries aria-busy="true" it needs nothing: the button already says it is busy, and the ring appears by itself. Under reduced motion the ring stands still.
+
+## stats (component, class="stats")
+
+A few figures, each with its label: a definition list of label and value pairs that wraps into columns.
+
+Attributes:
+- data-min: none | 3xs | 2xs | xs (default) | sm | md | lg | xl | 2xl — The narrowest a column may be before the stats wrap to fewer columns. none puts one stat on each row.
+- data-gap: none | xs | sm | md (default) | lg | xl | 2xl | 3xl | 4xl | xs-sm | xs-md | xs-lg | xs-xl | xs-2xl | xs-3xl | xs-4xl | sm-md | sm-lg | sm-xl | sm-2xl | sm-3xl | sm-4xl | md-lg | md-xl | md-2xl | md-3xl | md-4xl | lg-xl | lg-2xl | lg-3xl | lg-4xl | xl-2xl | xl-3xl | xl-4xl | 2xl-3xl | 2xl-4xl | 3xl-4xl — Space between the stats.
+- data-size: sm | md (default) | lg — The size of the value: sm is the xl text step, md the 2xl step, lg the 3xl step.
+
+### When to use it
+
+A few figures, each with its label: a dashboard row, a "by the numbers" band. Use it when the reader should take in several numbers at a glance.
+
+### How it works
+
+A `dl` with one `div` per stat. The `dt` is the label, small and in the muted text color, and it comes first in the source and first on screen. The first `dd` is the value: large, with tight leading, tabular figures and a strong weight, so a column of them lines up. Any further `dd` is a note in the label's size, and a `badge` inside it works for a trend.
+
+```html demo sm
+<dl class="stats">
+	<div>
+		<dt>Out now</dt>
+		<dd>8</dd>
+		<dd>+1 on last Saturday</dd>
+	</div>
+	<div>
+		<dt>Orders</dt>
+		<dd>1,284</dd>
+		<dd><span class="badge" data-variant="success">+12%</span></dd>
+	</div>
+	<div>
+		<dt>Refunds</dt>
+		<dd>17</dd>
+	</div>
+</dl>
+```
+
+The stats wrap into columns at least `data-min` wide, the attribute `grid` uses. It defaults to `xs`. `data-gap` sets the space between them and defaults to `md`. `data-min="none"` puts one stat on each row.
+
+`data-size` sets the value: `sm`, `md` (the default) and `lg` use the `xl`, `2xl` and `3xl` text steps.
+
+A `stats` has no surface of its own. Put it in a `box` or a `card` for a panel.
+
+```html demo sm
+<div class="box" data-surface="raised">
+	<dl class="stats" data-size="lg" data-min="sm">
+		<div>
+			<dt>Visitors</dt>
+			<dd>48,210</dd>
+		</div>
+		<div>
+			<dt>Signups</dt>
+			<dd>1,904</dd>
+			<dd><span class="badge" data-variant="success">+8%</span></dd>
+		</div>
+	</dl>
+</div>
+```
+
+### Accessibility
+
+The `dt` names the value, so a screen reader announces the label with its figure. Keep the label first in the source, and write it so it still makes sense on its own. A value needs its label: do not use `stats` for a single large number with nothing beside it.
+
+Children:
+- > div: at least 1. One stat: a dt with its label, then a dd with the value, then any number of dd notes, such as a badge for a trend.
+
+Tokens:
+- --yeti-space-md — Gap between the stats, when data-gap is absent.
+- --yeti-width-xs — Column minimum, when data-min is absent.
+- --yeti-text-sm — Size of a label and of a note.
+- --yeti-text-xl — Size of the value when data-size is sm.
+- --yeti-text-2xl — Size of the value when data-size is md or absent.
+- --yeti-text-3xl — Size of the value when data-size is lg.
+- --yeti-weight-strong — Weight of the value.
+- --yeti-weight-normal — Weight of a label and of a note.
+- --yeti-leading-tight — Line height of the value.
+- --yeti-color-text-muted — Color of a label and of a note.
+
+Accessibility contract:
+A stat is a term and its definition, so a screen reader announces the label with its value. The label comes first in the source and on screen.
+
+## steps (component, class="steps")
+
+A process with a current step: numbered markers joined by a rail, the steps before aria-current="step" drawn as done and the steps after it as upcoming, in a row when the list is wide and a column when it is narrow.
+
+Attributes:
+- data-variant: primary (default) | secondary | success | warning | alert | danger | neutral | black | white — The hue of the done and current markers and of the rail between done steps.
+- data-size: sm | md (default) | lg — The text step; the markers scale with it.
+- data-threshold: 3xs | 2xs | xs | sm (default) | md | lg | xl | 2xl — The list's own width at or above which the steps sit in a row; below it they stack in a column.
+
+### When to use it
+
+A process with a place in it: a checkout, an onboarding, a form split over several pages. The visitor sees how many steps there are, which ones are behind them, and which one they are on. A history with no "you are here", such as a changelog, is a `timeline`.
+
+### How it works
+
+An `ol` with one `li` per step. Put `aria-current="step"` on the current step, and the list draws the rest from it: the steps before it are done, the steps after it are upcoming. You never mark a step done by hand. With no `aria-current`, every step is upcoming. To show a finished process, mark its last step current.
+
+Each step has a numbered marker. A done marker shows a check instead of its number. Done and current markers are filled with the variant, and upcoming markers are an outline. A rail joins the markers: the part between done steps takes the variant, and the rest is the border color.
+
+```html demo sm
+<ol class="steps" role="list" aria-label="Checkout">
+	<li><a href="#">Cart</a></li>
+	<li aria-current="step">Delivery</li>
+	<li>Payment</li>
+	<li>Review</li>
+</ol>
+```
+
+A step holds text or a link. A link on a done step lets the visitor go back to it.
+
+The list is a row when it is wide enough and a column below that, by its own width, not the screen's. `data-threshold` sets the switch and defaults to `sm`. With more than four steps, or with long labels, raise `data-threshold`, so the row does not squeeze its labels. In a column, each label sits beside its marker. The demo below switches at `lg`: drag its frame narrower and the steps stack.
+
+```html demo sm
+<ol class="steps" role="list" aria-label="Account setup" data-threshold="lg" data-variant="success">
+	<li>Account</li>
+	<li>Profile</li>
+	<li aria-current="step">Team</li>
+	<li>Billing</li>
+</ol>
+```
+
+`data-variant` picks the hue of the done and current markers and defaults to `primary`. `data-size` sets the text, and the markers scale with it.
+
+### Accessibility
+
+Put `role="list"` on the `ol`, and an `aria-label` that names the process. The current step is announced by its `aria-current`. The numbers and the checks are decoration: they are drawn with empty alternative text, so they never become part of a step's name.
+
+The finished steps are only drawn as finished. Where a visitor must also hear which steps are done, add the word with the `visually-hidden` utility:
+
+```html
+<ol class="steps" role="list" aria-label="Checkout">
+	<li><a href="#">Cart</a> <span class="visually-hidden">(completed)</span></li>
+	<li aria-current="step">Delivery</li>
+	<li>Payment</li>
+</ol>
+```
+
+Children:
+- > li: at least 2. One step: its label as text, or a link to a done step. The current step carries aria-current="step".
+
+Tokens:
+- --yeti-color-primary — The default variant's color, when data-variant is absent.
+- --yeti-color-primary-subtle — The default variant's tint.
+- --yeti-color-primary-soft — The default variant's soft stop.
+- --yeti-color-primary-strong — The default variant's strong stop.
+- --yeti-color-primary-text — The default variant's text color.
+- --yeti-on-primary — The number or check on the default variant's fill.
+- --yeti-text-md — Text size when data-size is absent; the markers are twice it.
+- --yeti-space-sm — The space step when data-size is absent: the gap between steps in a row and between a marker and its label in a column.
+- --yeti-space-md — Gap between steps in a column.
+- --yeti-space-xs — Space between a marker and its label in a row.
+- --yeti-border-width — Half the width of a marker's outline and of the rail.
+- --yeti-color-border-strong — Outline of an upcoming marker.
+- --yeti-color-border — The rail from the current step on.
+- --yeti-color-text-muted — Label and number of an upcoming step.
+- --yeti-radius-full — Corner of a marker; a theme that zeroes it gets square markers.
+- --yeti-weight-strong — Weight of a marker's number and of the current step's label.
+
+Accessibility contract:
+Required: role
+Put role="list" on the ol, since WebKit stops announcing a list whose markers are gone, and an aria-label naming the process where the page does not already. The current step carries aria-current="step", which is announced; it is also what the drawing follows. The numbers and checks are decoration with empty alternative text, so they never join a step's name. Where a visitor must also hear which steps are finished, add visually hidden text such as "completed" with the visually-hidden utility.
 
 ## subnav (component, class="subnav")
 
@@ -3310,6 +3671,7 @@ Children:
 - > [role="tooltip"]: at least 1, at most 1. The bubble; the trigger names it with aria-describedby.
 
 Tokens:
+- --yeti-border-width — Width of the edge the bubble keeps in forced colors.
 - --yeti-tooltip-surface — Background of the bubble.
 - --yeti-tooltip-text — Text of the bubble.
 - --yeti-tooltip-radius — Corner of the bubble.
@@ -3809,6 +4171,7 @@ Every public custom property, with its group and default. A theme is a file that
 - --yeti-button-padding-block (button): 0.25 — Block padding as a multiple of the size's space step. The control height still sets the minimum, so this shows on a wrapped label, and a theme raises it for roomier buttons.
 - --yeti-badge-radius (badge): var(--yeti-radius-full) — Corner of badges; full makes a pill.
 - --yeti-badge-weight (badge): var(--yeti-weight-strong) — Weight of badge text.
+- --yeti-avatar-radius (avatar): var(--yeti-radius-full) — Corner radius of an avatar; full makes a circle.
 - --yeti-card-radius (card): var(--yeti-radius-md) — Corner of cards.
 - --yeti-card-padding (card): var(--yeti-space-md) — Padding inside a card.
 - --yeti-card-gap (card): var(--yeti-space-sm) — Space between a card's parts.
@@ -4447,6 +4810,31 @@ A region changes the accents and nothing else:
 
 A section without `data-palette` can still set a derived color on itself, and what reads it there follows. One limit: when the page has a brand color, a section that sets only `--yeti-color-primary` does not recolor its links and lines, because the page's line step still has a value and they read that first. Such a section sets `--yeti-color-primary-line` too, or uses `data-palette` with a brand color of its own.
 
+### High contrast
+
+Some visitors turn on a high contrast mode, and some ask their system for more contrast. Yeti handles the two differently.
+
+**Forced colors** is the mode Windows calls high contrast. The system throws away the page's colors and draws everything in a small set of its own, so a state shown only by a fill or a shadow disappears. Yeti draws those states again in system colors:
+
+- A selected, current, checked or pressed item takes the system highlight, with the system highlight text on it. That covers tabs, tabnav, pagination, the nav bar, pressed buttons and the current link in a nav panel.
+- In steps, the done and current markers take the highlight. The rail after a done step takes the highlight too, and the rest of the rail is the text color.
+- A switch keeps its own drawing. Off is a thumb in the text color on the canvas. On is a highlight track. A disabled switch, like a disabled button, is drawn in the system's disabled color.
+- A dropdown, popover, tooltip, dialog and nav panel get an outline in the system text color, since their shadow is gone.
+- A checkbox, radio, range and progress bar are drawn by the system itself.
+- Lines drawn only by a fill keep their drawing in the text color: the timeline's rail and markers, and a scroll progress bar. An avatar gets a border in the text color, so it stays a shape.
+- A carousel's dots take the link color. A spinner, and a busy button, keep a moving edge in the highlight. A demo's grip is the text color, and the highlight while it is in use.
+- A subnav, a table of contents and breadcrumbs keep their bold current item.
+
+**More contrast** is the `prefers-contrast: more` setting. Yeti makes three tokens stronger and changes nothing else:
+
+- `--yeti-color-border` takes the lightness of the control border, so a card or table edge reaches at least 3:1 against its surface in light and dark.
+- `--yeti-color-border-strong` takes the lightness of muted text.
+- `--yeti-control-border` becomes the text color.
+
+A theme that sets any of these tokens keeps its own value in both modes, because the theme layer comes after the token layer. A theme that wants a stronger border for these visitors sets it inside its own `@media (prefers-contrast: more)` block.
+
+One thing to avoid. Do not set `forced-color-adjust: none` on a whole component or a whole page. It switches the system colors off for everything inside it, and the states above are drawn with them. If one element needs its own colors, set it on that element alone.
+
 ### In your own CSS
 
 Every color on this page is a public token, and a class of your own can read any of them: the ladder steps, the page roles, `--yeti-white`, `--yeti-black` and `--yeti-grey`, the greyscale `--yeti-grey-0` to `--yeti-grey-100`, and the same eleven steps at every hue, `--yeti-color-primary-0` to `--yeti-color-primary-100` and so on for the other five. A tone sits at exactly the lightness of the grey with its number, so a hued panel and its text can be picked from opposite ends of one scale:
@@ -4693,7 +5081,7 @@ The path is repeated from the SVG, not read from it: CSS has no way to reference
 
 ## Guide: Navigation
 
-<p class="lede">Yeti has seven parts for getting around a site, and each one does one job. This page says which part to reach for and which to leave alone. It also shows patterns that need no component of their own, built from the parts that already exist.</p>
+<p class="lede">Yeti has eight parts for getting around a site, and each one does one job. This page says which part to reach for and which to leave alone. It also shows patterns that need no component of their own, built from the parts that already exist.</p>
 
 ### Which part when
 
@@ -4708,6 +5096,7 @@ The path is repeated from the SVG, not read from it: CSS has no way to reference
 | [breadcrumbs](../breadcrumbs.md) | Where this page sits in the hierarchy, with one click to each level above it. | A menu. It only goes up, one level at a time. |
 | [toc](../toc.md) | Links to the headings of the page being read, with the reader's current section marked. | Links to other pages. |
 | [pagination](../pagination.md) | Stepping through a list split into numbered pages: search results, an archive, a long table. | The sections of a site. |
+| [steps](../steps.md) | Where the visitor is in a process of several steps: a checkout, an onboarding, a form split over pages. The steps before the current one are drawn as done. | Links to the sections of a site, which is `nav` or `subnav`. A history with no current step, which is `timeline`. |
 
 </div>
 

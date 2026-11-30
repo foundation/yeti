@@ -140,6 +140,7 @@ Attributes that descendants carry, not the root.
 
 | Token | Description |
 | --- | --- |
+| `--yeti-border-width` | Width of the edge the dialog keeps in forced colors. |
 | `--yeti-dialog-surface` | Background of the dialog. |
 | `--yeti-dialog-radius` | Corner of the dialog. |
 | `--yeti-dialog-padding` | Padding inside. |

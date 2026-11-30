@@ -145,6 +145,7 @@ In Chromium and Firefox, Tab moves from the button into the panel and, from the 
 
 | Token | Description |
 | --- | --- |
+| `--yeti-border-width` | Width of the edge the panel keeps in forced colors. |
 | `--yeti-popover-surface` | Background of the panel. |
 | `--yeti-popover-radius` | Corner of the panel. |
 | `--yeti-popover-padding` | Padding inside the panel. |

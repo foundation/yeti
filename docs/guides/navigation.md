@@ -9,7 +9,7 @@ nav_order: 13
 
 # Navigation
 
-<p class="lede">Yeti has seven parts for getting around a site, and each one does one job. This page says which part to reach for and which to leave alone. It also shows patterns that need no component of their own, built from the parts that already exist.</p>
+<p class="lede">Yeti has eight parts for getting around a site, and each one does one job. This page says which part to reach for and which to leave alone. It also shows patterns that need no component of their own, built from the parts that already exist.</p>
 
 ## Which part when
 
@@ -24,6 +24,7 @@ nav_order: 13
 | [breadcrumbs](../breadcrumbs.md) | Where this page sits in the hierarchy, with one click to each level above it. | A menu. It only goes up, one level at a time. |
 | [toc](../toc.md) | Links to the headings of the page being read, with the reader's current section marked. | Links to other pages. |
 | [pagination](../pagination.md) | Stepping through a list split into numbered pages: search results, an archive, a long table. | The sections of a site. |
+| [steps](../steps.md) | Where the visitor is in a process of several steps: a checkout, an onboarding, a form split over pages. The steps before the current one are drawn as done. | Links to the sections of a site, which is `nav` or `subnav`. A history with no current step, which is `timeline`. |
 
 </div>
 

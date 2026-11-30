@@ -32,7 +32,7 @@ nav_order: 1
 
 ## When to use it
 
-Something the reader should know now: the form was saved, the trial ends on Friday, the address did not validate. One message, one hue, in the flow of the page where it applies. For a message that arrives and leaves on its own, wait; that is not this.
+Something the reader should know now: the form was saved, the trial ends on Friday, the address did not validate. One message, one hue, in the flow of the page where it applies. For a message that arrives and leaves on its own, put the alert in a `notices` region.
 
 ## How it works
 

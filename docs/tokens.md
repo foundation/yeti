@@ -407,6 +407,16 @@ Public tokens are the theming API: set them in your own stylesheet and everythin
 
 </div>
 
+## Avatar
+
+<div class="scroller" role="region" aria-label="Avatar tokens" tabindex="0" markdown="1">
+
+| Token | Default | Description |
+| --- | --- | --- |
+| `--yeti-avatar-radius` | `var(--yeti-radius-full)` | Corner radius of an avatar; full makes a circle. |
+
+</div>
+
 ## Card
 
 <div class="scroller" role="region" aria-label="Card tokens" tabindex="0" markdown="1">
