@@ -236,5 +236,16 @@
 			border-color: CanvasText;
 			background-image: radial-gradient(circle, HighlightText 0 0.4em, transparent 0.45em);
 		}
+		/* Disabled, the switch takes the system's disabled color, as a
+		   disabled button does. Off is a gray thumb on the canvas; on is a
+		   gray track with a canvas thumb, so on and off still differ. */
+		.field input[type="checkbox"][role="switch"]:disabled {
+			border-color: GrayText;
+			background-image: radial-gradient(circle, GrayText 0 0.4em, transparent 0.45em);
+		}
+		.field input[type="checkbox"][role="switch"]:checked:disabled {
+			background-color: GrayText;
+			background-image: radial-gradient(circle, Canvas 0 0.4em, transparent 0.45em);
+		}
 	}
 }

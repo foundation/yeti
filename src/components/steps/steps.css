@@ -88,9 +88,10 @@
 	.steps > li:has(~ [aria-current="step"])::after { background-color: var(--_yeti-variant); }
 
 	/* Forced colors: the system would replace the fills, so done and current
-	   markers take the highlight, and the rail, drawn only by a background,
-	   keeps its drawing in the text color. Only the marker and the rail opt
-	   out of the system's adjusting. */
+	   markers take the highlight. The rail is drawn only by a background, so
+	   it keeps its drawing: the highlight after a done step, as the variant
+	   is, and the text color from the current step on. Only the marker and
+	   the rail opt out of the system's adjusting. */
 	@media (forced-colors: active) {
 		.steps > li:is([aria-current="step"], :has(~ [aria-current="step"]))::before {
 			forced-color-adjust: none;
@@ -102,6 +103,7 @@
 			forced-color-adjust: none;
 			background-color: CanvasText;
 		}
+		.steps > li:has(~ [aria-current="step"])::after { background-color: Highlight; }
 	}
 
 	/* A row, at or above the threshold: the items share the width, each

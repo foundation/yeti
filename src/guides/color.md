@@ -481,9 +481,13 @@ Some visitors turn on a high contrast mode, and some ask their system for more c
 
 **Forced colors** is the mode Windows calls high contrast. The system throws away the page's colors and draws everything in a small set of its own, so a state shown only by a fill or a shadow disappears. Yeti draws those states again in system colors:
 
-- A selected, current, checked or pressed item takes the system highlight, with the system highlight text on it. That covers tabs, pagination, the nav bar, pressed buttons and the current link in a nav panel.
+- A selected, current, checked or pressed item takes the system highlight, with the system highlight text on it. That covers tabs, tabnav, pagination, the nav bar, pressed buttons and the current link in a nav panel.
+- In steps, the done and current markers take the highlight. The rail after a done step takes the highlight too, and the rest of the rail is the text color.
+- A switch keeps its own drawing. Off is a thumb in the text color on the canvas. On is a highlight track. A disabled switch, like a disabled button, is drawn in the system's disabled color.
 - A dropdown, popover, tooltip, dialog and nav panel get an outline in the system text color, since their shadow is gone.
 - A checkbox, radio, range and progress bar are drawn by the system itself.
+- Lines drawn only by a fill keep their drawing in the text color: the timeline's rail and markers, and a scroll progress bar. An avatar gets a border in the text color, so it stays a shape.
+- A carousel's dots take the link color. A spinner, and a busy button, keep a moving edge in the highlight. A demo's grip is the text color, and the highlight while it is in use.
 - A subnav, a table of contents and breadcrumbs keep their bold current item.
 
 **More contrast** is the `prefers-contrast: more` setting. Yeti makes three tokens stronger and changes nothing else:

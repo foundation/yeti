@@ -63,6 +63,21 @@ test.describe('forced colors: form controls', () => {
 		expect(await style(page, on, 'background-position-x')).not.toBe(await style(page, off, 'background-position-x'));
 	});
 
+	test('a disabled switch is drawn in the disabled color', async ({ page }) => {
+		await open(page, 'field');
+		const gray = await systemColor(page, 'GrayText');
+		const canvas = await systemColor(page, 'Canvas');
+		for (const id of ['#sync-off', '#sync-on']) expect(await style(page, id, 'border-top-color'), id).toBe(gray);
+		// Off: a gray thumb on the canvas. On: a gray track with the thumb cut
+		// out of it in the canvas color, so on and off still differ by more
+		// than where the thumb sits.
+		expect(await style(page, '#sync-off', 'background-color')).toBe(canvas);
+		expect(await style(page, '#sync-off', 'background-image')).toContain(gray);
+		expect(await style(page, '#sync-on', 'background-color')).toBe(gray);
+		expect(await style(page, '#sync-on', 'background-image')).toContain(canvas);
+		expect(await style(page, '#sync-on', 'background-position-x')).not.toBe(await style(page, '#sync-off', 'background-position-x'));
+	});
+
 	test('progress shows its bar', async ({ page }) => {
 		await open(page, 'progress');
 		expect(await style(page, 'progress.progress', 'appearance')).toBe('auto');
@@ -264,7 +279,10 @@ test.describe('forced colors: states and edges', () => {
 			expect(await style(page, id, 'color', '::before'), id).toBe(highlightText);
 		}
 		expect(await style(page, '#s3', 'background-color', '::before')).not.toBe(highlight);
-		expect(await style(page, '#s1', 'background-color', '::after')).toBe(await systemColor(page, 'CanvasText'));
+		// The rail after a done step takes the highlight, the rest the text
+		// color, so the rail still shows how far the process has come.
+		expect(await style(page, '#s1', 'background-color', '::after')).toBe(highlight);
+		expect(await style(page, '#s2', 'background-color', '::after')).toBe(await systemColor(page, 'CanvasText'));
 	});
 
 	test('initials keep an edge in forced colors', async ({ page }) => {
