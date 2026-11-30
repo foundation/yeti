@@ -68,8 +68,27 @@ test.describe('avatar', () => {
 
 	test('three letters fit at the small size', async ({ page }) => {
 		await open(page);
-		const fits = await page.evaluate(() => { const el = document.querySelector('#three'); return el.scrollWidth <= el.clientWidth; });
-		expect(fits).toBe(true);
+		const box = await rect(page, '#three');
+		const text = await page.evaluate(() => {
+			const range = document.createRange();
+			range.selectNodeContents(document.querySelector('#three'));
+			const r = range.getBoundingClientRect();
+			return { x: r.x, width: r.width };
+		});
+		// The box must be the styled square, or the comparison below proves nothing.
+		expect(Math.abs(box.width - box.height)).toBeLessThanOrEqual(0.5);
+		expect(box.width).toBeGreaterThan(text.width);
+		expect(text.width).toBeGreaterThan(0);
+		expect(text.width).toBeLessThanOrEqual(box.width);
+		expect(text.x).toBeGreaterThanOrEqual(box.x);
+	});
+
+	test('an avatar inside a button trigger stays square and the button holds it', async ({ page }) => {
+		await open(page);
+		const a = await rect(page, '#in-button');
+		const b = await rect(page, '#trigger');
+		expect(Math.abs(a.width - a.height)).toBeLessThanOrEqual(0.5);
+		expect(b.height).toBeGreaterThanOrEqual(a.height);
 	});
 
 	for (const scheme of ['light', 'dark']) {

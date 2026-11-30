@@ -22,7 +22,6 @@
 		font-weight: var(--yeti-weight-strong);
 		line-height: 1;
 		letter-spacing: normal;
-		text-transform: uppercase;
 		white-space: nowrap;
 		user-select: none;
 	}
