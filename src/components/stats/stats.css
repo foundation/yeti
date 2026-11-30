@@ -1,0 +1,40 @@
+/* Stats: figures with their labels, wrapping into columns. Each child div is
+   one stat: the dt is the label, the first dd the value, any further dd a
+   note. The columns come from the same data-min and data-gap the grid reads,
+   and the value size from data-size. It has no surface of its own; put it in
+   a box or a card for a panel. */
+@layer yeti.components {
+	.stats {
+		display: grid;
+		gap: var(--_yeti-gap);
+		grid-template-columns: repeat(auto-fit, minmax(min(var(--_yeti-min), 100%), 1fr));
+	}
+	.stats:not([data-gap]) { --_yeti-gap: var(--yeti-space-md); }
+	.stats:not([data-min]) { --_yeti-min: var(--yeti-width-xs); }
+	.stats:not([data-size]) { --_yeti-value-size: var(--yeti-text-2xl); }
+	.stats[data-size="sm"] { --_yeti-value-size: var(--yeti-text-xl); }
+	.stats[data-size="md"] { --_yeti-value-size: var(--yeti-text-2xl); }
+	.stats[data-size="lg"] { --_yeti-value-size: var(--yeti-text-3xl); }
+	/* data-min="none" is no floor at all, which auto-fit turns into dozens of
+	   empty tracks. For stats it reads as no columns: one stat to a row. */
+	.stats[data-min="none"] { grid-template-columns: minmax(0, 1fr); }
+
+	/* The base spaces a div that follows a div in a dl; the grid gap does
+	   that here, so the stat itself carries no margin. */
+	.stats > div { margin: 0; }
+
+	.stats dt,
+	.stats dd:not(:first-of-type) {
+		margin: 0;
+		font-size: var(--yeti-text-sm);
+		font-weight: var(--yeti-weight-normal);
+		color: var(--yeti-color-text-muted);
+	}
+	.stats dd:first-of-type {
+		margin: 0;
+		font-size: var(--_yeti-value-size);
+		font-weight: var(--yeti-weight-strong);
+		line-height: var(--yeti-leading-tight);
+		font-variant-numeric: tabular-nums;
+	}
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "../../../schema/manifest.schema.json",
+  "name": "stats",
+  "kind": "component",
+  "group": "Content",
+  "description": "A few figures, each with its label: a definition list of label and value pairs that wraps into columns.",
+  "class": "stats",
+  "attributes": [
+    { "name": "data-min", "type": "enum", "vocabulary": "width-or-none", "default": "xs", "description": "The narrowest a column may be before the stats wrap to fewer columns. none puts one stat on each row." },
+    { "name": "data-gap", "type": "enum", "vocabulary": "gap", "default": "md", "description": "Space between the stats." },
+    { "name": "data-size", "type": "enum", "vocabulary": "size-control", "default": "md", "description": "The size of the value: sm is the xl text step, md the 2xl step, lg the 3xl step." }
+  ],
+  "classes": [],
+  "children": [
+    { "selector": "> div", "min": 1, "max": null, "description": "One stat: a dt with its label, then a dd with the value, then any number of dd notes, such as a badge for a trend." }
+  ],
+  "tokens": [
+    { "name": "--yeti-space-md", "public": true, "description": "Gap between the stats, when data-gap is absent." },
+    { "name": "--yeti-width-xs", "public": true, "description": "Column minimum, when data-min is absent." },
+    { "name": "--yeti-text-sm", "public": true, "description": "Size of a label and of a note." },
+    { "name": "--yeti-text-xl", "public": true, "description": "Size of the value when data-size is sm." },
+    { "name": "--yeti-text-2xl", "public": true, "description": "Size of the value when data-size is md or absent." },
+    { "name": "--yeti-text-3xl", "public": true, "description": "Size of the value when data-size is lg." },
+    { "name": "--yeti-weight-strong", "public": true, "description": "Weight of the value." },
+    { "name": "--yeti-weight-normal", "public": true, "description": "Weight of a label and of a note." },
+    { "name": "--yeti-leading-tight", "public": true, "description": "Line height of the value." },
+    { "name": "--yeti-color-text-muted", "public": true, "description": "Color of a label and of a note." },
+    { "name": "--_yeti-gap", "public": false },
+    { "name": "--_yeti-min", "public": false },
+    { "name": "--_yeti-value-size", "public": false }
+  ],
+  "a11y": { "requiredAttributes": [], "keyboard": [], "notes": "A stat is a term and its definition, so a screen reader announces the label with its value. The label comes first in the source and on screen." },
+  "js": null,
+  "support": { "unguarded": ["grid", "font-variant-numeric"], "guarded": [] },
+  "since": "7.0.0",
+  "example": "example.html",
+  "demo": { "height": "sm" }
+}

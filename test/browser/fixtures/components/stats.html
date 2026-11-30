@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Stats fixture</title>
+	<link rel="stylesheet" href="../../../../src/yeti.css">
+	<style>#stage { inline-size: 100%; }</style>
+</head>
+<body>
+	<main>
+		<h1>Stats component</h1>
+		<div id="stage">
+			<dl class="stats" id="plain">
+				<div>
+					<dt data-contrast>Out now</dt>
+					<dd data-contrast="large">8</dd>
+					<dd class="note" data-contrast>+1 on last Saturday</dd>
+				</div>
+				<div>
+					<dt data-contrast>Orders</dt>
+					<dd data-contrast="large">1,284</dd>
+					<dd class="note"><span class="badge" data-variant="success" data-contrast>+12%</span></dd>
+				</div>
+				<div>
+					<dt>Refunds</dt>
+					<dd>17</dd>
+				</div>
+				<div>
+					<dt>Visitors</dt>
+					<dd>48,210</dd>
+				</div>
+			</dl>
+			<dl class="stats" id="sm" data-size="sm">
+				<div><dt>Label</dt><dd>1</dd></div>
+				<div><dt>Label</dt><dd>2</dd></div>
+			</dl>
+			<dl class="stats" id="lg" data-size="lg">
+				<div><dt>Label</dt><dd>1</dd></div>
+				<div><dt>Label</dt><dd>2</dd></div>
+			</dl>
+			<dl class="stats" id="wide" data-min="md">
+				<div><dt>Label</dt><dd>1</dd></div>
+				<div><dt>Label</dt><dd>2</dd></div>
+				<div><dt>Label</dt><dd>3</dd></div>
+				<div><dt>Label</dt><dd>4</dd></div>
+			</dl>
+			<dl class="stats" id="none" data-min="none">
+				<div><dt>Label</dt><dd>1</dd></div>
+				<div><dt>Label</dt><dd>2</dd></div>
+				<div><dt>Label</dt><dd>3</dd></div>
+			</dl>
+		</div>
+	</main>
+</body>
+</html>
