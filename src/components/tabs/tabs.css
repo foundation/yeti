@@ -81,9 +81,10 @@
 	/* Forced colors: the system replaces the underline's color and the
 	   chip's fill, so the selected tab takes the highlight, its edge
 	   included. The filled and vertical rules are listed again at their own
-	   weight, which would otherwise win with their own colors. The tab opts out of the system's
-	   adjusting, which would draw a backplate in the page's background
-	   behind its text and hide the highlight's text color. */
+	   weight, which would otherwise win with their own colors. The tab opts
+	   out of the system's adjusting, which would draw a backplate in the
+	   page's background behind its text and hide the highlight's text
+	   color. */
 	@media (forced-colors: active) {
 		.tabs > [role="tablist"] > [role="tab"][aria-selected="true"],
 		.tabs[data-emphasis="high"] > [role="tablist"] > [role="tab"][aria-selected="true"],

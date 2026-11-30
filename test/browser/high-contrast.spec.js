@@ -6,6 +6,10 @@ import { contrast } from './lib/color.js';
 // so a state drawn only by a background or a border color can vanish. These
 // tests turn the emulation on before the page loads.
 
+// CSS rules are checked in Chromium, and forced-colors emulation differs by
+// engine, so this file runs in Chromium only.
+test.skip(({ browserName }) => browserName !== 'chromium', 'CSS rules are checked in Chromium, and forced-colors emulation differs by engine');
+
 // The computed rgb() of a system color keyword, read from a throwaway probe.
 export const systemColor = (page, keyword) => page.evaluate((k) => {
 	const probe = document.createElement('span');
