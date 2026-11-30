@@ -266,6 +266,12 @@ test.describe('forced colors: states and edges', () => {
 		expect(await style(page, '#s3', 'background-color', '::before')).not.toBe(highlight);
 		expect(await style(page, '#s1', 'background-color', '::after')).toBe(await systemColor(page, 'CanvasText'));
 	});
+
+	test('initials keep an edge in forced colors', async ({ page }) => {
+		await open(page, 'avatar');
+		expect(await style(page, '#ini-md', 'border-top-style')).toBe('solid');
+		expect(await style(page, '#ini-md', 'border-top-color')).toBe(await systemColor(page, 'CanvasText'));
+	});
 });
 
 // More contrast: the three borders step up when the visitor asks for it.

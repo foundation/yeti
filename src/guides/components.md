@@ -62,7 +62,7 @@ Those three are the ones that repeat. Here is the whole list, every attribute th
 | `data-resize` | `width`, `both` | demo |
 | `data-shape` | `slant`, `curve`, `wave` | seam |
 | `data-side` | `start`, `end` | dropdown |
-| `data-size` | `sm`, `md`, `lg` | badge, breadcrumbs, button, field, pagination, progress, seam, spinner, steps, table, toc |
+| `data-size` | `sm`, `md`, `lg` | avatar, badge, breadcrumbs, button, field, pagination, progress, seam, spinner, stats, steps, table, toc |
 | `data-slide` | boolean | carousel (> [data-track] > *) |
 | `data-slides` | `1`, `2`, `3`, `4` | carousel |
 | `data-stagger` | boolean | enter |
@@ -74,7 +74,7 @@ Those three are the ones that repeat. Here is the whole list, every attribute th
 | `data-threshold` | `3xs`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl` | card, nav, pagination, steps |
 | `data-track` | boolean | carousel (> *) |
 | `data-trigger` | `click`, `hover` | dropdown |
-| `data-variant` | `primary`, `secondary`, `success`, `warning`, `alert`, `danger`, `neutral` | alert, badge, button, card, field, nav, pagination, progress, spinner, steps, tabs, toc |
+| `data-variant` | `primary`, `secondary`, `success`, `warning`, `alert`, `danger`, `neutral` | alert, avatar, badge, button, card, field, nav, pagination, progress, spinner, steps, tabs, toc |
 | `data-view` | boolean | enter |
 | `data-width` | `3xs`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl` | demo |
 

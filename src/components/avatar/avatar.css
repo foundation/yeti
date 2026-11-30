@@ -1,0 +1,42 @@
+/* Avatar: a person's picture, or their initials, in a square box at a
+   control's height, so it lines up with a button or a field of the same
+   data-size. Round by default through --yeti-avatar-radius. */
+@layer yeti.components {
+	.avatar {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex: none;
+		vertical-align: middle;
+		/* The button's height formula, as both sides of the square. */
+		--_yeti-avatar-size: calc(var(--yeti-control-size) + max(0px, var(--_yeti-size-space) - var(--yeti-space-sm)));
+		block-size: var(--_yeti-avatar-size);
+		inline-size: var(--_yeti-avatar-size);
+		aspect-ratio: 1;
+		overflow: clip;
+		border-radius: var(--yeti-avatar-radius);
+		background-color: var(--_yeti-variant-subtle);
+		color: var(--_yeti-variant-text);
+		/* Initials sit one step below the size's text. */
+		font-size: calc(var(--_yeti-size-text) * 0.8);
+		font-weight: var(--yeti-weight-strong);
+		line-height: 1;
+		letter-spacing: normal;
+		text-transform: uppercase;
+		white-space: nowrap;
+		user-select: none;
+	}
+	.avatar:not([data-variant]) { --_yeti-variant: var(--yeti-color-primary); --_yeti-variant-subtle: var(--yeti-color-primary-subtle); --_yeti-variant-soft: var(--yeti-color-primary-soft); --_yeti-variant-strong: var(--yeti-color-primary-strong); --_yeti-variant-text: var(--yeti-color-primary-text); --_yeti-on-variant: var(--yeti-on-primary); }
+	.avatar:not([data-size]) { --_yeti-size-text: var(--yeti-text-md); --_yeti-size-space: var(--yeti-space-sm); }
+	.avatar > img {
+		display: block;
+		inline-size: 100%;
+		block-size: 100%;
+		object-fit: cover;
+	}
+	/* The system colors replace the tint, so initials need an edge to stay a
+	   shape. */
+	@media (forced-colors: active) {
+		.avatar { border: var(--yeti-border-width) solid CanvasText; }
+	}
+}

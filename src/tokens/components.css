@@ -16,6 +16,8 @@
 		--yeti-badge-radius: var(--yeti-radius-full);
 		--yeti-badge-weight: var(--yeti-weight-strong);
 
+		--yeti-avatar-radius: var(--yeti-radius-full);
+
 		--yeti-card-radius: var(--yeti-radius-md);
 		--yeti-card-padding: var(--yeti-space-md);
 		--yeti-card-gap: var(--yeti-space-sm);

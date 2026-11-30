@@ -1,0 +1,45 @@
+{
+  "$schema": "../../../schema/manifest.schema.json",
+  "name": "avatar",
+  "kind": "component",
+  "group": "Content",
+  "description": "A person's picture, or their initials, in a square box at a control's height.",
+  "class": "avatar",
+  "attributes": [
+    { "name": "data-variant", "type": "enum", "vocabulary": "variant", "default": "primary", "description": "Which hue tints the initials." },
+    { "name": "data-size", "type": "enum", "vocabulary": "size-control", "default": "md", "description": "The control height the avatar matches, so it lines up with a button or a field of the same size." }
+  ],
+  "classes": [],
+  "children": [
+    { "selector": "> img", "min": 0, "max": 1, "description": "The picture; it fills the box." }
+  ],
+  "tokens": [
+    { "name": "--yeti-avatar-radius", "public": true, "description": "Corner radius; full makes a circle." },
+    { "name": "--yeti-control-size", "public": true, "description": "The control height an avatar of the default size matches." },
+    { "name": "--yeti-weight-strong", "public": true, "description": "Weight of initials." },
+    { "name": "--yeti-border-width", "public": true, "description": "Border width, drawn in forced colors." },
+    { "name": "--yeti-color-primary", "public": true, "description": "The default variant's color, when data-variant is absent." },
+    { "name": "--yeti-color-primary-subtle", "public": true, "description": "The default variant's tint." },
+    { "name": "--yeti-color-primary-soft", "public": true, "description": "The default variant's soft stop." },
+    { "name": "--yeti-color-primary-strong", "public": true, "description": "The default variant's strong stop." },
+    { "name": "--yeti-color-primary-text", "public": true, "description": "The default variant's text color." },
+    { "name": "--yeti-on-primary", "public": true, "description": "Text on the default variant's color." },
+    { "name": "--yeti-text-md", "public": true, "description": "Text size when data-size is absent." },
+    { "name": "--yeti-space-sm", "public": true, "description": "The space step when data-size is absent." },
+    { "name": "--_yeti-variant", "public": false },
+    { "name": "--_yeti-variant-subtle", "public": false },
+    { "name": "--_yeti-variant-text", "public": false },
+    { "name": "--_yeti-on-variant", "public": false },
+    { "name": "--_yeti-size-text", "public": false },
+    { "name": "--_yeti-variant-soft", "public": false },
+    { "name": "--_yeti-variant-strong", "public": false },
+    { "name": "--_yeti-size-space", "public": false },
+    { "name": "--_yeti-avatar-size", "public": false }
+  ],
+  "a11y": { "requiredAttributes": [], "keyboard": [], "notes": "A picture's alt is the person's name. Initials need role=\"img\" and an aria-label with the name, or a screen reader spells out the letters. Beside the visible name an avatar is decoration: alt=\"\", or aria-hidden=\"true\" on initials." },
+  "js": null,
+  "support": { "unguarded": ["inline flexbox", "aspect-ratio", "overflow: clip"], "guarded": [] },
+  "since": "7.0.0",
+  "example": "example.html",
+  "demo": { "height": "sm" }
+}
