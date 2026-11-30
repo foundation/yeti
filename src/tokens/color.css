@@ -113,6 +113,16 @@
 		--yeti-color-focus: var(--yeti-color-primary-line, var(--yeti-color-primary)); /* #006bbb */
 	}
 
+	/* A visitor who asks for more contrast gets stronger borders. Literal
+	   values, not var() references, so the three do not chain into one color.
+	   The theme layer comes after this one, so a theme's own border wins. */
+	@media (prefers-contrast: more) {
+		:root {
+			--yeti-color-border: light-dark(oklch(0.58 var(--yeti-chroma-neutral) var(--yeti-hue-neutral)), oklch(0.55 var(--yeti-chroma-neutral) var(--yeti-hue-neutral)));
+			--yeti-color-border-strong: light-dark(oklch(0.45 var(--yeti-chroma-neutral) var(--yeti-hue-neutral)), oklch(0.70 var(--yeti-chroma-neutral) var(--yeti-hue-neutral)));
+		}
+	}
+
 	/* The five hue roles, on [data-palette] as well as the root. A custom
 	   property that holds var() is worked out on the element that declares
 	   it, and its children inherit the result, so the color inputs set on a

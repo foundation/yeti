@@ -1,4 +1,6 @@
 import { test, expect } from 'playwright/test';
+import { PAGE_HELPERS } from './lib/contrast.js';
+import { contrast } from './lib/color.js';
 
 // Forced colors (Windows high contrast): the system replaces author colors,
 // so a state drawn only by a background or a border color can vanish. These
@@ -252,4 +254,67 @@ test.describe('forced colors: states and edges', () => {
 		expect(await style(page, '#single', 'background-color', '::before')).toBe(text);
 		expect(await style(page, '#s1', 'background-color', '::before')).toBe(text);
 	});
+});
+
+// More contrast: the three borders step up when the visitor asks for it.
+// A token read as a custom property is its raw text, so each is resolved
+// through a probe's color instead.
+const resolved = (page, token) => page.evaluate((t) => {
+	const probe = document.createElement('span');
+	probe.style.color = `var(${t})`;
+	document.body.append(probe);
+	const value = getComputedStyle(probe).color;
+	probe.remove();
+	return value;
+}, token);
+
+const openMore = async (page, fixture, scheme, preference = 'more') => {
+	await page.emulateMedia({ contrast: preference, colorScheme: scheme });
+	await page.addInitScript(PAGE_HELPERS);
+	const response = await page.goto(`/test/browser/fixtures/components/${fixture}.html`);
+	expect(response.status()).toBe(200);
+};
+
+test.describe('more contrast', () => {
+	for (const scheme of ['light', 'dark']) {
+		test(`card and table borders reach 3:1 when more contrast is asked for (${scheme})`, async ({ page }) => {
+			await openMore(page, 'card', scheme);
+			const card = await page.evaluate(() => {
+				const el = document.querySelector('#short');
+				const edge = window.__yeti.rgb(getComputedStyle(el).borderTopColor);
+				return { edge, page: window.__yeti.background(el.parentElement), raised: window.__yeti.background(el) };
+			});
+			expect(contrast(card.edge, card.page), 'card against the page').toBeGreaterThanOrEqual(3);
+			expect(contrast(card.edge, card.raised), 'card against its raised surface').toBeGreaterThanOrEqual(3);
+
+			await openMore(page, 'table', scheme);
+			const rule = await page.evaluate(() => {
+				const el = document.querySelector('#plain tbody td');
+				return { edge: window.__yeti.rgb(getComputedStyle(el).borderBlockEndColor), bg: window.__yeti.background(el) };
+			});
+			expect(contrast(rule.edge, rule.bg), 'table rule').toBeGreaterThanOrEqual(3);
+		});
+
+		test(`a control border is the text color (${scheme})`, async ({ page }) => {
+			await openMore(page, 'card', scheme);
+			expect(await resolved(page, '--yeti-control-border')).toBe(await resolved(page, '--yeti-color-text'));
+		});
+
+		test(`a theme's own border wins (${scheme})`, async ({ page }) => {
+			await openMore(page, 'card', scheme);
+			await page.addStyleTag({ content: '@layer yeti.theme { :root { --yeti-color-border: rgb(255 0 0); } }' });
+			expect(await style(page, '#short', 'border-top-color')).toBe('rgb(255, 0, 0)');
+		});
+
+		test(`nothing changes without the preference (${scheme})`, async ({ page }) => {
+			await page.emulateMedia({ colorScheme: scheme });
+			await page.goto('/test/browser/fixtures/components/card.html');
+			const before = [await resolved(page, '--yeti-color-border'), await resolved(page, '--yeti-color-border-strong'), await resolved(page, '--yeti-control-border')];
+			await page.emulateMedia({ contrast: 'no-preference' });
+			const after = [await resolved(page, '--yeti-color-border'), await resolved(page, '--yeti-color-border-strong'), await resolved(page, '--yeti-control-border')];
+			expect(after).toEqual(before);
+			await page.emulateMedia({ contrast: 'more' });
+			expect(await resolved(page, '--yeti-color-border')).not.toBe(before[0]);
+		});
+	}
 });

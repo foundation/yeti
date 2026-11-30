@@ -29,4 +29,10 @@
 		--yeti-control-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23808080' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
 		--yeti-opacity-muted: 0.6;
 	}
+
+	/* With more contrast asked for, a control's edge is the text color, as in
+	   the sharp theme. See the borders in color.css. */
+	@media (prefers-contrast: more) {
+		:root { --yeti-control-border: var(--yeti-color-text); }
+	}
 }

@@ -475,6 +475,27 @@ A region changes the accents and nothing else:
 
 A section without `data-palette` can still set a derived color on itself, and what reads it there follows. One limit: when the page has a brand color, a section that sets only `--yeti-color-primary` does not recolor its links and lines, because the page's line step still has a value and they read that first. Such a section sets `--yeti-color-primary-line` too, or uses `data-palette` with a brand color of its own.
 
+## High contrast
+
+Some visitors turn on a high contrast mode, and some ask their system for more contrast. Yeti handles the two differently.
+
+**Forced colors** is the mode Windows calls high contrast. The system throws away the page's colors and draws everything in a small set of its own, so a state shown only by a fill or a shadow disappears. Yeti draws those states again in system colors:
+
+- A selected, current, checked or pressed item takes the system highlight, with the system highlight text on it. That covers tabs, pagination, the nav bar, pressed buttons and the current link in a nav panel.
+- A dropdown, popover, tooltip, dialog and nav panel get an outline in the system text color, since their shadow is gone.
+- A checkbox, radio, range and progress bar are drawn by the system itself.
+- A subnav, a table of contents and breadcrumbs keep their bold current item.
+
+**More contrast** is the `prefers-contrast: more` setting. Yeti makes three tokens stronger and changes nothing else:
+
+- `--yeti-color-border` takes the lightness of the control border, so a card or table edge reaches at least 3:1 against its surface in light and dark.
+- `--yeti-color-border-strong` takes the lightness of muted text.
+- `--yeti-control-border` becomes the text color.
+
+A theme that sets any of these tokens keeps its own value in both modes, because the theme layer comes after the token layer. A theme that wants a stronger border for these visitors sets it inside its own `@media (prefers-contrast: more)` block.
+
+One thing to avoid. Do not set `forced-color-adjust: none` on a whole component or a whole page. It switches the system colors off for everything inside it, and the states above are drawn with them. If one element needs its own colors, set it on that element alone.
+
 ## In your own CSS
 
 Every color on this page is a public token, and a class of your own can read any of them: the ladder steps, the page roles, `--yeti-white`, `--yeti-black` and `--yeti-grey`, the greyscale `--yeti-grey-0` to `--yeti-grey-100`, and the same eleven steps at every hue, `--yeti-color-primary-0` to `--yeti-color-primary-100` and so on for the other five. A tone sits at exactly the lightness of the grey with its number, so a hued panel and its text can be picked from opposite ends of one scale:
