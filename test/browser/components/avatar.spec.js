@@ -83,12 +83,17 @@ test.describe('avatar', () => {
 		expect(text.x).toBeGreaterThanOrEqual(box.x);
 	});
 
-	test('an avatar inside a button trigger stays square and the button holds it', async ({ page }) => {
+	test('an avatar inside a button sizes to the line, so the trigger is as tall as a plain button', async ({ page }) => {
 		await open(page);
 		const a = await rect(page, '#in-button');
 		const b = await rect(page, '#trigger');
+		const plain = await rect(page, '#plain');
 		expect(Math.abs(a.width - a.height)).toBeLessThanOrEqual(0.5);
-		expect(b.height).toBeGreaterThanOrEqual(a.height);
+		expect(Math.abs(b.height - plain.height)).toBeLessThanOrEqual(0.5);
+		// Inside the button's border box, and larger than the button's text.
+		expect(a.y).toBeGreaterThanOrEqual(b.y);
+		expect(a.y + a.height).toBeLessThanOrEqual(b.y + b.height);
+		expect(a.height).toBeGreaterThan(await page.evaluate(() => parseFloat(getComputedStyle(document.querySelector('#trigger')).fontSize)));
 	});
 
 	for (const scheme of ['light', 'dark']) {

@@ -26,6 +26,7 @@
     { "name": "--yeti-on-primary", "public": true, "description": "Text on the default variant's color." },
     { "name": "--yeti-text-md", "public": true, "description": "Text size when data-size is absent." },
     { "name": "--yeti-space-sm", "public": true, "description": "The space step when data-size is absent." },
+    { "name": "--yeti-leading-tight", "public": true, "description": "The button's line height, which an avatar inside a button keeps as its own line." },
     { "name": "--_yeti-variant", "public": false },
     { "name": "--_yeti-variant-subtle", "public": false },
     { "name": "--_yeti-variant-text", "public": false },
@@ -38,7 +39,7 @@
   ],
   "a11y": { "requiredAttributes": [], "keyboard": [], "notes": "A picture's alt is the person's name. Initials need role=\"img\" and an aria-label with the name, or a screen reader spells out the letters. Beside the visible name an avatar is decoration: alt=\"\", or aria-hidden=\"true\" on initials." },
   "js": null,
-  "support": { "unguarded": ["inline flexbox", "aspect-ratio", "overflow: clip"], "guarded": [] },
+  "support": { "unguarded": ["inline flexbox", "aspect-ratio", "overflow: clip", "lh unit"], "guarded": [] },
   "since": "7.0.0",
   "example": "example.html",
   "demo": { "height": "sm" }

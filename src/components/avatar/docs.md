@@ -27,12 +27,12 @@ Initials sit one step smaller than the size's text, in strong weight, on the var
 
 ## An account menu
 
-An avatar beside a word in a trigger. The name is visible, so the avatar is decoration.
+An avatar beside a word in a trigger. The name is visible, so the avatar is decoration. Inside a button the avatar sizes to the line of text, not the control, so the button is as tall as one without it.
 
 ```html demo
 <div class="dropdown">
 	<button class="button" type="button" popovertarget="avatar-menu" data-emphasis="low">
-		<span class="avatar" data-size="sm" role="img" aria-hidden="true">JW</span>
+		<span class="avatar" aria-hidden="true">JW</span>
 		Account
 	</button>
 	<ul id="avatar-menu" popover role="list">

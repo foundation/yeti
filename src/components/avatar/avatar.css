@@ -33,6 +33,17 @@
 		block-size: 100%;
 		object-fit: cover;
 	}
+	/* Inside a button the avatar sizes to the line, not the control: one and
+	   a half times the button's text. Its margins pull it into the line's
+	   height, as the alert's icon is, so the button is no taller for it.
+	   The initials are three quarters of the button's text, so the line
+	   height is scaled back up to keep 1lh the button's line. */
+	.button > .avatar {
+		--_yeti-avatar-size: 2em;
+		font-size: 0.75em;
+		line-height: calc(var(--yeti-leading-tight) / 0.75);
+		margin-block: calc((1lh - var(--_yeti-avatar-size)) / 2);
+	}
 	/* The system colors replace the tint, so initials need an edge to stay a
 	   shape. */
 	@media (forced-colors: active) {
