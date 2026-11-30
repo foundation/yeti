@@ -124,6 +124,37 @@ test.describe('notify.js', () => {
 		]);
 	});
 
+	test('a close by hand during a timed fade reports one close', async ({ page }) => {
+		await open(page);
+		await page.click('#raise-timed');
+		const timed = notice(page, 'Saved for six seconds.');
+		await expect(timed).toHaveCount(1);
+		// A long fade, so the close button is clicked while notify.js's fade
+		// still runs, and a listener on the notice, since a close dispatched
+		// after it has left the page never reaches document.
+		await timed.evaluate((el) => {
+			el.style.setProperty('--yeti-duration-fast', '60000ms', 'important');
+			el.__closes = 0;
+			el.addEventListener('yeti:close', () => { el.__closes += 1; });
+			window.__timed = el;
+		});
+		await page.clock.runFor(6100);
+		await expect.poll(() => timed.evaluate((el) => el.getAnimations().length)).toBe(1);
+		await timed.locator('[data-close]').click();
+		await expect.poll(() => page.evaluate(() => window.__timed.getAnimations().length)).toBe(2);
+		// Both fades end, the timer's first, as it began first. Waiting on
+		// their finished promises here runs after both modules' own handlers
+		// on them, so the count is final.
+		const closes = await page.evaluate(async () => {
+			const fades = window.__timed.getAnimations();
+			for (const fade of fades) fade.finish();
+			await Promise.all(fades.map((fade) => fade.finished));
+			return window.__timed.__closes;
+		});
+		await expect(timed).toHaveCount(0);
+		expect(closes).toBe(1);
+	});
+
 	test('hover pauses the timer', async ({ page }) => {
 		await open(page);
 		await page.click('#raise-timed');

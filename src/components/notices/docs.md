@@ -1,5 +1,3 @@
-A notice is also called a toast or a snackbar: a short message that arrives on its own and sits in a corner of the screen, above the page.
-
 ## When to use it
 
 Feedback on something that just happened: "Saved", "Link copied", "Upload failed". The page stays usable while a notice shows. For a message that belongs in the flow of the page, next to the thing it is about, use an `alert` on its own.
@@ -27,7 +25,7 @@ Its width is the `xs` width, or the screen less a margin each side when that is 
 
 A message fades in over the fast duration when it arrives, which reduced motion collapses. Nothing slides. The close button is the alert's own `data-close`, which `alert.js` wires up, so a page with notices that can be closed loads `alert.js`.
 
-`notify.js` opens the region on load. A notice already in the region when the page loads, such as a "Saved" after a redirect, shows in the top layer once the module runs.
+`notify.js` opens the region on load. A notice already in the region when the page loads, such as a "Saved" after a redirect, shows in the top layer once the module runs. The module dispatches `yeti:notify` on it as soon as it runs, so a listener added by a later script misses it. A screen reader does not announce it either, since it is there before the region opens.
 
 ## Loading the modules
 
@@ -71,7 +69,7 @@ A stack taller than the screen scrolls. When a notice arrives the region scrolls
 
 ## Closing on its own
 
-`data-timeout` on the alert closes it after that many seconds. `data-timeout="6"` is six seconds; `data-timeout="0.5"` is half of one. When the time is up the notice fades over the fast duration and is removed, as a click on its close button does. Without `data-timeout`, or with a value that is not a positive number, a notice stays until it is closed.
+`data-timeout` on the alert closes it after that many seconds. `data-timeout="6"` is six seconds. Fractions such as `7.5` work too. Give a notice at least five seconds, and more when it has more to read. When the time is up the notice fades over the fast duration and is removed, as a click on its close button does. Without `data-timeout`, or with a value that is not a positive number, a notice stays until it is closed.
 
 The count pauses, and picks up where it left off:
 
@@ -80,19 +78,6 @@ The count pauses, and picks up where it left off:
 - while the page is hidden, such as in a background tab.
 
 A notice that holds a control ignores `data-timeout`. A control is a link, a field, anything with a `tabindex`, or any button other than the close button. It must not vanish while someone reaches for it. Give such a notice a close button.
-
-## Events
-
-`notify.js` reports what happens. Both events bubble, so one listener on `document` hears every notice.
-
-- `yeti:notify` is dispatched on a notice once it is in the region, however it got there.
-- `yeti:close` is dispatched on a timed notice after its fade and before it is removed, while it is still in the page. `alert.js` dispatches the same event when the close button is clicked.
-
-```js
-document.addEventListener('yeti:notify', (event) => {
-	console.log('A notice arrived:', event.target.textContent.trim());
-});
-```
 
 ## Accessibility
 

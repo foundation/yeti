@@ -11,6 +11,9 @@ document.addEventListener('click', (event) => {
 	const held = alert.contains(document.activeElement);
 	const duration = parseFloat(getComputedStyle(alert).getPropertyValue('--yeti-duration-fast')) || 0;
 	alert.animate([{ opacity: 1 }, { opacity: 0 }], { duration, fill: 'forwards' }).finished.then(() => {
+		// Already gone: notify.js's timed fade ended first and reported the
+		// close, so a second one would report a notice closed twice.
+		if (!alert.isConnected) return;
 		// Announced before the alert leaves the page, so a listener can still
 		// read the element it is about: bubbles, so one listener on document
 		// hears every alert, and composed, so it crosses out of a shadow root.

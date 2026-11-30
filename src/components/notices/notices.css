@@ -15,7 +15,9 @@
 		inset-block-end: var(--yeti-space-md);
 		/* The base layer's flow rule gives a top margin to a child of body or
 		   main that follows another, which would push a top region off its
-		   corner. An auto margin outranks it, and against one auto inset in
+		   corner. This rule wins because the components layer comes after
+		   the base layer. The value is auto because the margin lint allows
+		   only auto on a component's own box, and against one auto inset in
 		   each axis an auto margin comes to nothing, as a drawer's does. */
 		margin: auto;
 		padding: 0;
