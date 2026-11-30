@@ -55,4 +55,14 @@
 		transition: scale var(--yeti-duration-fast) var(--yeti-ease);
 	}
 	.carousel > [data-dots] a:hover::before { scale: 1.25; }
+
+	/* Forced colors: a dot is drawn only by a background, which the system
+	   would replace with the page's own, leaving a link with no face. It
+	   keeps its drawing in the system's link color. */
+	@media (forced-colors: active) {
+		.carousel > [data-dots] a::before {
+			forced-color-adjust: none;
+			background-color: LinkText;
+		}
+	}
 }

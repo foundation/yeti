@@ -144,6 +144,22 @@
 	.nav > ul[popover] > li > .dropdown:has([aria-current="page"]) > :is(a, button) {
 		color: var(--_yeti-nav-current, var(--yeti-nav-current, var(--_yeti-variant-text)));
 	}
+	/* Forced colors: the system replaces the current color and any current
+	   fill a theme sets, so the current page's own link takes the highlight,
+	   in the bar and in the panel. It comes after the hover rule, at the
+	   same weight, so the pointer does not take it away. The link opts out
+	   of the system's adjusting, which would draw a backplate in the page's
+	   background behind its text and hide the highlight's text color. */
+	@media (forced-colors: active) {
+		.nav > ul[popover] > li > a[aria-current],
+		.nav > ul[popover] > li.dropdown > a[aria-current],
+		.nav > ul[popover] > li > .dropdown > a[aria-current] {
+			forced-color-adjust: none;
+			background-color: Highlight;
+			color: HighlightText;
+			outline-color: CanvasText;
+		}
+	}
 	/* A split parent in the bar is its link and a compact toggle on one row.
 	   The toggle is not padded like a link: it stretches to the row's height,
 	   keeps only a little room either side of the chevron, and sits against
@@ -194,6 +210,11 @@
 		box-shadow: var(--yeti-shadow-md);
 		overflow: auto;
 		transition: opacity var(--yeti-duration-fast) var(--yeti-ease), translate var(--yeti-duration-fast) var(--yeti-ease);
+	}
+	/* Forced colors: the system drops the shadow and paints the panel in the
+	   page's own background, so an outline keeps its edge. */
+	@media (forced-colors: active) {
+		.nav > ul[popover]:popover-open { outline: var(--yeti-border-width) solid CanvasText; }
 	}
 	/* Every link fills its row, a .button in the list included. A .button
 	   inside a dropdown's panel is the exception: it keeps its own width, as

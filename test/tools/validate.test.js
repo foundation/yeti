@@ -412,6 +412,8 @@ test('media queries are banned in layouts', () => {
 test('a forced-colors query is allowed in a layout file, any other is not', () => {
 	const ok = run(layoutTree({ 'src/layouts/rail/rail.css': '@layer yeti.layouts { .rail { display: flex; } @media (forced-colors: active) { .rail { gap: 1rem; } } }\n' }));
 	assert.deepEqual(ok.lines, []);
+	const compound = run(layoutTree({ 'src/layouts/rail/rail.css': '@layer yeti.layouts { .rail { display: flex; } @media (forced-colors: active) and (width > 40rem) { .rail { gap: 1rem; } } }\n' }));
+	assert.deepEqual(compound.lines, ['src/layouts/rail/rail.css:1: layouts are intrinsic; use container-relative techniques, not media queries']);
 });
 
 test('every layout docs.md must carry the naming heading', () => {

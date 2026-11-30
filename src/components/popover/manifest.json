@@ -32,6 +32,11 @@
   ],
   "tokens": [
     {
+      "name": "--yeti-border-width",
+      "public": true,
+      "description": "Width of the edge the panel keeps in forced colors."
+    },
+    {
       "name": "--yeti-popover-surface",
       "public": true,
       "description": "Background of the panel."

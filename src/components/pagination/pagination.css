@@ -35,6 +35,19 @@
 	}
 	.pagination > ol > li > span { color: var(--yeti-color-text-muted); }
 
+	/* Forced colors: the system replaces the current page's fill, so it
+	   takes the highlight instead. The link opts out of the system's
+	   adjusting, which would draw a backplate in the page's background
+	   behind its text and hide the highlight's text color. */
+	@media (forced-colors: active) {
+		.pagination > ol > li > [aria-current] {
+			forced-color-adjust: none;
+			background-color: Highlight;
+			color: HighlightText;
+			outline-color: CanvasText;
+		}
+	}
+
 	/* Compact, below the threshold. Thresholds are the width tokens'
 	   defaults, literal because a container condition cannot read a token;
 	   sm (24rem) is the default. */

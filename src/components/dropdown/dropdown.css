@@ -246,6 +246,12 @@
 		color: var(--yeti-dropdown-current, var(--_yeti-variant-text, var(--yeti-color-primary-text)));
 	}
 
+	/* Forced colors: the system drops the shadow and paints the panel in the
+	   page's own background, so an outline keeps its edge. */
+	@media (forced-colors: active) {
+		.dropdown > [popover]:popover-open { outline: var(--yeti-border-width) solid CanvasText; }
+	}
+
 	/* Anchored under its own trigger. The name is scoped to this dropdown, so
 	   a page of them does not hang every panel off the last one. Without
 	   anchor positioning the user agent centres the panel, which still opens,

@@ -136,4 +136,31 @@
 		opacity: var(--yeti-opacity-muted);
 		cursor: progress;
 	}
+
+	/* Forced colors: the system replaces the fill that marks a pressed
+	   toggle, so pressed takes the highlight, and disabled takes the
+	   system's disabled text color. Each rule is listed again at the weight
+	   of the hover rules above, which would otherwise win and leave the
+	   system's own colors. Pressed comes last, so a pressed toggle that is
+	   also disabled still reads as pressed; its opacity still dims it. A
+	   pressed button opts out of the system's adjusting, which would draw a
+	   backplate in the page's background behind its text and hide the
+	   highlight's text color; every color it keeps is a system color, its
+	   focus ring's included. */
+	@media (forced-colors: active) {
+		.button:is(:disabled, [aria-disabled="true"], :has(> input:disabled)),
+		.button:is(:disabled, [aria-disabled="true"], :has(> input:disabled)):is(:hover, :active),
+		.button[data-emphasis]:is(:disabled, [aria-disabled="true"], :has(> input:disabled)):is(:hover, :active) {
+			border-color: GrayText;
+			color: GrayText;
+		}
+		.button:is([aria-pressed="true"], :has(> input:checked)),
+		.button[data-emphasis]:is([aria-pressed="true"], :has(> input:checked)):is(:hover, :active) {
+			forced-color-adjust: none;
+			background-color: Highlight;
+			border-color: Highlight;
+			color: HighlightText;
+			outline-color: CanvasText;
+		}
+	}
 }

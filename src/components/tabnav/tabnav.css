@@ -86,6 +86,23 @@
 		border-start-end-radius: var(--yeti-radius-sm);
 	}
 
+	/* Forced colors: the system replaces the edge's color and the chip's
+	   fill, so the marked link takes the highlight, at both weights. The
+	   link opts out of the system's adjusting, which would draw a backplate
+	   in the page's background behind its text and hide the highlight's
+	   text color. Its ring is drawn inside it, on the highlight, so it takes
+	   the highlight's text color. */
+	@media (forced-colors: active) {
+		.tabnav > ul > li > a[aria-current]:not([aria-current="false"]),
+		.tabnav[data-emphasis="high"] > ul > li > a[aria-current]:not([aria-current="false"]) {
+			forced-color-adjust: none;
+			background-color: Highlight;
+			border-block-end-color: Highlight;
+			color: HighlightText;
+			outline-color: HighlightText;
+		}
+	}
+
 	/* Where a scroll timeline can drive it, the row also fades out at
 	   whichever edge has more links beyond it, on top of the scrollbar. The
 	   list's own inline scroll position runs the animation: at the start only

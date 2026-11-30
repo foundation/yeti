@@ -39,6 +39,17 @@
 		background-color: var(--yeti-color-border-strong);
 	}
 
+	/* Forced colors: the rail and the markers are drawn only by a
+	   background, which the system would replace with the page's own, so
+	   they keep their drawing in the text color. */
+	@media (forced-colors: active) {
+		.timeline::before,
+		.timeline > li::before {
+			forced-color-adjust: none;
+			background-color: CanvasText;
+		}
+	}
+
 	/* Alternate: a centred rail, entries on either side of it. */
 	@container (inline-size >= 48rem) {
 		.timeline[data-alternate]::before { inset-inline-start: calc(50% - 1px); }

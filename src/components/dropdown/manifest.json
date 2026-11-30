@@ -48,6 +48,7 @@
     }
   ],
   "tokens": [
+    { "name": "--yeti-border-width", "public": true, "description": "Width of the edge the panel keeps in forced colors." },
     { "name": "--_yeti-turn", "public": false },
     { "name": "--_yeti-nudge", "public": false },
     { "name": "--_yeti-dropdown-item-radius", "public": false },

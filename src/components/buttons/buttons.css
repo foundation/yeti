@@ -32,4 +32,11 @@
 		z-index: 1;
 		outline-offset: -2px;
 	}
+
+	/* Forced colors: a pressed member is filled with the highlight (see
+	   button), and its ring is drawn inside it, so the ring takes the
+	   highlight's text color. */
+	@media (forced-colors: active) {
+		.buttons[data-affix] > .button:is([aria-pressed="true"], :has(> input:checked)) { outline-color: HighlightText; }
+	}
 }

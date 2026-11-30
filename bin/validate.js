@@ -839,7 +839,7 @@ export function validateNoMediaQueries(srcDir) {
 	const dirs = ['layouts', 'recipes', 'components'].map((d) => path.join(srcDir, d)).filter((d) => fs.existsSync(d));
 	for (const file of dirs.flatMap((d) => walkFiles(d)).filter((f) => f.endsWith('.css'))) {
 		const text = stripComments(fs.readFileSync(file, 'utf8'));
-		const m = text.match(/@media\b(?!\s*\(forced-colors:\s*active\))/);
+		const m = text.match(/@media\b(?!\s*\(\s*forced-colors\s*:\s*active\s*\)\s*\{)/);
 		if (m) errors.push({ file, line: text.slice(0, m.index).split('\n').length, message: 'layouts are intrinsic; use container-relative techniques, not media queries' });
 	}
 	return errors;

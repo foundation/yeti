@@ -59,6 +59,13 @@
 		visibility: visible;
 	}
 
+	/* Forced colors: the system paints the bubble in the page's own
+	   background, so an outline keeps its edge. The caret is lost with its
+	   fill, which is decoration. */
+	@media (forced-colors: active) {
+		.tooltip > [role="tooltip"] { outline: var(--yeti-border-width) solid CanvasText; }
+	}
+
 	/* Anchored, so a scroller cannot clip it. The name is scoped to this
 	   tooltip, so a page of them each hang off their own trigger. */
 	@supports (anchor-name: --a) and (anchor-scope: --a) and (position-anchor: --a) and (position-area: block-start) {

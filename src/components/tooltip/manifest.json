@@ -14,6 +14,7 @@
     { "selector": "> [role=\"tooltip\"]", "min": 1, "max": 1, "description": "The bubble; the trigger names it with aria-describedby." }
   ],
   "tokens": [
+    { "name": "--yeti-border-width", "public": true, "description": "Width of the edge the bubble keeps in forced colors." },
     { "name": "--yeti-tooltip-surface", "public": true, "description": "Background of the bubble." },
     { "name": "--yeti-tooltip-text", "public": true, "description": "Text of the bubble." },
     { "name": "--yeti-tooltip-radius", "public": true, "description": "Corner of the bubble." },

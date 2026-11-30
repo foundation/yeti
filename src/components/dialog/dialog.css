@@ -124,4 +124,10 @@
 	.dialog > button[data-close]:hover { background-color: color-mix(in oklch, currentColor 12%, transparent); }
 	.dialog > button[data-close] + * { margin-block-start: 0; }
 	.dialog > button[data-close] + :is(h1, h2, h3, h4, h5, h6) { padding-inline-end: var(--yeti-control-size); }
+
+	/* Forced colors: the system drops the shadow and paints the dialog in
+	   the page's own background, so an outline keeps its edge. */
+	@media (forced-colors: active) {
+		.dialog { outline: var(--yeti-border-width) solid CanvasText; }
+	}
 }

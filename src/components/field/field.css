@@ -212,6 +212,19 @@
 		.field input[type="range"] {
 			appearance: auto;
 		}
+		/* The range's own track and thumb rules would still size and offset
+		   the parts inside the system's drawing, lifting the thumb off the
+		   track, so they go back to the browser's too. Each engine's parts
+		   are a rule of their own, since a selector one engine does not know
+		   drops the whole rule. */
+		.field input[type="range"]::-webkit-slider-runnable-track,
+		.field input[type="range"]::-webkit-slider-thumb {
+			all: revert;
+		}
+		.field input[type="range"]::-moz-range-track,
+		.field input[type="range"]::-moz-range-thumb {
+			all: revert;
+		}
 		.field input[type="checkbox"][role="switch"] {
 			forced-color-adjust: none;
 			background-color: Canvas;

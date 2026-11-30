@@ -232,4 +232,22 @@
 	   the edge reads as the thing that moves. */
 	.demo > [data-preview] ~ [role="separator"]:is(:hover, :focus-visible, :active) { --_yeti-demo-grip: var(--yeti-color-focus); }
 	.demo > [data-preview]:has(~ [role="separator"]:is(:hover, :focus-visible, :active)) { border-inline-end-color: var(--yeti-color-focus); }
+
+	/* Forced colors: the grip is drawn only by a background, which the
+	   system would replace with the page's own, leaving a gap in the box's
+	   edge where the grip should be. It keeps its drawing in system colors:
+	   the text color at rest, the highlight while engaged, its two lines in
+	   the page's background. */
+	@media (forced-colors: active) {
+		.demo > [data-preview] ~ [role="separator"] {
+			forced-color-adjust: none;
+			--_yeti-demo-grip: CanvasText;
+			background:
+				linear-gradient(Canvas 0 0) 50% calc(50% - 0.125rem) / 50% 1px no-repeat,
+				linear-gradient(Canvas 0 0) 50% calc(50% + 0.125rem) / 50% 1px no-repeat,
+				var(--_yeti-demo-grip);
+			outline-color: CanvasText;
+		}
+		.demo > [data-preview] ~ [role="separator"]:is(:hover, :focus-visible, :active) { --_yeti-demo-grip: Highlight; }
+	}
 }

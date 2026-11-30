@@ -58,6 +58,11 @@
   ],
   "tokens": [
     {
+      "name": "--yeti-border-width",
+      "public": true,
+      "description": "Width of the edge the dialog keeps in forced colors."
+    },
+    {
       "name": "--yeti-dialog-surface",
       "public": true,
       "description": "Background of the dialog."
