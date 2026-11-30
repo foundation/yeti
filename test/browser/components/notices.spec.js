@@ -81,6 +81,26 @@ test.describe('notices', () => {
 		near(first.left, second.left, 'one column');
 	});
 
+	test('at the top the stack grows downward, newest last', async ({ page }) => {
+		await load(page);
+		await show(page, 'top');
+		const first = await rect(page, '#top-first');
+		const second = await rect(page, '#top-second');
+		expect(second.top).toBeGreaterThan(first.bottom);
+		near(first.left, second.left, 'one column');
+	});
+
+	test('a close button in the region takes the click', async ({ page }) => {
+		await load(page);
+		await show(page, 'notices');
+		const button = await rect(page, '#first > [data-close]');
+		const hit = await page.evaluate(([x, y]) => {
+			const el = document.elementFromPoint(x, y);
+			return { onButton: !!el?.closest('#first > [data-close]'), tag: el?.tagName };
+		}, [button.left + button.width / 2, button.top + button.height / 2]);
+		expect(hit.onButton, `hit ${hit.tag}`).toBe(true);
+	});
+
 	test('the region takes no clicks, its messages do', async ({ page }) => {
 		await load(page);
 		await show(page, 'notices');
@@ -100,6 +120,12 @@ test.describe('notices', () => {
 
 	test('a closed region shows nothing', async ({ page }) => {
 		await load(page);
+		// notify.js opens the region on load, so it is closed here by hand.
+		await page.evaluate(() => {
+			const el = document.getElementById('notices');
+			if (el.matches(':popover-open')) el.hidePopover();
+		});
+		await painted(page);
 		expect(await page.evaluate(() => document.getElementById('notices').matches(':popover-open'))).toBe(false);
 		expect(await style(page, '#notices', 'display')).toBe('none');
 		expect((await rect(page, '#first')).height).toBe(0);

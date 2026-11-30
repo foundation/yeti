@@ -39,7 +39,7 @@ A link that is a button, `<a class="button">`, is drawn as a button and never un
 
 ## Buttons that copy and share
 
-`data-action` makes a button do one thing that the browser keeps for script. It takes `copy` or `share`. Both need the optional module `button.js`. Without the module such a button does nothing at all, so on a page that does not load it, leave the button out, or add it with the script that loads the module.
+`data-action` makes a button do one thing that the browser keeps for script. It takes `copy` or `share`. Both need the optional module `button.js`. A third value, `notify`, raises a notice; it belongs to `notify.js`, and the [notices](notices.md) page covers it. Without the module such a button does nothing at all, so on a page that does not load it, leave the button out, or add it with the script that loads the module.
 
 ```html
 <pre id="install"><code>npm install @foundation/yeti</code></pre>

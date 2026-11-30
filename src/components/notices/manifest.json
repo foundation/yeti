@@ -13,7 +13,7 @@
     { "selector": "> .alert", "min": 0, "max": null, "description": "A message. The region is empty until one arrives." }
   ],
   "markers": [
-    { "name": "data-timeout", "type": "string", "on": "> .alert", "description": "Seconds before notify.js closes this notice" }
+    { "name": "data-timeout", "type": "string", "on": "> .alert", "description": "Seconds before notify.js closes this notice. The count pauses while the pointer is over it, focus is in it or the page is hidden, and a notice holding a control ignores it." }
   ],
   "tokens": [
     { "name": "--yeti-space-md", "public": true, "description": "The margin between the region and the edges of the screen." },
@@ -27,7 +27,10 @@
     "keyboard": [],
     "notes": "The region is the live region: aria-live=\"polite\", so each message added to it is announced when the reader pauses, and a name such as aria-label=\"Notifications\". It must be open before the first message arrives, which notify.js does on load. A message that must interrupt carries role=\"alert\". Escape does not close the region, and nothing in it takes focus on its own. While a modal dialog is open, a notice cannot be focused or clicked."
   },
-  "js": null,
+  "js": [{ "module": "notify.js", "optional": true, "events": [
+    { "name": "yeti:notify", "description": "Dispatched on a notice once it is in the region." },
+    { "name": "yeti:close", "description": "Dispatched on a timed notice after its fade and before it is removed, while it is still in the page, as alert.js does for a close by hand." }
+  ] }],
   "support": {
     "unguarded": ["popover", "@starting-style", "dvh unit"],
     "guarded": []

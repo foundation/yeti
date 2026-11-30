@@ -5,6 +5,8 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Notices fixture</title>
 	<link rel="stylesheet" href="../../../../src/yeti.css">
+	<script type="module" src="../../../../src/components/alert/alert.js"></script>
+	<script type="module" src="../../../../src/components/notices/notify.js"></script>
 	<style>#stage { inline-size: 100%; }</style>
 </head>
 <body>
@@ -13,7 +15,29 @@
 		<div id="stage">
 			<p>The page behind the notices, which stays usable while they show.</p>
 			<button class="button" type="button" id="behind">A button behind the region</button>
+			<button class="button" type="button" id="raise" data-action="notify" data-target="saved">Save</button>
+			<button class="button" type="button" id="raise-timed" data-action="notify" data-target="timed">Save for a while</button>
+			<button class="button" type="button" id="raise-link" data-action="notify" data-target="with-link">Delete</button>
+			<button class="button" type="button" id="raise-missing" data-action="notify" data-target="nothing">Names nothing</button>
 		</div>
+		<template id="saved">
+			<div class="alert" data-variant="success">
+				<div>Saved from a button.</div>
+				<button type="button" data-close aria-label="Dismiss">×</button>
+			</div>
+		</template>
+		<template id="timed">
+			<div class="alert" data-timeout="6">
+				<div>Saved for six seconds.</div>
+				<button type="button" data-close aria-label="Dismiss">×</button>
+			</div>
+		</template>
+		<template id="with-link">
+			<div class="alert" data-timeout="6">
+				<div>Moved to the bin. <a href="#undo">Undo</a></div>
+				<button type="button" data-close aria-label="Dismiss">×</button>
+			</div>
+		</template>
 		<div class="notices" id="notices" popover="manual" aria-live="polite" aria-label="Notifications">
 			<div class="alert" id="first" data-variant="success">
 				<div>Saved.</div>
@@ -26,6 +50,7 @@
 		</div>
 		<div class="notices" id="top" popover="manual" aria-live="polite" aria-label="Notifications at the top" data-placement="top">
 			<div class="alert" id="top-first"><div>Upload started.</div></div>
+			<div class="alert" id="top-second"><div>Upload finished.</div></div>
 		</div>
 	</main>
 </body>

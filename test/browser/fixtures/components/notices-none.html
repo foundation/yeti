@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Notices fixture, with no region</title>
+	<link rel="stylesheet" href="../../../../src/yeti.css">
+	<script type="module" src="../../../../src/components/alert/alert.js"></script>
+	<script type="module" src="../../../../src/components/notices/notify.js"></script>
+</head>
+<body>
+	<main>
+		<h1>A page that raises a notice but has no region</h1>
+		<button class="button" type="button" id="raise" data-action="notify" data-target="saved">Save</button>
+		<template id="saved">
+			<div class="alert" data-variant="success">
+				<div>Saved from a button.</div>
+				<button type="button" data-close aria-label="Dismiss">×</button>
+			</div>
+		</template>
+	</main>
+</body>
+</html>
