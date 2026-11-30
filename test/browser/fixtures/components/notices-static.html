@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Notices fixture, without notify.js</title>
+	<link rel="stylesheet" href="../../../../src/yeti.css">
+	<script type="module" src="../../../../src/components/alert/alert.js"></script>
+</head>
+<body>
+	<main>
+		<h1>A page with notices and no notify.js</h1>
+		<p>The page behind the notices.</p>
+		<div class="notices" id="notices" popover="manual" aria-live="polite" aria-label="Notifications">
+			<div class="alert" id="first" data-variant="success">
+				<div>Saved.</div>
+				<button type="button" data-close aria-label="Dismiss">×</button>
+			</div>
+		</div>
+		<div class="notices" id="empty" popover="manual" aria-live="polite" aria-label="Notifications at the top" data-placement="top">
+		</div>
+	</main>
+</body>
+</html>

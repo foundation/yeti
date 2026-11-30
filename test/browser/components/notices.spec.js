@@ -118,17 +118,58 @@ test.describe('notices', () => {
 		expect(hit.inRegion, `hit ${hit.tag}`).toBe(false);
 	});
 
-	test('a closed region shows nothing', async ({ page }) => {
+	test('a closed, empty region shows nothing', async ({ page }) => {
 		await load(page);
-		// notify.js opens the region on load, so it is closed here by hand.
+		// notify.js opens the region on load, so it is closed and emptied
+		// here by hand: a closed region that holds notices still shows them.
 		await page.evaluate(() => {
 			const el = document.getElementById('notices');
 			if (el.matches(':popover-open')) el.hidePopover();
+			el.replaceChildren();
 		});
 		await painted(page);
 		expect(await page.evaluate(() => document.getElementById('notices').matches(':popover-open'))).toBe(false);
 		expect(await style(page, '#notices', 'display')).toBe('none');
-		expect((await rect(page, '#first')).height).toBe(0);
+		expect((await rect(page, '#notices')).height).toBe(0);
+	});
+
+	// Without notify.js the region is never opened. Notices written into it
+	// still show, in the same corner, outside the top layer.
+	const loadStatic = async (page) => {
+		await page.setViewportSize({ width: 1280, height: 800 });
+		const response = await page.goto('/test/browser/fixtures/components/notices-static.html');
+		expect(response.status()).toBe(200);
+		await painted(page);
+	};
+
+	test('without notify.js a region that holds notices shows them at the bottom inline end', async ({ page }) => {
+		await loadStatic(page);
+		expect(await page.evaluate(() => document.getElementById('notices').matches(':popover-open'))).toBe(false);
+		expect(await style(page, '#notices', 'display')).toBe('flex');
+		expect(await style(page, '#notices', 'position')).toBe('fixed');
+		const margin = await token(page, '--yeti-space-md');
+		const vp = await viewport(page);
+		const r = await rect(page, '#notices');
+		near(vp.width - r.right, margin, 'right margin');
+		near(vp.height - r.bottom, margin, 'bottom margin');
+		near(r.width, await token(page, '--yeti-width-xs'), 'width');
+		const first = await rect(page, '#first');
+		expect(first.height).toBeGreaterThan(0);
+		near(first.bottom, r.bottom, 'notice at the foot of the region');
+	});
+
+	test('without notify.js an empty region shows nothing', async ({ page }) => {
+		await loadStatic(page);
+		expect(await style(page, '#empty', 'display')).toBe('none');
+		expect((await rect(page, '#empty')).height).toBe(0);
+	});
+
+	test('without notify.js the close button still closes a notice', async ({ page }) => {
+		await loadStatic(page);
+		await page.click('#first [data-close]');
+		await expect(page.locator('#first')).toHaveCount(0);
+		await painted(page);
+		expect(await style(page, '#notices', 'display')).toBe('none');
 	});
 
 	test('a long stack scrolls', async ({ page }) => {

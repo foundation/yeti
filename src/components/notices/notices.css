@@ -1,8 +1,9 @@
 /* Notices: the region in a corner where messages that arrive on their own
    stack up, also called toasts or snackbars. The region is a manual popover,
    so it sits in the top layer above the page and nothing closes it but
-   script; notify.js opens it on load. It draws nothing of its own: each
-   message is an .alert, and the region only places them. */
+   script; notify.js opens it on load. Without that module a region that
+   holds notices shows them anyway, in its corner. It draws nothing of its
+   own: each message is an .alert, and the region only places them. */
 @layer yeti.components {
 	.notices {
 		/* The user agent centers a popover with inset 0 and an auto margin,
@@ -38,9 +39,12 @@
 		inset-block-start: var(--yeti-space-md);
 	}
 
-	/* Only an open region is laid out. A display set on .notices alone would
-	   outrank the user agent's display: none on a closed popover and show it. */
-	.notices:popover-open {
+	/* Only an open region is laid out, or a closed one that already holds
+	   notices. A display set on .notices alone would outrank the user agent's
+	   display: none on a closed popover and show an empty one. The closed case
+	   is the page without notify.js: notices written into the region still
+	   show, in the same corner, though outside the top layer. */
+	.notices:is(:popover-open, :has(> *)) {
 		display: flex;
 		flex-direction: column;
 		gap: var(--yeti-space-sm);

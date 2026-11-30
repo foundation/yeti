@@ -32,7 +32,7 @@
     { "name": "yeti:close", "description": "Dispatched on a timed notice after its fade and before it is removed, while it is still in the page, as alert.js does for a close by hand." }
   ] }],
   "support": {
-    "unguarded": ["popover", "@starting-style", "dvh unit"],
+    "unguarded": ["popover", "@starting-style", "dvh unit", ":has()"],
     "guarded": []
   },
   "since": "7.0.0",

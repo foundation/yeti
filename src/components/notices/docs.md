@@ -27,11 +27,13 @@ Its width is the `xs` width, or the screen less a margin each side when that is 
 
 A message fades in over the fast duration when it arrives, which reduced motion collapses. Nothing slides. The close button is the alert's own `data-close`, which `alert.js` wires up, so a page with notices that can be closed loads `alert.js`.
 
-The region is closed until script opens it. `notify.js` opens it on load, so without that module nothing in it shows. A notice already in the region when the page loads, such as a "Saved" after a redirect, shows once the module runs.
+`notify.js` opens the region on load. A notice already in the region when the page loads, such as a "Saved" after a redirect, shows in the top layer once the module runs.
 
 ## Loading the modules
 
 A page with notices loads two modules. `notify.js` opens the region, raises notices and closes timed ones. `alert.js` closes a notice when its close button is clicked. `yeti.js` holds both.
+
+Both are optional. Without `notify.js` a region that holds notices when the page loads still shows them, in the same corner, but not in the top layer, so something on the page placed above it can cover it. An empty region shows nothing. Nothing raises a notice from a button, `data-timeout` is ignored, and no `yeti:notify` is dispatched. With `alert.js` loaded, the close button still works.
 
 ```html
 <script type="module" src="…/js/alert.js"></script>
@@ -100,4 +102,4 @@ The region is the live region. Give it `aria-live="polite"`, so each message add
 
 - While a modal dialog is open, everything outside it is inert, so a notice cannot be focused or clicked. Feedback for something inside a dialog belongs in the dialog.
 - A dropdown or popover opened after the region sits above it in the top layer, so it can cover a notice in the same corner.
-- Without `notify.js` the region stays closed and nothing shows.
+- Without `notify.js` only the notices written into the page show, outside the top layer, and none closes on its own.
