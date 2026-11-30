@@ -202,4 +202,26 @@
 		border-radius: var(--yeti-control-radius);
 	}
 	fieldset.field > legend { padding-inline: var(--yeti-space-xs); }
+
+	/* Forced colors: the system replaces author colors, so a checked box or a
+	   range filled only by a background color would look unchecked. Those
+	   controls go back to the system's own drawing. The switch is drawn by
+	   hand, so it keeps its own drawing in system colors. */
+	@media (forced-colors: active) {
+		.field input:is([type="checkbox"], [type="radio"]):not([role="switch"]),
+		.field input[type="range"] {
+			appearance: auto;
+		}
+		.field input[type="checkbox"][role="switch"] {
+			forced-color-adjust: none;
+			background-color: Canvas;
+			border-color: CanvasText;
+			background-image: radial-gradient(circle, CanvasText 0 0.4em, transparent 0.45em);
+		}
+		.field input[type="checkbox"][role="switch"]:checked {
+			background-color: Highlight;
+			border-color: CanvasText;
+			background-image: radial-gradient(circle, HighlightText 0 0.4em, transparent 0.45em);
+		}
+	}
 }

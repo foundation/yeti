@@ -29,4 +29,14 @@
 	@keyframes yeti-spin {
 		to { rotate: 1turn; }
 	}
+
+	/* Forced colors: a faint ring with a bright leading edge, in system colors. */
+	@media (forced-colors: active) {
+		.spinner,
+		.button[aria-busy="true"]::after {
+			forced-color-adjust: none;
+			border-color: GrayText;
+			border-block-start-color: Highlight;
+		}
+	}
 }

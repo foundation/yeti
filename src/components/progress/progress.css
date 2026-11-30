@@ -75,4 +75,14 @@
 		from { scale: 0 1; }
 		to { scale: 1 1; }
 	}
+
+	/* Forced colors: the native bar goes back to the system's drawing; the
+	   reading bar's fill is a pseudo-element, so it is set in text color. */
+	@media (forced-colors: active) {
+		progress.progress { appearance: auto; }
+		.progress[data-scroll]::before {
+			forced-color-adjust: none;
+			background-color: CanvasText;
+		}
+	}
 }

@@ -831,13 +831,15 @@ export function validateVocabulary(root, entries = []) {
 	return errors;
 }
 
-/** Layouts respond to their container, never the viewport. */
+/** Layouts respond to their container, never the viewport. The one query
+ *  allowed is forced colors, which reads the visitor's display mode and not a
+ *  width, so it is not a layout query. */
 export function validateNoMediaQueries(srcDir) {
 	const errors = [];
 	const dirs = ['layouts', 'recipes', 'components'].map((d) => path.join(srcDir, d)).filter((d) => fs.existsSync(d));
 	for (const file of dirs.flatMap((d) => walkFiles(d)).filter((f) => f.endsWith('.css'))) {
 		const text = stripComments(fs.readFileSync(file, 'utf8'));
-		const m = text.match(/@media\b/);
+		const m = text.match(/@media\b(?!\s*\(forced-colors:\s*active\))/);
 		if (m) errors.push({ file, line: text.slice(0, m.index).split('\n').length, message: 'layouts are intrinsic; use container-relative techniques, not media queries' });
 	}
 	return errors;
