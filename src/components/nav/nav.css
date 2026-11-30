@@ -447,6 +447,21 @@
 	}
 	.nav > ul[popover]:popover-open .dropdown:is(:has(> a), :has(> button[aria-expanded])) > [popover] a[aria-current]:where(:not(.button)) { font-weight: var(--yeti-weight-strong); }
 
+	/* Forced colors: a current page inside one of the nav's dropdowns takes
+	   the highlight, as the current link in the bar does, in a floating
+	   panel and in the open panel. The second selector is the panel's hover
+	   rule above narrowed to the current link, so it weighs the same, comes
+	   later, and the pointer does not take the highlight away. */
+	@media (forced-colors: active) {
+		.nav .dropdown > [popover] a[aria-current]:where(:not(.button)),
+		.nav > ul[popover]:popover-open .dropdown:is(:has(> a), :has(> button[aria-expanded])) > [popover] :is(a:where(:not(.button)), .dropdown > button:first-child)[aria-current] {
+			forced-color-adjust: none;
+			background-color: Highlight;
+			color: HighlightText;
+			outline-color: CanvasText;
+		}
+	}
+
 	/* In a screen panel everything is centred, so a submenu's pages are too:
 	   no indent, and no full-width rows. The hierarchy shows as size instead,
 	   one step smaller per level, because the font size compounds through the

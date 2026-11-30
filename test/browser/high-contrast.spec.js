@@ -91,37 +91,110 @@ test.describe('forced colors: form controls', () => {
 		await open(page, 'button');
 		const top = await style(page, '#busy', 'border-top-color', '::after');
 		const right = await style(page, '#busy', 'border-right-color', '::after');
+		expect(top).toBe(await systemColor(page, 'Highlight'));
 		expect(top).not.toBe(right);
 	});
 });
 
 test.describe('forced colors: states and edges', () => {
-	// Each pair is a marked item and a sibling at rest in the same fixture.
+	// A nav's split parent, its link and its toggle inside a .dropdown, as
+	// the guide shows it. No fixture has one marked current, so the test
+	// adds it to the bottom bar's list.
+	const splitParent = (page) => page.locator('#bar-menu').evaluate((list) => {
+		list.insertAdjacentHTML('beforeend', '<li><div class="dropdown"><a href="#" id="x-split" aria-current="page">Split</a><button type="button" popovertarget="x-split-menu" aria-label="Split pages"></button><ul id="x-split-menu" popover role="list"><li><a href="#">Page</a></li></ul></div></li>');
+	});
+	// The nav's tree below its threshold, its panel open. The groups inside
+	// a panel show their pages in place.
+	const navPanel = async (page) => {
+		await page.setViewportSize({ width: 400, height: 700 });
+		await page.locator('#nt-toggle').click();
+		await expect(page.locator('#nt-leaf')).toBeVisible();
+	};
+
+	// Each row is a marked item and a sibling at rest in the same fixture,
+	// and what to do to the page first, if anything.
 	const marked = [
 		['button', '#pressed', '#md'],
+		['button', '#pressed-medium', '#md'],
 		['buttons', '#pressed-group > [aria-pressed="true"]', '#pressed-group > [aria-pressed="false"]'],
 		['buttons', '#s1', '#s2'],
 		['pagination', '#p2', '#p3'],
 		['tabs', '#t1', '#t2'],
 		['tabs', '#f1', '#f2'],
+		['tabs', '#v1', '#v2'],
+		['tabs', '#vf1', '#vf2'],
 		['tabnav', '#tn-issues', '#tn-code'],
+		['tabnav', '#tn-high-current', '#tn-high-other'],
 		['nav', '#current', '#plain'],
+		['nav-bar', '#bar-home', '#bar-search'],
+		['nav-bar', '#bar-account-link', '#bar-inbox', (page) => page.locator('#bar-account-link').evaluate((a) => a.setAttribute('aria-current', 'page'))],
+		['nav-bar', '#x-split', '#bar-inbox', splitParent],
+		// A current page inside one of the nav's dropdowns, in the bar and
+		// in the open panel, and under the pointer there.
+		['nav', '#nt-leaf', '#nt-lab-leaf'],
+		['nav', '#nt-leaf', '#nt-history', navPanel],
+		['nav', '#nt-leaf', '#nt-history', async (page) => {
+			await navPanel(page);
+			await page.locator('#nt-leaf').hover();
+		}],
 	];
 
 	test('pressed, current and selected take the highlight', async ({ page }) => {
-		for (const [fixture, on, off] of marked) {
+		const viewport = page.viewportSize();
+		for (const [fixture, on, off, prepare] of marked) {
+			await page.setViewportSize(viewport);
 			await open(page, fixture);
-			// tabs.js marks the first tab selected once it runs.
-			if (fixture === 'tabs') await expect(page.locator('#t1')).toHaveAttribute('aria-selected', 'true');
+			// tabs.js marks the first tab of each set selected once it runs.
+			if (fixture === 'tabs') await expect(page.locator(on)).toHaveAttribute('aria-selected', 'true');
+			if (prepare) await prepare(page);
 			const highlight = await systemColor(page, 'Highlight');
-			expect(await style(page, on, 'background-color'), `${fixture} ${on}`).toBe(highlight);
-			expect(await style(page, on, 'color'), `${fixture} ${on}`).toBe(await systemColor(page, 'HighlightText'));
+			// Polled, because a tab or a link eases into its new fill.
+			await expect.poll(() => style(page, on, 'background-color'), { message: `${fixture} ${on}` }).toBe(highlight);
+			await expect.poll(() => style(page, on, 'color'), { message: `${fixture} ${on}` }).toBe(await systemColor(page, 'HighlightText'));
 			// Left to the system, the text gets a backplate in the page's
 			// background, which hides the highlight's text color. The computed
 			// colors above are right either way, so this is what proves the
 			// text is seen.
 			expect(await style(page, on, 'forced-color-adjust'), `${fixture} ${on}`).toBe('none');
 			expect(await style(page, off, 'background-color'), `${fixture} ${off}`).not.toBe(highlight);
+		}
+	});
+
+	// A selected tab's edge, the underline or the side line, is the
+	// highlight too, so the orientation rules that color it must not win.
+	test('a selected tab\'s edge takes the highlight', async ({ page }) => {
+		const edges = [
+			['tabs', '#t1', ['border-block-end-color']],
+			['tabs', '#f1', ['border-block-end-color']],
+			['tabs', '#v1', ['border-inline-end-color']],
+			['tabs', '#vf1', ['border-inline-end-color']],
+			['tabnav', '#tn-issues', ['border-block-end-color']],
+			['tabnav', '#tn-high-current', ['border-block-end-color']],
+		];
+		for (const [fixture, selector, props] of edges) {
+			await open(page, fixture);
+			if (fixture === 'tabs') await expect(page.locator(selector)).toHaveAttribute('aria-selected', 'true');
+			const highlight = await systemColor(page, 'Highlight');
+			for (const prop of props) {
+				await expect.poll(() => style(page, selector, prop), { message: `${selector} ${prop}` }).toBe(highlight);
+			}
+		}
+	});
+
+	// The forced rules are repeated at the weight of the hover rules, so the
+	// pointer must not bring back a fill or a color the system replaces.
+	test('the pointer keeps pressed and disabled buttons in system colors', async ({ page }) => {
+		await open(page, 'button');
+		const highlight = await systemColor(page, 'Highlight');
+		const gray = await systemColor(page, 'GrayText');
+		for (const selector of ['#pressed', '#pressed-medium']) {
+			await page.locator(selector).hover();
+			await expect.poll(() => style(page, selector, 'background-color'), { message: selector }).toBe(highlight);
+			await expect.poll(() => style(page, selector, 'color'), { message: selector }).toBe(await systemColor(page, 'HighlightText'));
+		}
+		for (const selector of ['#disabled', '#disabled-low']) {
+			await page.locator(selector).hover({ force: true });
+			await expect.poll(() => style(page, selector, 'color'), { message: selector }).toBe(gray);
 		}
 	});
 
