@@ -14,7 +14,7 @@ nav_order: 6
 ## Example
 
 <figure class="demo" data-height="md" data-width="lg" data-resize="both">
-<div data-preview="Demo"><iframe title="Demo, live" srcdoc="&lt;base href=&quot;/yeti/&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;/yeti/yeti.css&quot;&gt;&lt;script type=&quot;module&quot; src=&quot;/yeti/yeti.js&quot;&gt;&lt;/script&gt;&lt;script&gt;addEventListener(&quot;click&quot;,function(e){var a=e.target.closest&amp;&amp;e.target.closest(&#39;a[href=&quot;#&quot;]&#39;);if(a)e.preventDefault();});&lt;/script&gt;&lt;body style=&quot;margin:0;padding:var(--yeti-space-md)&quot;&gt;&lt;figure class=&quot;demo&quot; data-height=&quot;md&quot;&gt;&#10;	&lt;div data-preview=&quot;Card&quot;&gt;&lt;/div&gt;&#10;	&lt;details&gt;&#10;		&lt;summary&gt;View Code&lt;/summary&gt;&#10;		&lt;pre&gt;&lt;code&gt;&amp;lt;article class=&quot;card&quot;&amp;gt;&#10;	&amp;lt;h2&amp;gt;Weekend in the hills&amp;lt;/h2&amp;gt;&#10;	&amp;lt;p&amp;gt;Drag the corner.&amp;lt;/p&amp;gt;&#10;&amp;lt;/article&amp;gt;&lt;/code&gt;&lt;/pre&gt;&#10;	&lt;/details&gt;&#10;&lt;/figure&gt;"></iframe></div>
+<div data-preview="Demo"><iframe title="Demo, live" srcdoc="&lt;base href=&quot;/yeti/&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;/yeti/yeti.css&quot;&gt;&lt;script type=&quot;module&quot; src=&quot;/yeti/yeti.js&quot;&gt;&lt;/script&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;/yeti/css/components/demo/demo.css&quot;&gt;&lt;script type=&quot;module&quot; src=&quot;/yeti/js/demo.js&quot;&gt;&lt;/script&gt;&lt;script&gt;addEventListener(&quot;click&quot;,function(e){var a=e.target.closest&amp;&amp;e.target.closest(&#39;a[href=&quot;#&quot;]&#39;);if(a)e.preventDefault();});&lt;/script&gt;&lt;body style=&quot;margin:0;padding:var(--yeti-space-md)&quot;&gt;&lt;figure class=&quot;demo&quot; data-height=&quot;md&quot;&gt;&#10;	&lt;div data-preview=&quot;Card&quot;&gt;&lt;/div&gt;&#10;	&lt;details&gt;&#10;		&lt;summary&gt;View Code&lt;/summary&gt;&#10;		&lt;pre&gt;&lt;code&gt;&amp;lt;article class=&quot;card&quot;&amp;gt;&#10;	&amp;lt;h2&amp;gt;Weekend in the hills&amp;lt;/h2&amp;gt;&#10;	&amp;lt;p&amp;gt;Drag the corner.&amp;lt;/p&amp;gt;&#10;&amp;lt;/article&amp;gt;&lt;/code&gt;&lt;/pre&gt;&#10;	&lt;/details&gt;&#10;&lt;/figure&gt;"></iframe></div>
 
 <details markdown="1">
 <summary>View Code</summary>
@@ -40,6 +40,17 @@ nav_order: 6
 Showing a piece of Yeti markup and letting the reader see how it behaves as its box gets narrower. Documentation, a pattern library, a design-system page. Not for content a reader has to have: the box is a demonstration, and the markup should be on the page as code as well.
 
 ## How it works
+
+The demo is the one part not in `yeti.css` and `yeti.js`, since most sites never show one. A page that does loads its two files after them:
+
+```html
+<link rel="stylesheet" href="…/yeti.css">
+<link rel="stylesheet" href="…/css/components/demo/demo.css">
+<script type="module" src="…/yeti.js"></script>
+<script type="module" src="…/js/demo.js"></script>
+```
+
+The frames it builds load `yeti.css` and `yeti.js` alone, since an example never needs the demo.
 
 The preview box is a size container the reader can drag narrower and wider: from its bottom corner with the browser's own handle, or, with `demo.js` loaded, by a grip on its end edge. Whatever Yeti markup is inside responds exactly as it would anywhere else, because a Yeti component measures its own box; a card puts its picture beside the text once the box reaches `md`. A bar across the top of the box names the example, from the value of `data-preview`, and at its end a label names the stop the box is at, `xs` through `2xl`, flipping at the same widths the components change. That is the framework's responsive model, applied to itself.
 
