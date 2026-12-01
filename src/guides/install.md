@@ -101,6 +101,8 @@ Minified is not transpiled. `light-dark()`, `@starting-style`, container queries
 
 ## A custom build
 
+Most sites do not need one. `yeti.min.css` is about 27 kB gzipped with every part in it, and leaving parts out saves less than it looks: without the carousel, tooltip, popover, notices and steps it is 1.6 kB smaller, and without ten components 2.7 kB. Build your own when you want one file for Yeti, your theme and your own CSS, or to add the demo, which `yeti.css` leaves out.
+
 `yeti.css` is every part of Yeti but the demo in one file. A site that never shows a carousel or a tooltip can leave them out. `dist/css/` is the same stylesheet as separate files, and `dist/css/yeti.css` is a list of `@import` lines, one per file, in the order the full build uses. Copy that file into your project, delete the lines you don't want, and point the paths at `node_modules/@foundation/yeti/dist/css/`:
 
 ```css
@@ -130,6 +132,18 @@ npx esbuild site.css --bundle --minify --outfile=site.min.css
 ```
 
 `npx` fetches [esbuild](https://esbuild.github.io) the first time and runs it; there is nothing to configure. Link `site.min.css` in place of `yeti.css`. The bundle keeps Yeti's layers and their order, because they are written in the CSS itself, so a theme linked after it still lands where the [theming guide](theming.md) says.
+
+To add a part rather than remove one, start from the whole of Yeti and list what goes after it. This `site.css` is Yeti, the demo, a theme and the site's own styles, and the same command bundles it into one file:
+
+```css
+/* site.css: all of Yeti, plus the demo, a theme and the site's own styles */
+@import "../node_modules/@foundation/yeti/dist/yeti.css";
+@import "../node_modules/@foundation/yeti/dist/css/components/demo/demo.css";
+@import "./theme.css";
+@import "./styles.css";
+```
+
+Every Yeti file names its own layer, and so does a theme, so bundling them together changes nothing about which rules win: the theme lands where the [theming guide](theming.md) says, and your own unlayered styles beat everything in Yeti.
 
 Scripts need no build: load only the modules for the components you kept, one `script` tag each, as [a module](#a-module) below describes. To ship them as one file instead, list them in a `site.js`, using the package's own paths:
 
