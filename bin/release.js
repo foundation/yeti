@@ -3,8 +3,8 @@
 // and zips dist/. It never commits, tags, or publishes; those stay manual
 // steps so a human reviews the diff first. A release merges back into
 // develop, never master, which still holds Foundation 6, so git flow's own
-// finish must not be used. Runs validate and both test suites first, so a
-// red tree cannot be released.
+// finish must not be used. Runs validate, both test suites and the
+// screenshots first, so a red tree cannot be released.
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -20,6 +20,16 @@ export function stampVersion(packageJsonText, version) {
 	const pkg = JSON.parse(packageJsonText);
 	pkg.version = version;
 	return `${JSON.stringify(pkg, null, 2)}\n`;
+}
+
+// package-lock.json carries the version twice: at the top and on the root
+// package entry. Dependencies keep theirs.
+export function stampLockVersion(lockText, version) {
+	if (!VERSION_RE.test(version)) throw new Error(`invalid version "${version}"`);
+	const lock = JSON.parse(lockText);
+	lock.version = version;
+	if (lock.packages?.['']) lock.packages[''].version = version;
+	return `${JSON.stringify(lock, null, 2)}\n`;
 }
 
 export function checkGitState(root) {
@@ -38,6 +48,7 @@ export const CHECKS = [
 	{ name: 'validate', command: ['npm', 'run', 'validate'] },
 	{ name: 'test:tools', command: ['npm', 'run', 'test:tools'] },
 	{ name: 'test:browser', command: ['npm', 'run', 'test:browser'] },
+	{ name: 'test:screenshots', command: ['npm', 'run', 'test:screenshots'] },
 ];
 
 const defaultRunner = (command, cwd) => spawnSync(command[0], command.slice(1), { cwd, stdio: 'inherit' }).status ?? 1;
@@ -77,6 +88,8 @@ if (isMain) {
 
 	const pkgPath = path.join(root, 'package.json');
 	fs.writeFileSync(pkgPath, stampVersion(fs.readFileSync(pkgPath, 'utf8'), version));
+	const lockPath = path.join(root, 'package-lock.json');
+	fs.writeFileSync(lockPath, stampLockVersion(fs.readFileSync(lockPath, 'utf8'), version));
 
 	const built = build({ root });
 	for (const e of built.errors) console.error(formatError(root, e));
