@@ -51,7 +51,7 @@ Those three are the ones that repeat. Here is the whole list, every attribute th
 | `data-more` | boolean | nav (li) |
 | `data-min` | `none`, `3xs`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl` | stats |
 | `data-numeric` | boolean | table (td, th) |
-| `data-orientation` | `horizontal`, `vertical` | tabs |
+| `data-orientation` | `horizontal`, `vertical` | steps, tabs |
 | `data-panel` | `drawer` | dialog |
 | `data-panel` | `sheet`, `drawer`, `screen`, `bar` | nav |
 | `data-placement` | `top`, `bottom`, `start`, `end` | dialog, popover, tooltip |

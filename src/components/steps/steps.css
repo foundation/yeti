@@ -3,7 +3,8 @@
    it as upcoming, and with no current item every step is upcoming. Each item
    has a numbered marker from a counter, a check once it is done, and a rail
    joins the markers. The list is its own container: a column below
-   data-threshold (default sm, 24rem), a row at or above it. */
+   data-threshold (default sm, 24rem), a row at or above it, unless
+   data-orientation fixes one or the other. */
 @layer yeti.components {
 	.steps {
 		--_yeti-marker: calc(var(--_yeti-size-text) * 2);
@@ -106,48 +107,55 @@
 		.steps > li:has(~ [aria-current="step"])::after { background-color: Highlight; }
 	}
 
+	/* data-orientation fixes the direction at any width, and data-threshold
+	   no longer applies. Vertical is the column above, since the row rules
+	   below skip it. Horizontal is the row, drawn here outside any container
+	   condition, so a narrow list keeps it. */
+	.steps[data-orientation="horizontal"] > li { flex-basis: 0%; padding-block-start: calc(var(--_yeti-marker) + var(--yeti-space-xs)); padding-inline-start: 0; }
+	.steps[data-orientation="horizontal"] > li:not(:last-child)::after { inset-block: calc((var(--_yeti-marker) - var(--_yeti-rail)) / 2) auto; inset-inline: var(--_yeti-marker) calc(-1 * var(--_yeti-size-space)); inline-size: auto; block-size: var(--_yeti-rail); }
+
 	/* A row, at or above the threshold: the items share the width, each
 	   label under its marker, the rail across to the next marker.
 	   Thresholds are the width tokens' defaults, literal because a container
 	   condition cannot read a token; sm (24rem) is the default. */
 	@container (inline-size >= 8rem) {
 		/* 3xs (8rem) */
-		.steps[data-threshold="3xs"] > li { flex-basis: 0%; padding-block-start: calc(var(--_yeti-marker) + var(--yeti-space-xs)); padding-inline-start: 0; }
-		.steps[data-threshold="3xs"] > li:not(:last-child)::after { inset-block: calc((var(--_yeti-marker) - var(--_yeti-rail)) / 2) auto; inset-inline: var(--_yeti-marker) calc(-1 * var(--_yeti-size-space)); inline-size: auto; block-size: var(--_yeti-rail); }
+		.steps[data-threshold="3xs"]:not([data-orientation="vertical"]) > li { flex-basis: 0%; padding-block-start: calc(var(--_yeti-marker) + var(--yeti-space-xs)); padding-inline-start: 0; }
+		.steps[data-threshold="3xs"]:not([data-orientation="vertical"]) > li:not(:last-child)::after { inset-block: calc((var(--_yeti-marker) - var(--_yeti-rail)) / 2) auto; inset-inline: var(--_yeti-marker) calc(-1 * var(--_yeti-size-space)); inline-size: auto; block-size: var(--_yeti-rail); }
 	}
 	@container (inline-size >= 12rem) {
 		/* 2xs (12rem) */
-		.steps[data-threshold="2xs"] > li { flex-basis: 0%; padding-block-start: calc(var(--_yeti-marker) + var(--yeti-space-xs)); padding-inline-start: 0; }
-		.steps[data-threshold="2xs"] > li:not(:last-child)::after { inset-block: calc((var(--_yeti-marker) - var(--_yeti-rail)) / 2) auto; inset-inline: var(--_yeti-marker) calc(-1 * var(--_yeti-size-space)); inline-size: auto; block-size: var(--_yeti-rail); }
+		.steps[data-threshold="2xs"]:not([data-orientation="vertical"]) > li { flex-basis: 0%; padding-block-start: calc(var(--_yeti-marker) + var(--yeti-space-xs)); padding-inline-start: 0; }
+		.steps[data-threshold="2xs"]:not([data-orientation="vertical"]) > li:not(:last-child)::after { inset-block: calc((var(--_yeti-marker) - var(--_yeti-rail)) / 2) auto; inset-inline: var(--_yeti-marker) calc(-1 * var(--_yeti-size-space)); inline-size: auto; block-size: var(--_yeti-rail); }
 	}
 	@container (inline-size >= 16rem) {
 		/* xs (16rem) */
-		.steps[data-threshold="xs"] > li { flex-basis: 0%; padding-block-start: calc(var(--_yeti-marker) + var(--yeti-space-xs)); padding-inline-start: 0; }
-		.steps[data-threshold="xs"] > li:not(:last-child)::after { inset-block: calc((var(--_yeti-marker) - var(--_yeti-rail)) / 2) auto; inset-inline: var(--_yeti-marker) calc(-1 * var(--_yeti-size-space)); inline-size: auto; block-size: var(--_yeti-rail); }
+		.steps[data-threshold="xs"]:not([data-orientation="vertical"]) > li { flex-basis: 0%; padding-block-start: calc(var(--_yeti-marker) + var(--yeti-space-xs)); padding-inline-start: 0; }
+		.steps[data-threshold="xs"]:not([data-orientation="vertical"]) > li:not(:last-child)::after { inset-block: calc((var(--_yeti-marker) - var(--_yeti-rail)) / 2) auto; inset-inline: var(--_yeti-marker) calc(-1 * var(--_yeti-size-space)); inline-size: auto; block-size: var(--_yeti-rail); }
 	}
 	@container (inline-size >= 24rem) {
 		/* sm (24rem), the default */
-		.steps:is(:not([data-threshold]), [data-threshold="sm"]) > li { flex-basis: 0%; padding-block-start: calc(var(--_yeti-marker) + var(--yeti-space-xs)); padding-inline-start: 0; }
-		.steps:is(:not([data-threshold]), [data-threshold="sm"]) > li:not(:last-child)::after { inset-block: calc((var(--_yeti-marker) - var(--_yeti-rail)) / 2) auto; inset-inline: var(--_yeti-marker) calc(-1 * var(--_yeti-size-space)); inline-size: auto; block-size: var(--_yeti-rail); }
+		.steps:is(:not([data-threshold]), [data-threshold="sm"]):not([data-orientation="vertical"]) > li { flex-basis: 0%; padding-block-start: calc(var(--_yeti-marker) + var(--yeti-space-xs)); padding-inline-start: 0; }
+		.steps:is(:not([data-threshold]), [data-threshold="sm"]):not([data-orientation="vertical"]) > li:not(:last-child)::after { inset-block: calc((var(--_yeti-marker) - var(--_yeti-rail)) / 2) auto; inset-inline: var(--_yeti-marker) calc(-1 * var(--_yeti-size-space)); inline-size: auto; block-size: var(--_yeti-rail); }
 	}
 	@container (inline-size >= 32rem) {
 		/* md (32rem) */
-		.steps[data-threshold="md"] > li { flex-basis: 0%; padding-block-start: calc(var(--_yeti-marker) + var(--yeti-space-xs)); padding-inline-start: 0; }
-		.steps[data-threshold="md"] > li:not(:last-child)::after { inset-block: calc((var(--_yeti-marker) - var(--_yeti-rail)) / 2) auto; inset-inline: var(--_yeti-marker) calc(-1 * var(--_yeti-size-space)); inline-size: auto; block-size: var(--_yeti-rail); }
+		.steps[data-threshold="md"]:not([data-orientation="vertical"]) > li { flex-basis: 0%; padding-block-start: calc(var(--_yeti-marker) + var(--yeti-space-xs)); padding-inline-start: 0; }
+		.steps[data-threshold="md"]:not([data-orientation="vertical"]) > li:not(:last-child)::after { inset-block: calc((var(--_yeti-marker) - var(--_yeti-rail)) / 2) auto; inset-inline: var(--_yeti-marker) calc(-1 * var(--_yeti-size-space)); inline-size: auto; block-size: var(--_yeti-rail); }
 	}
 	@container (inline-size >= 48rem) {
 		/* lg (48rem) */
-		.steps[data-threshold="lg"] > li { flex-basis: 0%; padding-block-start: calc(var(--_yeti-marker) + var(--yeti-space-xs)); padding-inline-start: 0; }
-		.steps[data-threshold="lg"] > li:not(:last-child)::after { inset-block: calc((var(--_yeti-marker) - var(--_yeti-rail)) / 2) auto; inset-inline: var(--_yeti-marker) calc(-1 * var(--_yeti-size-space)); inline-size: auto; block-size: var(--_yeti-rail); }
+		.steps[data-threshold="lg"]:not([data-orientation="vertical"]) > li { flex-basis: 0%; padding-block-start: calc(var(--_yeti-marker) + var(--yeti-space-xs)); padding-inline-start: 0; }
+		.steps[data-threshold="lg"]:not([data-orientation="vertical"]) > li:not(:last-child)::after { inset-block: calc((var(--_yeti-marker) - var(--_yeti-rail)) / 2) auto; inset-inline: var(--_yeti-marker) calc(-1 * var(--_yeti-size-space)); inline-size: auto; block-size: var(--_yeti-rail); }
 	}
 	@container (inline-size >= 64rem) {
 		/* xl (64rem) */
-		.steps[data-threshold="xl"] > li { flex-basis: 0%; padding-block-start: calc(var(--_yeti-marker) + var(--yeti-space-xs)); padding-inline-start: 0; }
-		.steps[data-threshold="xl"] > li:not(:last-child)::after { inset-block: calc((var(--_yeti-marker) - var(--_yeti-rail)) / 2) auto; inset-inline: var(--_yeti-marker) calc(-1 * var(--_yeti-size-space)); inline-size: auto; block-size: var(--_yeti-rail); }
+		.steps[data-threshold="xl"]:not([data-orientation="vertical"]) > li { flex-basis: 0%; padding-block-start: calc(var(--_yeti-marker) + var(--yeti-space-xs)); padding-inline-start: 0; }
+		.steps[data-threshold="xl"]:not([data-orientation="vertical"]) > li:not(:last-child)::after { inset-block: calc((var(--_yeti-marker) - var(--_yeti-rail)) / 2) auto; inset-inline: var(--_yeti-marker) calc(-1 * var(--_yeti-size-space)); inline-size: auto; block-size: var(--_yeti-rail); }
 	}
 	@container (inline-size >= 80rem) {
 		/* 2xl (80rem) */
-		.steps[data-threshold="2xl"] > li { flex-basis: 0%; padding-block-start: calc(var(--_yeti-marker) + var(--yeti-space-xs)); padding-inline-start: 0; }
-		.steps[data-threshold="2xl"] > li:not(:last-child)::after { inset-block: calc((var(--_yeti-marker) - var(--_yeti-rail)) / 2) auto; inset-inline: var(--_yeti-marker) calc(-1 * var(--_yeti-size-space)); inline-size: auto; block-size: var(--_yeti-rail); }
+		.steps[data-threshold="2xl"]:not([data-orientation="vertical"]) > li { flex-basis: 0%; padding-block-start: calc(var(--_yeti-marker) + var(--yeti-space-xs)); padding-inline-start: 0; }
+		.steps[data-threshold="2xl"]:not([data-orientation="vertical"]) > li:not(:last-child)::after { inset-block: calc((var(--_yeti-marker) - var(--_yeti-rail)) / 2) auto; inset-inline: var(--_yeti-marker) calc(-1 * var(--_yeti-size-space)); inline-size: auto; block-size: var(--_yeti-rail); }
 	}
 }

@@ -114,6 +114,21 @@ test.describe('steps', () => {
 		for (let i = 1; i < lg.length; i += 1) expect(lg[i].top).toBeGreaterThan(lg[i - 1].bottom - 1);
 	});
 
+	test('data-orientation fixes the direction at any width', async ({ page }) => {
+		const column = (list) => { for (let i = 1; i < list.length; i += 1) expect(list[i].top).toBeGreaterThan(list[i - 1].bottom - 1); };
+		const row = (list) => { for (const r of list) expect(r.top).toBeCloseTo(list[0].top, 0); };
+		await open(page, 1000);
+		column(await rects(page, '#vertical > li'));
+		row(await rects(page, '#horizontal > li'));
+		// The rail runs down in the column and across in the row.
+		expect(parseFloat(await pseudo(page, '#c1', '::after', 'height'))).toBeGreaterThan(parseFloat(await pseudo(page, '#c1', '::after', 'width')));
+		expect(parseFloat(await pseudo(page, '#h1', '::after', 'width'))).toBeGreaterThan(parseFloat(await pseudo(page, '#h1', '::after', 'height')));
+		await stage(page, 320);
+		column(await rects(page, '#vertical > li'));
+		row(await rects(page, '#horizontal > li'));
+		expect(parseFloat(await pseudo(page, '#h1', '::after', 'width'))).toBeGreaterThan(parseFloat(await pseudo(page, '#h1', '::after', 'height')));
+	});
+
 	test('the rail follows the done steps', async ({ page }) => {
 		for (const width of [1000, 320]) {
 			await open(page, width);

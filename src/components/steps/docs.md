@@ -30,6 +30,16 @@ The list is a row when it is wide enough and a column below that, by its own wid
 </ol>
 ```
 
+`data-orientation` fixes the direction at any width, and `data-threshold` no longer applies. `vertical` keeps a column, such as in a sidebar beside a long form. `horizontal` keeps a row, so keep its labels short.
+
+```html demo sm
+<ol class="steps" role="list" aria-label="Onboarding" data-orientation="vertical">
+	<li>Create your account</li>
+	<li aria-current="step">Invite your team</li>
+	<li>Connect a project</li>
+</ol>
+```
+
 `data-variant` picks the hue of the done and current markers and defaults to `primary`. `data-size` sets the text, and the markers scale with it.
 
 ## Accessibility

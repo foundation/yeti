@@ -8,7 +8,8 @@
   "attributes": [
     { "name": "data-variant", "type": "enum", "vocabulary": "variant", "default": "primary", "description": "The hue of the done and current markers and of the rail between done steps." },
     { "name": "data-size", "type": "enum", "vocabulary": "size-control", "default": "md", "description": "The text step; the markers scale with it." },
-    { "name": "data-threshold", "type": "enum", "vocabulary": "width", "default": "sm", "description": "The list's own width at or above which the steps sit in a row; below it they stack in a column." }
+    { "name": "data-threshold", "type": "enum", "vocabulary": "width", "default": "sm", "description": "The list's own width at or above which the steps sit in a row; below it they stack in a column." },
+    { "name": "data-orientation", "type": "enum", "vocabulary": "orientation", "description": "Fixes the steps in a row (horizontal) or a column (vertical) at any width, in place of data-threshold. Absent, the list switches by its width." }
   ],
   "classes": [],
   "children": [
