@@ -101,7 +101,12 @@
     {
       "name": "--yeti-field-gap",
       "public": true,
-      "description": "Space between label, control, and hint."
+      "description": "Space between label, control, and hint: half the smallest space stop by default."
+    },
+    {
+      "name": "--yeti-leading-tight",
+      "public": true,
+      "description": "The line height of a label above its control."
     },
     {
       "name": "--yeti-control-size",
@@ -300,12 +305,19 @@
     "notes": "The label's for must match the control's id; the validator checks it. Reference the hint and the error from the control with aria-describedby so both are announced. Use aria-invalid=\"true\" for errors found on the server. The required marker is decoration; the required attribute is what assistive tech reads. A switch is a checkbox with role=\"switch\"; its label reads as the switch's name. A range needs a label like any control, and aria-valuetext when the numbers are not what a person would say. With validate.js loaded, the same aria-invalid is set from the browser's own check when a submit is refused, and the browser's message is written into an empty [data-error]."
   },
   "js": [
-    { "module": "range.js", "optional": true },
+    {
+      "module": "range.js",
+      "optional": true
+    },
     {
       "module": "validate.js",
       "optional": true,
       "events": [
-        { "name": "yeti:invalid", "detail": "{ controls }", "description": "Dispatched on the form when a submit is refused, carrying the invalid controls in document order." }
+        {
+          "name": "yeti:invalid",
+          "detail": "{ controls }",
+          "description": "Dispatched on the form when a submit is refused, carrying the invalid controls in document order."
+        }
       ]
     }
   ],
@@ -320,5 +332,7 @@
   },
   "since": "7.0.0",
   "example": "example.html",
-  "demo": { "height": "xl" }
+  "demo": {
+    "height": "xl"
+  }
 }

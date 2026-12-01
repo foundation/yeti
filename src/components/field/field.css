@@ -19,6 +19,13 @@
 		font-weight: var(--yeti-weight-strong);
 		font-size: var(--_yeti-size-text);
 	}
+	/* A label above its control is one short line that belongs to it, so it
+	   takes the tight leading: the body's 1.5 left half a line of empty
+	   space under it, which read as more gap than the gap itself. A label
+	   beside a box or radio can run to a sentence, so it keeps the body's. */
+	.field:not([data-inline], :has(> input:is([type="checkbox"], [type="radio"]))) > :is(label, legend) {
+		line-height: var(--yeti-leading-tight);
+	}
 
 	/* Text-like controls */
 	.field :is(input:not(:where([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"])), select, textarea) {

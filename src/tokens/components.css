@@ -24,7 +24,9 @@
 		--yeti-card-border: var(--yeti-color-border);
 		--yeti-card-surface: var(--yeti-color-surface-raised);
 
-		--yeti-field-gap: var(--yeti-space-xs);
+		/* Half the smallest space stop: a label belongs to its control, so the
+		   two sit closer than anything else in a form. */
+		--yeti-field-gap: calc(0.5 * var(--yeti-space-xs));
 		/* An off switch: the track's fill and border, and the thumb. */
 		--yeti-switch-track: var(--yeti-control-border);
 		--yeti-switch-thumb: var(--yeti-control-surface);

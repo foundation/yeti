@@ -159,7 +159,8 @@ Attributes that descendants carry, not the root.
 
 | Token | Description |
 | --- | --- |
-| `--yeti-field-gap` | Space between label, control, and hint. |
+| `--yeti-field-gap` | Space between label, control, and hint: half the smallest space stop by default. |
+| `--yeti-leading-tight` | The line height of a label above its control. |
 | `--yeti-control-size` | Minimum height of the control. |
 | `--yeti-control-radius` | Corner of the control. |
 | `--yeti-control-border` | Border of the control at rest. |
