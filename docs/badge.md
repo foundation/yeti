@@ -1,7 +1,7 @@
 ---
 raw: true
 title: "Badge"
-description: "A small inline label for a status or a count, tinted by a hue."
+description: "A small inline label for a status or a count, tinted by a hue. As a link, a button or a label, a chip: it can be selected, and it can hold a remove button."
 nav_group: "Feedback"
 nav_order: 2
 ---
@@ -9,7 +9,7 @@ nav_order: 2
 
 # Badge
 
-<p class="lede">A small inline label for a status or a count, tinted by a hue.</p>
+<p class="lede">A small inline label for a status or a count, tinted by a hue. As a link, a button or a label, a chip: it can be selected, and it can hold a remove button.</p>
 
 ## Example
 
@@ -62,9 +62,69 @@ On a painted band use `data-variant="black"` or `"white"`, the two constants, wh
 </details>
 </figure>
 
+An icon before the text is sized to it.
+
+<figure class="demo" data-height="sm">
+<div data-preview="How it works (3)"><iframe title="How it works (3), live" srcdoc="&lt;base href=&quot;/yeti/&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;/yeti/yeti.css&quot;&gt;&lt;script type=&quot;module&quot; src=&quot;/yeti/yeti.js&quot;&gt;&lt;/script&gt;&lt;script&gt;addEventListener(&quot;click&quot;,function(e){var a=e.target.closest&amp;&amp;e.target.closest(&#39;a[href=&quot;#&quot;]&#39;);if(a)e.preventDefault();});&lt;/script&gt;&lt;body style=&quot;margin:0;padding:var(--yeti-space-md)&quot;&gt;&lt;p&gt;&lt;span class=&quot;badge&quot; data-variant=&quot;success&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;8&quot; cy=&quot;8&quot; r=&quot;5&quot;/&gt;&lt;/svg&gt; Online&lt;/span&gt;&lt;/p&gt;"></iframe></div>
+
+<details markdown="1">
+<summary>View Code</summary>
+
+```html
+<p><span class="badge" data-variant="success"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="5"/></svg> Online</span></p>
+```
+
+</details>
+</figure>
+
+## Chips
+
+A badge that is a link, a button or a label is a chip: a tag, a filter, a chosen value. It takes one step more of the hue on hover.
+
+A filter that turns on and off is a `button` with `aria-pressed`, or a `label` holding a checkbox when the choice is part of a form. Selected, it is filled with the hue, as a pressed button is. A `label` with a radio picks one of a set.
+
+<figure class="demo" data-height="sm">
+<div data-preview="Chips"><iframe title="Chips, live" srcdoc="&lt;base href=&quot;/yeti/&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;/yeti/yeti.css&quot;&gt;&lt;script type=&quot;module&quot; src=&quot;/yeti/yeti.js&quot;&gt;&lt;/script&gt;&lt;script&gt;addEventListener(&quot;click&quot;,function(e){var a=e.target.closest&amp;&amp;e.target.closest(&#39;a[href=&quot;#&quot;]&#39;);if(a)e.preventDefault();});&lt;/script&gt;&lt;body style=&quot;margin:0;padding:var(--yeti-space-md)&quot;&gt;&lt;p class=&quot;cluster&quot; data-gap=&quot;xs&quot;&gt;&#10;	&lt;button class=&quot;badge&quot; type=&quot;button&quot; aria-pressed=&quot;true&quot;&gt;Design&lt;/button&gt;&#10;	&lt;button class=&quot;badge&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;Engineering&lt;/button&gt;&#10;	&lt;label class=&quot;badge&quot;&gt;&lt;input type=&quot;checkbox&quot; name=&quot;team&quot; value=&quot;sales&quot;&gt; Sales&lt;/label&gt;&#10;&lt;/p&gt;"></iframe></div>
+
+<details markdown="1">
+<summary>View Code</summary>
+
+```html
+<p class="cluster" data-gap="xs">
+	<button class="badge" type="button" aria-pressed="true">Design</button>
+	<button class="badge" type="button" aria-pressed="false">Engineering</button>
+	<label class="badge"><input type="checkbox" name="team" value="sales"> Sales</label>
+</p>
+```
+
+</details>
+</figure>
+
+A `button` with `data-close` at the end is a remove button. It draws a small round ×, and a pointer can hit it anywhere within 24px. Yeti does not remove the badge: your script does, since removing a tag or a filter changes data the page owns.
+
+<figure class="demo" data-height="sm">
+<div data-preview="Chips (2)"><iframe title="Chips (2), live" srcdoc="&lt;base href=&quot;/yeti/&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;/yeti/yeti.css&quot;&gt;&lt;script type=&quot;module&quot; src=&quot;/yeti/yeti.js&quot;&gt;&lt;/script&gt;&lt;script&gt;addEventListener(&quot;click&quot;,function(e){var a=e.target.closest&amp;&amp;e.target.closest(&#39;a[href=&quot;#&quot;]&#39;);if(a)e.preventDefault();});&lt;/script&gt;&lt;body style=&quot;margin:0;padding:var(--yeti-space-md)&quot;&gt;&lt;p class=&quot;cluster&quot; data-gap=&quot;xs&quot;&gt;&#10;	&lt;span class=&quot;badge&quot;&gt;Design &lt;button type=&quot;button&quot; data-close aria-label=&quot;Remove Design&quot;&gt;×&lt;/button&gt;&lt;/span&gt;&#10;	&lt;span class=&quot;badge&quot; data-variant=&quot;secondary&quot;&gt;Research &lt;button type=&quot;button&quot; data-close aria-label=&quot;Remove Research&quot;&gt;×&lt;/button&gt;&lt;/span&gt;&#10;&lt;/p&gt;"></iframe></div>
+
+<details markdown="1">
+<summary>View Code</summary>
+
+```html
+<p class="cluster" data-gap="xs">
+	<span class="badge">Design <button type="button" data-close aria-label="Remove Design">×</button></span>
+	<span class="badge" data-variant="secondary">Research <button type="button" data-close aria-label="Remove Research">×</button></span>
+</p>
+```
+
+</details>
+</figure>
+
+A disabled chip, `disabled` on a button or on a label's input, is dimmed and does not change on hover.
+
 ## Accessibility
 
 Color is decoration here; the word is the meaning, so "Live" and "Draft" work with no color at all. A count beside a button or a tab is read as separate text, which is rarely what you want; put it into the control's `aria-label` instead. Text over every tint meets AA in both schemes.
+
+A chip's state is announced from `aria-pressed` or from its checkbox, never from its fill. A remove button needs an `aria-label` that names what it removes, such as "Remove Design", since a bare × reads as "times". When your script removes the badge, move focus to the next chip, or to the field that adds them, so focus is not lost with the button.
 
 ## Attributes
 
@@ -81,6 +141,8 @@ Color is decoration here; the word is the meaning, so "Live" and "Draft" work wi
 ## Children
 
 - `> svg`: 0 to 1. An optional icon, sized to the text.
+- `> [data-close]`: 0 to 1. An optional remove button at the end, a small round x. The page removes the badge when it is clicked.
+- `> input`: 0 to 1. In a label.badge, a checkbox or radio that selects the chip; hidden, still focusable.
 
 ## Tokens
 
@@ -88,6 +150,9 @@ Color is decoration here; the word is the meaning, so "Live" and "Draft" work wi
 
 | Token | Description |
 | --- | --- |
+| `--yeti-opacity-muted` | Opacity of a disabled chip. |
+| `--yeti-color-focus` | The ring a label chip draws for its hidden input. |
+| `--yeti-radius-full` | The remove button's round corner. |
 | `--yeti-badge-radius` | Corner radius; full makes a pill. |
 | `--yeti-badge-weight` | Text weight. |
 | `--yeti-stretch-small` | font-stretch of the badge. |
@@ -120,7 +185,7 @@ Color is decoration here; the word is the meaning, so "Live" and "Draft" work wi
 
 ## Accessibility
 
-- A badge is text. If the color carries meaning, the text must carry it too. A count that belongs to a control goes into that control's accessible name, not beside it.
+- A badge is text. If the color carries meaning, the text must carry it too. A count that belongs to a control goes into that control's accessible name, not beside it. A chip that toggles is a button with aria-pressed, or a label holding a checkbox; the state is announced from that, never from the fill. A remove button needs an aria-label that names what it removes, such as Remove Design; when it removes its badge, move focus to the next chip or the field that adds them, so focus is not lost with the button.
 
 ## Browser support
 

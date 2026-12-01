@@ -54,6 +54,7 @@ Those three are the ones that repeat. Here is the whole list, every attribute th
 | `data-justify` | `start`, `center`, `end` | nav |
 | `data-justify` | `start`, `center`, `end`, `between`, `around`, `evenly` | pagination |
 | `data-lift` | `rise`, `scale` | lift |
+| `data-lines` | `2`, `3`, `4`, `5` | truncate |
 | `data-max` | `3xs`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl` | dialog, popover |
 | `data-min` | `none`, `3xs`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl` | stats |
 | `data-more` | boolean | nav (li) |

@@ -398,7 +398,7 @@ Children:
 
 ## badge (component, class="badge")
 
-A small inline label for a status or a count, tinted by a hue.
+A small inline label for a status or a count, tinted by a hue. As a link, a button or a label, a chip: it can be selected, and it can hold a remove button.
 
 Attributes:
 - data-variant: primary (default) | secondary | success | warning | alert | danger | neutral | black | white — Which hue tints the badge.
@@ -407,6 +407,8 @@ Attributes:
 
 Children:
 - > svg: at least 0, at most 1. An optional icon, sized to the text.
+- > [data-close]: at least 0, at most 1. An optional remove button at the end, a small round x. The page removes the badge when it is clicked.
+- > input: at least 0, at most 1. In a label.badge, a checkbox or radio that selects the chip; hidden, still focusable.
 
 ## breadcrumbs (component, class="breadcrumbs")
 
@@ -840,6 +842,13 @@ Marks an element as belonging to one medium: on the printed page only, or on the
 
 Attributes:
 - data-print: only (default) | none — Which medium the element belongs to: only, on paper and nowhere else, or none, everywhere but paper.
+
+## truncate (utility, class="truncate")
+
+Cuts off text that does not fit with an ellipsis: on one line, or after a set number of lines.
+
+Attributes:
+- data-lines: 2 | 3 | 4 | 5 — Keeps this many lines and cuts the last one with an ellipsis. Absent, the text stays on one line.
 
 ## visually-hidden (utility, class="visually-hidden")
 
