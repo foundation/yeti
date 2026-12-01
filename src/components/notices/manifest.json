@@ -37,5 +37,5 @@
   },
   "since": "7.0.0",
   "example": "example.html",
-  "demo": { "height": "sm" }
+  "demo": { "height": "md" }
 }
