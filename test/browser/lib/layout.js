@@ -27,6 +27,11 @@ export function painted(page) {
 			// finite-duration animation is worth waiting on at all, so an
 			// endless one never holds this up.
 			|| !Number.isFinite(animation.effect?.getComputedTiming?.().activeDuration ?? Infinity)
+			// A scroll-driven animation (tabnav's edge fade, enter's rise)
+			// follows the scroll position, not the clock, so it never
+			// finishes. Firefox reports it running with a finite duration,
+			// so it is told apart by its timeline instead.
+			|| (animation.timeline && animation.timeline !== document.timeline)
 		));
 		const tick = () => { if (settled()) resolve(); else requestAnimationFrame(tick); };
 		tick();
