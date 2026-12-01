@@ -35,4 +35,111 @@
 		block-size: 1em;
 		flex: none;
 	}
+
+	/* A badge that is a link or a button: a chip. It drops the control's own
+	   face and takes one step more of the hue on hover. */
+	:is(a, button, label).badge {
+		appearance: none;
+		font-family: inherit;
+		text-decoration: none;
+		cursor: pointer;
+	}
+	:is(a, button, label).badge:is(:hover, :active) { background-color: var(--_yeti-variant-soft); }
+	:is(a, button, label).badge[data-emphasis="high"]:is(:hover, :active) { background-color: var(--_yeti-variant-strong); }
+	:is(a, button, label).badge[data-emphasis="low"]:is(:hover, :active) { background-color: transparent; text-decoration: underline; }
+
+	/* Disabled, before selected, so a selected chip that is also disabled
+	   keeps its fill. */
+	.badge:is(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
+		opacity: var(--yeti-opacity-muted);
+		cursor: not-allowed;
+	}
+	.badge:is(:disabled, [aria-disabled="true"], :has(> input:disabled)):is(:hover, :active) {
+		background-color: var(--_yeti-variant-subtle);
+		text-decoration: none;
+	}
+	.badge[data-emphasis="high"]:is(:disabled, [aria-disabled="true"], :has(> input:disabled)):is(:hover, :active) { background-color: var(--_yeti-variant); }
+	.badge[data-emphasis="low"]:is(:disabled, [aria-disabled="true"], :has(> input:disabled)):is(:hover, :active) { background-color: transparent; }
+
+	/* Selected: a pressed toggle, or a label holding a checked box or radio,
+	   is filled, as a pressed button is; a filled one steps to strong. */
+	.badge:is([aria-pressed="true"], :has(> input:checked)),
+	.badge:is([aria-pressed="true"], :has(> input:checked)):is(:hover, :active) {
+		background-color: var(--_yeti-variant);
+		color: var(--_yeti-on-variant);
+		text-decoration: none;
+	}
+	.badge[data-emphasis="high"]:is([aria-pressed="true"], :has(> input:checked)),
+	.badge[data-emphasis="high"]:is([aria-pressed="true"], :has(> input:checked)):is(:hover, :active) { background-color: var(--_yeti-variant-strong); }
+	.badge[data-emphasis="low"]:is([aria-pressed="true"], :has(> input:checked)) { padding-inline: 0.6em; }
+
+	/* The label's box or radio: out of sight and still in Tab order, the
+	   label drawing the ring for it, as on a label.button. */
+	.badge > input:is([type="checkbox"], [type="radio"]) {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		margin: 0;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+	.badge:has(> input:is([type="checkbox"], [type="radio"])) { position: relative; }
+	.badge:has(> input:focus-visible) {
+		outline: 2px solid var(--yeti-color-focus);
+		outline-offset: 2px;
+	}
+
+	/* A remove button at the end: a small round x the size of an icon,
+	   drawn by its own text. Its box is too small to aim at, so a layer
+	   under it widens what a pointer can hit to 24px each way. Removing
+	   the badge is the page's own script: taking a tag or a filter off
+	   always changes data the page owns. */
+	.badge > [data-close] {
+		appearance: none;
+		position: relative;
+		display: inline-grid;
+		place-items: center;
+		flex: none;
+		inline-size: 1.25em;
+		block-size: 1.25em;
+		margin-inline-end: -0.35em;
+		padding: 0;
+		border: 0;
+		border-radius: var(--yeti-radius-full);
+		background-color: transparent;
+		color: inherit;
+		font: inherit;
+		line-height: 1;
+		cursor: pointer;
+	}
+	.badge > [data-close]::after {
+		content: "";
+		position: absolute;
+		inset-block-start: 50%;
+		inset-inline-start: 50%;
+		inline-size: 24px;
+		block-size: 24px;
+		translate: -50% -50%;
+	}
+	.badge > [data-close]:hover { background-color: color-mix(in oklch, currentColor 15%, transparent); }
+
+	/* Forced colors: the system replaces the fill that marks a selected
+	   chip, so it takes the highlight, as a pressed button does. */
+	@media (forced-colors: active) {
+		.badge:is([aria-pressed="true"], :has(> input:checked)),
+		.badge:is([aria-pressed="true"], :has(> input:checked)):is(:hover, :active),
+		.badge[data-emphasis]:is([aria-pressed="true"], :has(> input:checked)),
+		.badge[data-emphasis]:is([aria-pressed="true"], :has(> input:checked)):is(:hover, :active) {
+			forced-color-adjust: none;
+			border-color: Highlight;
+			background-color: Highlight;
+			color: HighlightText;
+			outline-color: CanvasText;
+		}
+		.badge:is(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
+			border-color: GrayText;
+			color: GrayText;
+		}
+	}
 }

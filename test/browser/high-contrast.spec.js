@@ -137,6 +137,9 @@ test.describe('forced colors: states and edges', () => {
 	const marked = [
 		['button', '#pressed', '#md'],
 		['button', '#pressed-medium', '#md'],
+		['badge', '#pressed', '#chip'],
+		['badge', '#pressed-high', '#chip'],
+		['badge', '#label', '#chip', (page) => page.locator('#label').click()],
 		['buttons', '#pressed-group > [aria-pressed="true"]', '#pressed-group > [aria-pressed="false"]'],
 		['buttons', '#s1', '#s2'],
 		['pagination', '#p2', '#p3'],

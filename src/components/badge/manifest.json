@@ -3,7 +3,7 @@
   "name": "badge",
   "kind": "component",
   "group": "Feedback",
-  "description": "A small inline label for a status or a count, tinted by a hue.",
+  "description": "A small inline label for a status or a count, tinted by a hue. As a link, a button or a label, a chip: it can be selected, and it can hold a remove button.",
   "class": "badge",
   "attributes": [
     { "name": "data-variant", "type": "enum", "vocabulary": "variant", "default": "primary", "description": "Which hue tints the badge." },
@@ -12,9 +12,14 @@
   ],
   "classes": [],
   "children": [
-    { "selector": "> svg", "min": 0, "max": 1, "description": "An optional icon, sized to the text." }
+    { "selector": "> svg", "min": 0, "max": 1, "description": "An optional icon, sized to the text." },
+    { "selector": "> [data-close]", "min": 0, "max": 1, "description": "An optional remove button at the end, a small round x. The page removes the badge when it is clicked." },
+    { "selector": "> input", "min": 0, "max": 1, "description": "In a label.badge, a checkbox or radio that selects the chip; hidden, still focusable." }
   ],
   "tokens": [
+    { "name": "--yeti-opacity-muted", "public": true, "description": "Opacity of a disabled chip." },
+    { "name": "--yeti-color-focus", "public": true, "description": "The ring a label chip draws for its hidden input." },
+    { "name": "--yeti-radius-full", "public": true, "description": "The remove button's round corner." },
     { "name": "--yeti-badge-radius", "public": true, "description": "Corner radius; full makes a pill." },
     { "name": "--yeti-badge-weight", "public": true, "description": "Text weight." },
     { "name": "--yeti-stretch-small", "public": true, "description": "font-stretch of the badge." },
@@ -38,7 +43,7 @@
     { "name": "--_yeti-variant-strong", "public": false },
     { "name": "--_yeti-size-space", "public": false }
   ],
-  "a11y": { "requiredAttributes": [], "keyboard": [], "notes": "A badge is text. If the color carries meaning, the text must carry it too. A count that belongs to a control goes into that control's accessible name, not beside it." },
+  "a11y": { "requiredAttributes": [], "keyboard": [], "notes": "A badge is text. If the color carries meaning, the text must carry it too. A count that belongs to a control goes into that control's accessible name, not beside it. A chip that toggles is a button with aria-pressed, or a label holding a checkbox; the state is announced from that, never from the fill. A remove button needs an aria-label that names what it removes, such as Remove Design; when it removes its badge, move focus to the next chip or the field that adds them, so focus is not lost with the button." },
   "js": null,
   "support": { "unguarded": ["inline flexbox"], "guarded": [] },
   "since": "7.0.0",
