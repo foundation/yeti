@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { resolveImports } from './lib/imports.js';
 import { loadSchema, loadAndMerge, loadVocabulary } from './lib/manifest.js';
-import { validate, formatError } from './validate.js';
+import { validate, formatError, isUnbundled } from './validate.js';
 import { walkFiles } from './lib/files.js';
 import { writeIde } from './gen-ide.js';
 import { writeTypes } from './gen-types.js';
@@ -66,18 +66,21 @@ export function build({ root, pkg = readPackage(root) }) {
 	const modules = walkFiles(srcDir).filter((f) => f.endsWith('.js')).sort((a, b) => path.basename(a).localeCompare(path.basename(b)));
 	let allJs = null;
 	let allJsMinified = null;
-	if (modules.length) {
-		const parts = modules.map((file) => `// ${path.basename(file)}\n{\n${fs.readFileSync(file, 'utf8').trim()}\n}\n`);
-		allJs = `// Yeti ${pkg.version}: every optional module in one file. Load with <script type="module">.\n\n${parts.join('\n')}`;
+	// A part marked bundle: false keeps its module out of yeti.js, as its
+	// stylesheet is kept out of yeti.css; the module still ships under js/.
+	const bundledModules = modules.filter((file) => !isUnbundled(path.dirname(file)));
+	if (bundledModules.length) {
+		const parts = bundledModules.map((file) => `// ${path.basename(file)}\n{\n${fs.readFileSync(file, 'utf8').trim()}\n}\n`);
+		allJs = `// Yeti ${pkg.version}: every bundled module in one file. Load with <script type="module">.\n\n${parts.join('\n')}`;
 		try {
 			allJsMinified = minifyJs(`${bundled.header}${allJs}`, { sourcefile: 'yeti.js' });
 		} catch (e) {
 			// esbuild's error is a line in the concatenated bundle, which names
 			// no file; re-running it module by module finds the one that
 			// broke, so this error reads like every other one build() reports.
-			const broken = modules.find((file) => {
+			const broken = bundledModules.find((file) => {
 				try { minifyJs(fs.readFileSync(file, 'utf8')); return false; } catch { return true; }
-			}) ?? modules[0];
+			}) ?? bundledModules[0];
 			return { errors: [{ file: broken, message: `could not minify ${path.basename(broken)}: ${e.message}` }], outputs: [], warnings: [] };
 		}
 	}

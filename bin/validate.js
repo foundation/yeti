@@ -340,6 +340,13 @@ export function validateLayers(srcDir) {
 
 const IMPORT_ORDER_MESSAGE = 'imports must come in the order layers.css, tokens/*, base/reset.css, base/*, layouts/attributes.css, layouts/*, recipes/*, components/*, then everything else';
 
+/** True when the part in this folder has "bundle": false in its manifest. */
+export function isUnbundled(dir) {
+	const file = path.join(dir, 'manifest.json');
+	if (!fs.existsSync(file)) return false;
+	try { return JSON.parse(fs.readFileSync(file, 'utf8')).bundle === false; } catch { return false; }
+}
+
 /** Enforces the import order and that every tokens/base/layouts file is imported. */
 export function validateImportOrder(srcDir) {
 	const tokensDir = path.join(srcDir, 'tokens');
@@ -415,7 +422,12 @@ export function validateImportOrder(srcDir) {
 	if (fs.existsSync(componentsDir)) {
 		for (const name of fs.readdirSync(componentsDir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name)) {
 			const f = `components/${name}/${name}.css`;
-			if (fs.existsSync(path.join(srcDir, f)) && !hrefs.includes(f)) errors.push({ file: entryFile, message: `${f} is not imported` });
+			if (!fs.existsSync(path.join(srcDir, f))) continue;
+			// A part whose manifest says bundle: false is left out on purpose and
+			// must stay out; every other part must be in.
+			if (isUnbundled(path.join(componentsDir, name))) {
+				if (hrefs.includes(f)) errors.push({ file: entryFile, message: `${f} is marked "bundle": false in its manifest and must not be imported` });
+			} else if (!hrefs.includes(f)) errors.push({ file: entryFile, message: `${f} is not imported` });
 		}
 	}
 	return errors;

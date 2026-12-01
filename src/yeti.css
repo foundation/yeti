@@ -67,7 +67,6 @@
 @import "components/popover/popover.css";
 @import "components/tooltip/tooltip.css";
 @import "components/carousel/carousel.css";
-@import "components/demo/demo.css";
 /* Utilities last, because the layer they declare is the last one in the
    cascade order and the file order should read the way the layers resolve.
    Alphabetical within the group: nothing here depends on anything else here. */

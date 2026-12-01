@@ -64,6 +64,7 @@
   "js": [{ "module": "demo.js", "optional": true }],
   "support": { "unguarded": ["container size queries", "resize", "iframe srcdoc"], "guarded": [] },
   "since": "7.0.0",
+  "bundle": false,
   "example": "example.html",
   "demo": { "height": "md", "width": "lg", "resize": "both" }
 }

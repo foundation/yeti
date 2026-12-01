@@ -45,7 +45,9 @@ With npm:
 npm install @foundation/yeti@next
 ```
 
-The package ships `dist/`: the bundled `yeti.css` and its minified twin `yeti.min.css`, the same source tree unbundled under `css/`, the thirteen modules under `js/` and all of them in one `yeti.js` with `yeti.min.js` beside it, the two example themes under `themes/`, the starter page and theme under `starter/`, and the machine-readable files described further down.
+The package ships `dist/`: the bundled `yeti.css` and its minified twin `yeti.min.css`, the same source tree unbundled under `css/`, the thirteen modules under `js/` and all but one of them in one `yeti.js` with `yeti.min.js` beside it, the two example themes under `themes/`, the starter page and theme under `starter/`, and the machine-readable files described further down.
+
+`yeti.css` and `yeti.js` hold every part but one: the [demo](../demo.md) frame, which only a documentation page needs. A page that uses it loads `css/components/demo/demo.css` and `js/demo.js` after them.
 
 Without Node, for a PHP site or anything else with no `node_modules`, copy the files into the project as one folder. Take `llms.txt` with them, so the docs on disk always match the stylesheet they describe, and the licence, which has to travel with any copy:
 
@@ -99,17 +101,16 @@ Minified is not transpiled. `light-dark()`, `@starting-style`, container queries
 
 ## A custom build
 
-`yeti.css` is every part of Yeti in one file. A site that never shows a demo, a carousel or a tooltip can leave them out. `dist/css/` is the same stylesheet as separate files, and `dist/css/yeti.css` is a list of `@import` lines, one per file, in the order the full build uses. Copy that file into your project, delete the lines you don't want, and point the paths at `node_modules/@foundation/yeti/dist/css/`:
+`yeti.css` is every part of Yeti but the demo in one file. A site that never shows a carousel or a tooltip can leave them out. `dist/css/` is the same stylesheet as separate files, and `dist/css/yeti.css` is a list of `@import` lines, one per file, in the order the full build uses. Copy that file into your project, delete the lines you don't want, and point the paths at `node_modules/@foundation/yeti/dist/css/`:
 
 ```css
-/* site.css: Yeti without the demo, the carousel or the tooltip */
+/* site.css: Yeti without the carousel or the tooltip */
 @import "../node_modules/@foundation/yeti/dist/css/layers.css";
 @import "../node_modules/@foundation/yeti/dist/css/tokens/scale.css";
 /* ...the rest of the list, as it came... */
 @import "../node_modules/@foundation/yeti/dist/css/components/dialog/dialog.css";
 /* @import ".../components/tooltip/tooltip.css"; */
 /* @import ".../components/carousel/carousel.css"; */
-/* @import ".../components/demo/demo.css"; */
 @import "../node_modules/@foundation/yeti/dist/css/utilities/attention/attention.css";
 ```
 

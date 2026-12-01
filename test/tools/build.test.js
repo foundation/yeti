@@ -24,6 +24,29 @@ test('bundle writes a header and each file in cascade order with source comments
 	assert.ok(!r.css.includes('@import'));
 });
 
+test('a part marked "bundle": false ships its own files but stays out of yeti.css and yeti.js', () => {
+	const root = makeTree(treeWithPkg({
+		'src/layouts/rail/manifest.json': validManifest({ js: [{ module: 'rail.js', optional: true }] }),
+		'src/layouts/rail/rail.js': 'document.title = "rail";\n',
+		'src/components/frame/manifest.json': validManifest({ name: 'frame', kind: 'component', class: 'frame', children: [], bundle: false, js: [{ module: 'frame.js', optional: true }] }),
+		'src/components/frame/frame.css': '@layer yeti.components {\n\t.frame { display: block; }\n}\n',
+		'src/components/frame/frame.js': 'document.title = "frame";\n',
+		'src/components/frame/example.html': '<div class="frame"></div>\n',
+		'src/components/frame/docs.md': '## When to use it\n\nx.\n\n## How it works\n\nx.\n\n## Accessibility\n\nx.\n',
+	}));
+	const r = build({ root });
+	assert.deepEqual(r.errors, []);
+	const dist = (p) => fs.readFileSync(path.join(root, 'dist', p), 'utf8');
+	assert.ok(!dist('yeti.css').includes('.frame'));
+	assert.ok(!dist('yeti.min.css').includes('.frame'));
+	assert.ok(dist('yeti.js').includes('// rail.js'));
+	assert.ok(!dist('yeti.js').includes('frame.js'));
+	assert.ok(!dist('yeti.min.js').includes('"frame"'));
+	assert.equal(dist('js/frame.js'), 'document.title = "frame";\n');
+	assert.ok(dist('css/components/frame/frame.css').includes('.frame'));
+	assert.equal(JSON.parse(dist('yeti.manifest.json')).components.frame.bundle, false);
+});
+
 test('build writes dist/ with the bundle, a verbatim css tree, js modules, and the merged manifest', () => {
 	const root = makeTree(treeWithPkg({
 		'src/layouts/rail/manifest.json': validManifest({ js: [{ module: 'rail.js', optional: true }] }),

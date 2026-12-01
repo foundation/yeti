@@ -87,7 +87,7 @@ const DEFAULT_DEMO_STYLESHEET = '/yeti/yeti.css';
 // ahead of everything else points relative example URLs — images, above all —
 // at the stylesheet's own folder, since a srcdoc frame otherwise resolves
 // them against the docs page.
-export function renderDemo({ title, exampleHtml, stylesheet, height = 'lg', width, resize, bleed = false, code = true }) {
+export function renderDemo({ title, exampleHtml, stylesheet, height = 'lg', width, resize, bleed = false, code = true, extras = [] }) {
 	// More than one stylesheet is allowed, and is how a themed host should do
 	// it: the page has already fetched yeti.css, so naming that same URL first
 	// and a small theme after it costs the frame one short file rather than a
@@ -114,7 +114,10 @@ export function renderDemo({ title, exampleHtml, stylesheet, height = 'lg', widt
 	// point is the edge: a seam cut across the full width, a band that runs
 	// out of the box. The reader sees the example reach the frame's border.
 	const padding = bleed ? '0' : 'var(--yeti-space-md)';
-	const doc = `<base href="${base}">${links}<script type="module" src="${base}yeti.js${key}"></script>${inert}<body style="margin:0;padding:${padding}">${exampleHtml.trim()}`;
+	// A part left out of the bundles (bundle: false in its manifest) brings
+	// its own files, named relative to the base, after the bundles it builds on.
+	const own = extras.map((rel) => (rel.endsWith('.js') ? `<script type="module" src="${base}${rel}${key}"></script>` : `<link rel="stylesheet" href="${base}${rel}${key}">`)).join('');
+	const doc = `<base href="${base}">${links}<script type="module" src="${base}yeti.js${key}"></script>${own}${inert}<body style="margin:0;padding:${padding}">${exampleHtml.trim()}`;
 	const srcdoc = escapeAttribute(doc).replace(/\r?\n/g, '&#10;');
 	const figure = `<figure class="demo" data-height="${height}"${width ? ` data-width="${width}"` : ''}${resize ? ` data-resize="${resize}"` : ''}>`;
 	const preview = `<div data-preview="${escapeAttribute(title)}"><iframe title="${escapeAttribute(title)}, live" srcdoc="${srcdoc}"></iframe></div>`;
@@ -157,7 +160,10 @@ export function renderPage({ manifest: m, exampleHtml, navOrder, docsMd = '', de
 	// layout would otherwise lose it silently.
 	out.push(`${GENERATED_MARK} from src/${dir}/${m.name}/manifest.json. Do not edit. -->`, '', `# ${title}`, '', `<p class="lede">${m.description}</p>`, '');
 
-	out.push('## Example', '', renderDemo({ title, exampleHtml, stylesheet: demoStylesheet, height: m.demo?.height, width: m.demo?.width, resize: m.demo?.resize, bleed: m.demo?.bleed }), '');
+	// A part that is not in yeti.css and yeti.js loads its own files in its
+	// frame, from the paths dist/ ships them at.
+	const extras = m.bundle === false ? [`css/${dir}/${m.name}/${m.name}.css`, ...(m.js ?? []).map((j) => `js/${j.module}`)] : [];
+	out.push('## Example', '', renderDemo({ title, exampleHtml, stylesheet: demoStylesheet, height: m.demo?.height, width: m.demo?.width, resize: m.demo?.resize, bleed: m.demo?.bleed, extras }), '');
 	if (docsMd.trim()) out.push(docsMd.trim(), '');
 
 	out.push('## Attributes', '');

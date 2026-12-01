@@ -107,6 +107,8 @@ export function renderTypes(merged, vocabulary, tokensSchema) {
 	lines.push('\tjs: YetiModule[] | null;');
 	lines.push('\tsupport: { unguarded: string[]; guarded: string[] };');
 	lines.push('\tsince: string;');
+	// Absent means bundled; false means the part ships only as its own files.
+	lines.push('\tbundle?: boolean;');
 	lines.push('\texample: string;');
 	// How the docs frame the example; optional, and the generator's defaults apply when absent.
 	lines.push('\tdemo?: { height?: YetiHeight; width?: YetiWidth; resize?: YetiResize };');

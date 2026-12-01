@@ -549,6 +549,14 @@ test('components import after recipes and every component file must be imported'
 	assert.deepEqual(missing.lines, ['src/yeti.css: components/tag/tag.css is not imported']);
 });
 
+test('a component marked "bundle": false must stay out of yeti.css', () => {
+	const tag = validManifest({ name: 'tag', kind: 'component', class: 'tag', attributes: [{ name: 'data-variant', type: 'enum', vocabulary: 'variant', default: 'primary', description: 'Colour.' }], children: [], bundle: false });
+	const out = run(componentTree({ 'src/components/tag/manifest.json': tag, 'src/yeti.css': '@import "layers.css";\n@import "layouts/attributes.css";\n@import "layouts/rail/rail.css";\n' }));
+	assert.deepEqual(out.lines, []);
+	const imported = run(componentTree({ 'src/components/tag/manifest.json': tag }));
+	assert.deepEqual(imported.lines, ['src/yeti.css: components/tag/tag.css is marked "bundle": false in its manifest and must not be imported']);
+});
+
 test('media queries are banned in components', () => {
 	const r = run(componentTree({ 'src/components/tag/tag.css': '@layer yeti.components {\n\t.tag { display: inline-flex; }\n\t@media (width > 40rem) { .tag { gap: 1rem; } }\n}\n' }));
 	assert.deepEqual(r.lines, ['src/components/tag/tag.css:3: layouts are intrinsic; use container-relative techniques, not media queries']);

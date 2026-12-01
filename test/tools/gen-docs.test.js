@@ -16,6 +16,14 @@ test('renderPage starts with front matter and the generated mark', () => {
 	));
 });
 
+test('renderPage frames a part kept out of the bundles with its own stylesheet and module', () => {
+	const own = renderPage({ manifest: validManifest({ name: 'frame', kind: 'component', class: 'frame', bundle: false, js: [{ module: 'frame.js', optional: true }] }), exampleHtml, navOrder: 1, demoStylesheet: '/assets/y.css' });
+	assert.ok(own.includes('&lt;link rel=&quot;stylesheet&quot; href=&quot;/assets/css/components/frame/frame.css&quot;&gt;'));
+	assert.ok(own.includes('&lt;script type=&quot;module&quot; src=&quot;/assets/js/frame.js&quot;&gt;'));
+	const bundled = renderPage({ manifest: validManifest(), exampleHtml, navOrder: 1, demoStylesheet: '/assets/y.css' });
+	assert.ok(!bundled.includes('/assets/css/layouts/'));
+});
+
 test('renderPage includes every section with the manifest content', () => {
 	const page = renderPage({ manifest: validManifest(), exampleHtml, navOrder: 1 });
 	for (const heading of ['# Rail', '## Example', '## Attributes', '## Children', '## Tokens', '## Accessibility', '## Browser support', '## JavaScript']) {
