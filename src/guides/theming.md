@@ -153,4 +153,19 @@ One check every theme should make: a link is text, so it has to read on the page
 
 Use a token here rather than a plain color, which stays the same in dark mode and in a dark region. A token set on `:root` resolves there, so a region that re-points `--yeti-color-primary-text` for itself sets `--yeti-link-color` too. Both tokens work on any element, for everything below it.
 
+A second check: visitors who ask their system for more contrast. Yeti makes three tokens stronger for them, `--yeti-color-border`, `--yeti-color-border-strong` and `--yeti-control-border`. A theme that sets any of the three replaces that, because a theme's tokens come after Yeti's. A theme that changes a border sets a stronger one for these visitors as well:
+
+```css
+:root {
+	--yeti-color-border: light-dark(oklch(0.86 0.02 45), oklch(0.35 0.02 45));
+}
+@media (prefers-contrast: more) {
+	:root {
+		--yeti-color-border: light-dark(oklch(0.58 0.02 45), oklch(0.55 0.02 45));
+	}
+}
+```
+
+Windows high contrast needs nothing from a theme: the system replaces every color, and Yeti draws its states in the system's own. The [color guide](color.md#high-contrast) covers both modes.
+
 Yeti ships two such files in `dist/themes/` as worked examples: `soft`, round and warm with pill buttons and roomy cards, and `sharp`, square and mono with thick borders. Neither needs any markup beyond ordinary Yeti classes — a theme changes what a component looks like, never what element or attribute you reach for to use it.
