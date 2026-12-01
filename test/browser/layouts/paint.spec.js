@@ -91,6 +91,23 @@ for (const scheme of ['light', 'dark']) {
 			expect(hued[0] === hued[2]).toBe(false);
 		});
 
+		test('the surfaces, the shades and the tones paint their token, with the text that reads on it', async ({ page }) => {
+			await open(page, scheme);
+			for (const id of ['s-base', 's-raised', 's-sunken', 'h-subtle', 'h-soft', 'h-strong', 'a-subtle', 'n-strong', 'tone-10', 'tone-80']) {
+				expect(near(rgb(await bg(page, `#${id}`)), rgb(await bg(page, `#${id}-probe`))), `${id} fill`).toBe(true);
+				expect(near(rgb(await fg(page, `#${id}`)), rgb(await fg(page, `#${id}-probe`))), `${id} text`).toBe(true);
+			}
+			// Falsification: subtle, soft and strong are three different fills.
+			const fills = await Promise.all(['#h-subtle', '#h-soft', '#h-strong'].map(async (s) => rgb(await bg(page, s)).join()));
+			expect(new Set(fills).size).toBe(3);
+		});
+
+		test("a link on a surface keeps the page's link color, and one on a hue takes the fill's text", async ({ page }) => {
+			await open(page, scheme);
+			expect(rgb(await fg(page, '#raised-link'))).toEqual(rgb(await fg(page, '#page-link')));
+			expect(rgb(await fg(page, '#paint-link'))).toEqual(rgb(await fg(page, '#paint-primary')));
+		});
+
 		test('a painted element keeps its background on paper', async ({ page }) => {
 			await open(page, scheme);
 			const adjust = await page.evaluate(() => getComputedStyle(document.querySelector('#paint-primary')).getPropertyValue('print-color-adjust'));

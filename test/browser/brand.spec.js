@@ -190,10 +190,11 @@ for (const chroma of [0.15, 0.25]) {
 			soft: 'var(--yeti-color-primary-soft)',
 			text: 'var(--yeti-color-primary-text)',
 			surface: 'var(--yeti-color-surface)',
+			page: 'var(--yeti-color-text)',
 		});
 		const low = [];
 		for (const v of rows) {
-			const pairs = { 'on/base': [v.on, v.base], 'on/strong': [v.on, v.strong], 'line/surface': [v.line, v.surface], 'text/subtle': [v.text, v.subtle], 'text/soft': [v.text, v.soft] };
+			const pairs = { 'on/base': [v.on, v.base], 'on/strong': [v.on, v.strong], 'line/surface': [v.line, v.surface], 'text/subtle': [v.text, v.subtle], 'text/soft': [v.text, v.soft], 'page/soft': [v.page, v.soft] };
 			for (const [name, [a, b]] of Object.entries(pairs)) {
 				if (!a || !b) { low.push(`${v.scheme} ${v.color} ${name} did not resolve`); continue; }
 				const r = ratio(a, b);

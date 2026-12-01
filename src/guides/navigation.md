@@ -34,7 +34,7 @@ Three of these get confused. On a phone, the nav's open panel looks like a subna
 Many sites end with a footer of links in columns, each under a short heading, and a line of small print below. Yeti has no footer component, because the layouts already make one: a sunken `box` for the band, a `container` so that what sits inside can answer to the footer's width, a `grid` for the columns, a `stack` for each column, and a `cluster` for the small print.
 
 ```html demo lg sm
-<footer class="box" data-surface="sunken">
+<footer class="box" data-paint="sunken">
 	<div class="container stack" data-gap="xl">
 		<nav class="grid" data-min="2xs" data-gap="lg" aria-label="Footer">
 			<div class="stack" data-gap="sm">

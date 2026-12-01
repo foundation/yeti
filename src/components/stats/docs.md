@@ -32,7 +32,7 @@ The stats wrap into columns at least `data-min` wide, the attribute `grid` uses.
 A `stats` has no surface of its own. Put it in a `box` or a `card` for a panel.
 
 ```html demo sm
-<div class="box" data-surface="raised">
+<div class="box" data-paint="raised">
 	<dl class="stats" data-size="lg" data-min="sm">
 		<div>
 			<dt>Visitors</dt>

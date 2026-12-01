@@ -431,26 +431,122 @@
 	@container (inline-size >= 80rem) { [data-hide="2xl"] { display: none; } }
 }
 
-/* data-paint and data-text: a color by name on any element, the first on
-   the background and the second on the words. Markers declared on box, since
-   the box is where surfaces already live, and in the utilities layer so the
-   color outranks whatever background or color the element's own component
-   gave it. data-surface stays what it is, a role of the page; this is a
-   color picked from the list in schema/vocabulary.json.
-   A painted hue takes the text the base color was made for, on-<hue>. A
-   painted grey takes the page text up to grey-40 and the page surface from
-   grey-50: half-way toward the text is where the text stops reading, and
-   the rule holds in both schemes because the greys do. The constants take
-   the constant that reads on them; on 18% grey black and white both clear
-   AA, black by a hair more. data-text is written after data-paint at equal
-   specificity, so on an element carrying both it wins. */
+/* data-paint and data-text: a fill or a color by name on any element, the
+   first on the background and the second on the words. Markers declared on
+   box, and in the utilities layer so the fill outranks whatever background
+   or color the element's own component gave it. The names are the lists in
+   schema/vocabulary.json, paint for the fill and text for the words.
+   Every fill sets the text that reads on it, so an element painted inside
+   another takes its own words and not the ones chosen for what is behind it.
+   The three surfaces are the page's roles, not colors: base is the page,
+   raised a step above it, sunken a step below, each with the page text, so
+   a theme that changes its surfaces changes these. A hue's subtle and soft
+   shades are tints near the page, so they take the page text: 7:1 or more
+   at every hue and chroma. Its base and strong shades take the text the
+   base was made for, on-<hue>, 4.5:1 or more. The hue's own -text color
+   is not used on soft: past a chroma of 0.29 it drops under 4.5:1 there. A
+   hue's eleven numbered tones are the greys with the hue under them, and
+   follow the greys' rule. A painted grey takes the page text up to grey-40
+   and the page surface from grey-50: half-way toward the text is where
+   the text stops reading, and the rule holds in both schemes because the
+   greys do. The constants take the constant that reads on them; on 18%
+   grey black and white both clear AA, black by a hair more. data-text is
+   written after data-paint at equal specificity, so on an element carrying
+   both it wins. */
 @layer yeti.utilities {
+	[data-paint="base"] { background-color: var(--yeti-color-surface); color: var(--yeti-color-text); }
+	[data-paint="raised"] { background-color: var(--yeti-color-surface-raised); color: var(--yeti-color-text); }
+	[data-paint="sunken"] { background-color: var(--yeti-color-surface-sunken); color: var(--yeti-color-text); }
+	[data-paint="primary-subtle"] { background-color: var(--yeti-color-primary-subtle); color: var(--yeti-color-text); }
+	[data-paint="primary-soft"] { background-color: var(--yeti-color-primary-soft); color: var(--yeti-color-text); }
 	[data-paint="primary"] { background-color: var(--yeti-color-primary); color: var(--yeti-on-primary); }
+	[data-paint="primary-strong"] { background-color: var(--yeti-color-primary-strong); color: var(--yeti-on-primary); }
+	[data-paint="primary-0"] { background-color: var(--yeti-color-primary-0); color: var(--yeti-color-text); }
+	[data-paint="primary-10"] { background-color: var(--yeti-color-primary-10); color: var(--yeti-color-text); }
+	[data-paint="primary-20"] { background-color: var(--yeti-color-primary-20); color: var(--yeti-color-text); }
+	[data-paint="primary-30"] { background-color: var(--yeti-color-primary-30); color: var(--yeti-color-text); }
+	[data-paint="primary-40"] { background-color: var(--yeti-color-primary-40); color: var(--yeti-color-text); }
+	[data-paint="primary-50"] { background-color: var(--yeti-color-primary-50); color: var(--yeti-color-surface); }
+	[data-paint="primary-60"] { background-color: var(--yeti-color-primary-60); color: var(--yeti-color-surface); }
+	[data-paint="primary-70"] { background-color: var(--yeti-color-primary-70); color: var(--yeti-color-surface); }
+	[data-paint="primary-80"] { background-color: var(--yeti-color-primary-80); color: var(--yeti-color-surface); }
+	[data-paint="primary-90"] { background-color: var(--yeti-color-primary-90); color: var(--yeti-color-surface); }
+	[data-paint="primary-100"] { background-color: var(--yeti-color-primary-100); color: var(--yeti-color-surface); }
+	[data-paint="secondary-subtle"] { background-color: var(--yeti-color-secondary-subtle); color: var(--yeti-color-text); }
+	[data-paint="secondary-soft"] { background-color: var(--yeti-color-secondary-soft); color: var(--yeti-color-text); }
 	[data-paint="secondary"] { background-color: var(--yeti-color-secondary); color: var(--yeti-on-secondary); }
+	[data-paint="secondary-strong"] { background-color: var(--yeti-color-secondary-strong); color: var(--yeti-on-secondary); }
+	[data-paint="secondary-0"] { background-color: var(--yeti-color-secondary-0); color: var(--yeti-color-text); }
+	[data-paint="secondary-10"] { background-color: var(--yeti-color-secondary-10); color: var(--yeti-color-text); }
+	[data-paint="secondary-20"] { background-color: var(--yeti-color-secondary-20); color: var(--yeti-color-text); }
+	[data-paint="secondary-30"] { background-color: var(--yeti-color-secondary-30); color: var(--yeti-color-text); }
+	[data-paint="secondary-40"] { background-color: var(--yeti-color-secondary-40); color: var(--yeti-color-text); }
+	[data-paint="secondary-50"] { background-color: var(--yeti-color-secondary-50); color: var(--yeti-color-surface); }
+	[data-paint="secondary-60"] { background-color: var(--yeti-color-secondary-60); color: var(--yeti-color-surface); }
+	[data-paint="secondary-70"] { background-color: var(--yeti-color-secondary-70); color: var(--yeti-color-surface); }
+	[data-paint="secondary-80"] { background-color: var(--yeti-color-secondary-80); color: var(--yeti-color-surface); }
+	[data-paint="secondary-90"] { background-color: var(--yeti-color-secondary-90); color: var(--yeti-color-surface); }
+	[data-paint="secondary-100"] { background-color: var(--yeti-color-secondary-100); color: var(--yeti-color-surface); }
+	[data-paint="success-subtle"] { background-color: var(--yeti-color-success-subtle); color: var(--yeti-color-text); }
+	[data-paint="success-soft"] { background-color: var(--yeti-color-success-soft); color: var(--yeti-color-text); }
 	[data-paint="success"] { background-color: var(--yeti-color-success); color: var(--yeti-on-success); }
+	[data-paint="success-strong"] { background-color: var(--yeti-color-success-strong); color: var(--yeti-on-success); }
+	[data-paint="success-0"] { background-color: var(--yeti-color-success-0); color: var(--yeti-color-text); }
+	[data-paint="success-10"] { background-color: var(--yeti-color-success-10); color: var(--yeti-color-text); }
+	[data-paint="success-20"] { background-color: var(--yeti-color-success-20); color: var(--yeti-color-text); }
+	[data-paint="success-30"] { background-color: var(--yeti-color-success-30); color: var(--yeti-color-text); }
+	[data-paint="success-40"] { background-color: var(--yeti-color-success-40); color: var(--yeti-color-text); }
+	[data-paint="success-50"] { background-color: var(--yeti-color-success-50); color: var(--yeti-color-surface); }
+	[data-paint="success-60"] { background-color: var(--yeti-color-success-60); color: var(--yeti-color-surface); }
+	[data-paint="success-70"] { background-color: var(--yeti-color-success-70); color: var(--yeti-color-surface); }
+	[data-paint="success-80"] { background-color: var(--yeti-color-success-80); color: var(--yeti-color-surface); }
+	[data-paint="success-90"] { background-color: var(--yeti-color-success-90); color: var(--yeti-color-surface); }
+	[data-paint="success-100"] { background-color: var(--yeti-color-success-100); color: var(--yeti-color-surface); }
+	[data-paint="warning-subtle"] { background-color: var(--yeti-color-warning-subtle); color: var(--yeti-color-text); }
+	[data-paint="warning-soft"] { background-color: var(--yeti-color-warning-soft); color: var(--yeti-color-text); }
 	[data-paint="warning"] { background-color: var(--yeti-color-warning); color: var(--yeti-on-warning); }
+	[data-paint="warning-strong"] { background-color: var(--yeti-color-warning-strong); color: var(--yeti-on-warning); }
+	[data-paint="warning-0"] { background-color: var(--yeti-color-warning-0); color: var(--yeti-color-text); }
+	[data-paint="warning-10"] { background-color: var(--yeti-color-warning-10); color: var(--yeti-color-text); }
+	[data-paint="warning-20"] { background-color: var(--yeti-color-warning-20); color: var(--yeti-color-text); }
+	[data-paint="warning-30"] { background-color: var(--yeti-color-warning-30); color: var(--yeti-color-text); }
+	[data-paint="warning-40"] { background-color: var(--yeti-color-warning-40); color: var(--yeti-color-text); }
+	[data-paint="warning-50"] { background-color: var(--yeti-color-warning-50); color: var(--yeti-color-surface); }
+	[data-paint="warning-60"] { background-color: var(--yeti-color-warning-60); color: var(--yeti-color-surface); }
+	[data-paint="warning-70"] { background-color: var(--yeti-color-warning-70); color: var(--yeti-color-surface); }
+	[data-paint="warning-80"] { background-color: var(--yeti-color-warning-80); color: var(--yeti-color-surface); }
+	[data-paint="warning-90"] { background-color: var(--yeti-color-warning-90); color: var(--yeti-color-surface); }
+	[data-paint="warning-100"] { background-color: var(--yeti-color-warning-100); color: var(--yeti-color-surface); }
+	[data-paint="alert-subtle"] { background-color: var(--yeti-color-alert-subtle); color: var(--yeti-color-text); }
+	[data-paint="alert-soft"] { background-color: var(--yeti-color-alert-soft); color: var(--yeti-color-text); }
 	[data-paint="alert"] { background-color: var(--yeti-color-alert); color: var(--yeti-on-alert); }
+	[data-paint="alert-strong"] { background-color: var(--yeti-color-alert-strong); color: var(--yeti-on-alert); }
+	[data-paint="alert-0"] { background-color: var(--yeti-color-alert-0); color: var(--yeti-color-text); }
+	[data-paint="alert-10"] { background-color: var(--yeti-color-alert-10); color: var(--yeti-color-text); }
+	[data-paint="alert-20"] { background-color: var(--yeti-color-alert-20); color: var(--yeti-color-text); }
+	[data-paint="alert-30"] { background-color: var(--yeti-color-alert-30); color: var(--yeti-color-text); }
+	[data-paint="alert-40"] { background-color: var(--yeti-color-alert-40); color: var(--yeti-color-text); }
+	[data-paint="alert-50"] { background-color: var(--yeti-color-alert-50); color: var(--yeti-color-surface); }
+	[data-paint="alert-60"] { background-color: var(--yeti-color-alert-60); color: var(--yeti-color-surface); }
+	[data-paint="alert-70"] { background-color: var(--yeti-color-alert-70); color: var(--yeti-color-surface); }
+	[data-paint="alert-80"] { background-color: var(--yeti-color-alert-80); color: var(--yeti-color-surface); }
+	[data-paint="alert-90"] { background-color: var(--yeti-color-alert-90); color: var(--yeti-color-surface); }
+	[data-paint="alert-100"] { background-color: var(--yeti-color-alert-100); color: var(--yeti-color-surface); }
+	[data-paint="neutral-subtle"] { background-color: var(--yeti-color-neutral-subtle); color: var(--yeti-color-text); }
+	[data-paint="neutral-soft"] { background-color: var(--yeti-color-neutral-soft); color: var(--yeti-color-text); }
 	[data-paint="neutral"] { background-color: var(--yeti-color-neutral); color: var(--yeti-on-neutral); }
+	[data-paint="neutral-strong"] { background-color: var(--yeti-color-neutral-strong); color: var(--yeti-on-neutral); }
+	[data-paint="neutral-0"] { background-color: var(--yeti-color-neutral-0); color: var(--yeti-color-text); }
+	[data-paint="neutral-10"] { background-color: var(--yeti-color-neutral-10); color: var(--yeti-color-text); }
+	[data-paint="neutral-20"] { background-color: var(--yeti-color-neutral-20); color: var(--yeti-color-text); }
+	[data-paint="neutral-30"] { background-color: var(--yeti-color-neutral-30); color: var(--yeti-color-text); }
+	[data-paint="neutral-40"] { background-color: var(--yeti-color-neutral-40); color: var(--yeti-color-text); }
+	[data-paint="neutral-50"] { background-color: var(--yeti-color-neutral-50); color: var(--yeti-color-surface); }
+	[data-paint="neutral-60"] { background-color: var(--yeti-color-neutral-60); color: var(--yeti-color-surface); }
+	[data-paint="neutral-70"] { background-color: var(--yeti-color-neutral-70); color: var(--yeti-color-surface); }
+	[data-paint="neutral-80"] { background-color: var(--yeti-color-neutral-80); color: var(--yeti-color-surface); }
+	[data-paint="neutral-90"] { background-color: var(--yeti-color-neutral-90); color: var(--yeti-color-surface); }
+	[data-paint="neutral-100"] { background-color: var(--yeti-color-neutral-100); color: var(--yeti-color-surface); }
 	[data-paint="white"] { background-color: var(--yeti-white); color: var(--yeti-black); }
 	[data-paint="black"] { background-color: var(--yeti-black); color: var(--yeti-white); }
 	[data-paint="grey"] { background-color: var(--yeti-grey); color: var(--yeti-black); }
@@ -490,8 +586,9 @@
 	/* A plain link and a caption set their own color in the base layer, so
 	   inside a painted band a link was primary on primary and a caption was
 	   muted on black. Both take the band's color instead; a link that is a
-	   button keeps its own. */
-	[data-paint] :is(a:not([class]), figcaption):not([data-text]),
+	   button keeps its own. A surface is the page's own role, so its links
+	   and captions keep the page's colors. */
+	[data-paint]:not([data-paint="base"], [data-paint="raised"], [data-paint="sunken"]) :is(a:not([class]), figcaption):not([data-text]),
 	[data-text] :is(a:not([class]), figcaption):not([data-text]) { color: inherit; }
 	/* Browsers drop backgrounds when printing unless told otherwise, and a
 	   painted band's words were chosen for that background: white on primary

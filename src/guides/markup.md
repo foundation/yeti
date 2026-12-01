@@ -16,9 +16,9 @@ Here is a typical piece of Yeti markup:
 
 ```html
 <div class="columns" data-threshold="md">
-	<section class="box" data-surface="raised" data-border>…</section>
-	<section class="box" data-surface="raised" data-border>…</section>
-	<section class="box" data-surface="raised" data-border>…</section>
+	<section class="box" data-paint="raised" data-border>…</section>
+	<section class="box" data-paint="raised" data-border>…</section>
+	<section class="box" data-paint="raised" data-border>…</section>
 </div>
 ```
 

@@ -1,7 +1,7 @@
 ---
 raw: true
 title: "Box"
-description: "Pads its content on all sides, with an optional border and an optional surface."
+description: "Pads its content on all sides, with an optional border. data-paint gives it a fill."
 nav_group: "Boxes and Stacks"
 nav_order: 1
 ---
@@ -9,18 +9,18 @@ nav_order: 1
 
 # Box
 
-<p class="lede">Pads its content on all sides, with an optional border and an optional surface.</p>
+<p class="lede">Pads its content on all sides, with an optional border. data-paint gives it a fill.</p>
 
 ## Example
 
 <figure class="demo" data-height="lg">
-<div data-preview="Box"><iframe title="Box, live" srcdoc="&lt;base href=&quot;/yeti/&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;/yeti/yeti.css&quot;&gt;&lt;script type=&quot;module&quot; src=&quot;/yeti/yeti.js&quot;&gt;&lt;/script&gt;&lt;script&gt;addEventListener(&quot;click&quot;,function(e){var a=e.target.closest&amp;&amp;e.target.closest(&#39;a[href=&quot;#&quot;]&#39;);if(a)e.preventDefault();});&lt;/script&gt;&lt;body style=&quot;margin:0;padding:var(--yeti-space-md)&quot;&gt;&lt;section class=&quot;box&quot; data-gap=&quot;lg&quot; data-surface=&quot;raised&quot; data-border&gt;&#10;	&lt;h2&gt;A box you can see&lt;/h2&gt;&#10;	&lt;p&gt;Prose inside a box keeps its rhythm; the box only adds room around it.&lt;/p&gt;&#10;&lt;/section&gt;"></iframe></div>
+<div data-preview="Box"><iframe title="Box, live" srcdoc="&lt;base href=&quot;/yeti/&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;/yeti/yeti.css&quot;&gt;&lt;script type=&quot;module&quot; src=&quot;/yeti/yeti.js&quot;&gt;&lt;/script&gt;&lt;script&gt;addEventListener(&quot;click&quot;,function(e){var a=e.target.closest&amp;&amp;e.target.closest(&#39;a[href=&quot;#&quot;]&#39;);if(a)e.preventDefault();});&lt;/script&gt;&lt;body style=&quot;margin:0;padding:var(--yeti-space-md)&quot;&gt;&lt;section class=&quot;box&quot; data-gap=&quot;lg&quot; data-paint=&quot;raised&quot; data-border&gt;&#10;	&lt;h2&gt;A box you can see&lt;/h2&gt;&#10;	&lt;p&gt;Prose inside a box keeps its rhythm; the box only adds room around it.&lt;/p&gt;&#10;&lt;/section&gt;"></iframe></div>
 
 <details markdown="1">
 <summary>View Code</summary>
 
 ```html
-<section class="box" data-gap="lg" data-surface="raised" data-border>
+<section class="box" data-gap="lg" data-paint="raised" data-border>
 	<h2>A box you can see</h2>
 	<p>Prose inside a box keeps its rhythm; the box only adds room around it.</p>
 </section>
@@ -31,20 +31,20 @@ nav_order: 1
 
 ## When to use it
 
-A box is the thing to reach for when content needs breathing room from its edges: a card body, a callout, a panel in a sidebar. Combine it with a stack inside for the spacing between its children, and with `data-surface` or `data-border` to make it something you can see.
+A box is the thing to reach for when content needs breathing room from its edges: a card body, a callout, a panel in a sidebar. Combine it with a stack inside for the spacing between its children, and with `data-paint` or `data-border` to make it something you can see.
 
 ## How it works
 
-`padding` on all four sides from `data-gap`, a border of `--yeti-border-width` in `--yeti-color-border` when `data-border` is present (the marker works on any element, not only a box), and a fill from `data-surface`. Nothing else. Unlike the spacing layouts, a box does not reset its children's margins, so paragraphs inside it keep their prose rhythm.
+`padding` on all four sides from `data-gap`, a border of `--yeti-border-width` in `--yeti-color-border` when `data-border` is present (the marker works on any element, not only a box), and a fill from `data-paint`. Nothing else. Unlike the spacing layouts, a box does not reset its children's margins, so paragraphs inside it keep their prose rhythm.
 
-`data-surface` takes the three surface tones. `raised` is a step above the page and is what a panel usually wants; `sunken` is a step below, for a well that content sits in; `base` is the page's own surface, for a panel inside a sunken area that should not change tone. Without it a box is transparent and only its padding does anything, which is right when the thing behind it is already a surface. A surface sets the page text as well as the fill, so its words read on it wherever it sits, and `color-scheme` on the box is all a band that stays dark needs.
+For a panel, `data-paint` takes the three surfaces of the page. `raised` is a step above the page and is what a panel usually wants; `sunken` is a step below, for a well that content sits in; `base` is the page's own surface, for a panel inside a sunken area that should not change tone. Without a fill a box is transparent and only its padding does anything, which is right when the thing behind it is already a surface. Every fill sets the text that reads on it as well, so a box's words read wherever it sits, and `color-scheme` on the box is all a band that stays dark needs.
 
 `data-gap-inline` and `data-gap-block` pad one axis over whatever `data-gap` set, so a band that is wide at the sides and ordinary top and bottom is `data-gap-inline="xl"` and nothing else. They take the same words as `data-gap`, fluid pairs included. This is the whole of Yeti's padding utility: any element becomes a box with the class, and the box says how much.
 
 There is no corner radius, on purpose. A box is square. A rounded panel that lifts off the page is a `card`, and the two should not blur into each other.
 
 ```html
-<div class="box" data-surface="raised" data-border>
+<div class="box" data-paint="raised" data-border>
 	<div class="stack" data-gap="sm">
 		<h3>Title</h3>
 		<p>Body</p>
@@ -54,7 +54,7 @@ There is no corner radius, on purpose. A box is square. A rounded panel that lif
 
 ## Painting anything
 
-`data-surface` names a role of the page: raised, sunken, or the page itself. A color by name is `data-paint`, and any element can carry it, not only a box: a hue at its base step, one of three constants, or a step of a greyscale that flips with the scheme, with `data-text` for the words alone. The [color guide](guides/color.md) has the list, the rule for the text on each, and what a grey step means.
+`data-paint` works on any element, not only a box, and takes more than the surfaces: a hue at one of four shades, `subtle`, `soft`, the base and `strong`, as in `primary-subtle` or `alert`, or at one of eleven tones, `primary-0` to `primary-100`; one of three constants; or a step of a greyscale that flips with the scheme. Each sets the text that reads on it, and `data-text` colors the words alone. The surfaces are the page's roles, so a theme that changes its surfaces changes them too; the rest are colors by name. [Painting an element](guides/color.md#painting-an-element), in the color guide, shows every value and the rule for the text on each.
 
 ## Why this name
 
@@ -69,7 +69,6 @@ There is no plainer word for a padded rectangle. Foundation 6's Callout was a st
 | `data-gap` | enum | `none`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`, `4xl`, `xs-sm`, `xs-md`, `xs-lg`, `xs-xl`, `xs-2xl`, `xs-3xl`, `xs-4xl`, `sm-md`, `sm-lg`, `sm-xl`, `sm-2xl`, `sm-3xl`, `sm-4xl`, `md-lg`, `md-xl`, `md-2xl`, `md-3xl`, `md-4xl`, `lg-xl`, `lg-2xl`, `lg-3xl`, `lg-4xl`, `xl-2xl`, `xl-3xl`, `xl-4xl`, `2xl-3xl`, `2xl-4xl`, `3xl-4xl` | `md` | Padding on every side. |
 | `data-gap-inline` | enum | `none`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`, `4xl`, `xs-sm`, `xs-md`, `xs-lg`, `xs-xl`, `xs-2xl`, `xs-3xl`, `xs-4xl`, `sm-md`, `sm-lg`, `sm-xl`, `sm-2xl`, `sm-3xl`, `sm-4xl`, `md-lg`, `md-xl`, `md-2xl`, `md-3xl`, `md-4xl`, `lg-xl`, `lg-2xl`, `lg-3xl`, `lg-4xl`, `xl-2xl`, `xl-3xl`, `xl-4xl`, `2xl-3xl`, `2xl-4xl`, `3xl-4xl` |  | Padding on the two sides only, over whatever data-gap set: a band wide at the sides and ordinary top and bottom. |
 | `data-gap-block` | enum | `none`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`, `4xl`, `xs-sm`, `xs-md`, `xs-lg`, `xs-xl`, `xs-2xl`, `xs-3xl`, `xs-4xl`, `sm-md`, `sm-lg`, `sm-xl`, `sm-2xl`, `sm-3xl`, `sm-4xl`, `md-lg`, `md-xl`, `md-2xl`, `md-3xl`, `md-4xl`, `lg-xl`, `lg-2xl`, `lg-3xl`, `lg-4xl`, `xl-2xl`, `xl-3xl`, `xl-4xl`, `2xl-3xl`, `2xl-4xl`, `3xl-4xl` |  | Padding top and bottom only, over whatever data-gap set. |
-| `data-surface` | enum | `base`, `raised`, `sunken` |  | Fill the box with one of the three surface tones and set the page text on it, making it a visible panel. Absent, the box is transparent and only its padding does anything. |
 
 </div>
 
@@ -82,8 +81,8 @@ Attributes that descendants carry, not the root.
 | Attribute | Type | Values | On | Description |
 | --- | --- | --- | --- | --- |
 | `data-border` | boolean |  | `*` | Draw a border of the border width, in the border color. Works on any element; it is a box's most common marker, which is why it is listed here. |
-| `data-paint` | enum | `primary`, `secondary`, `success`, `warning`, `alert`, `neutral`, `white`, `black`, `grey`, `grey-0`, `grey-10`, `grey-20`, `grey-30`, `grey-40`, `grey-50`, `grey-60`, `grey-70`, `grey-80`, `grey-90`, `grey-100` | `*` | Fill this element with a color by name: a hue at its base step with the text made for it, a constant, or a step of the greyscale. Up to grey-40 the text stays the page text; from grey-50 it becomes the page surface. |
-| `data-text` | enum | `primary`, `secondary`, `success`, `warning`, `alert`, `neutral`, `white`, `black`, `grey`, `grey-0`, `grey-10`, `grey-20`, `grey-30`, `grey-40`, `grey-50`, `grey-60`, `grey-70`, `grey-80`, `grey-90`, `grey-100` | `*` | Color this element's words by name, from the same list. On an element that is also painted it wins over the automatic text color. |
+| `data-paint` | enum | `base`, `raised`, `sunken`, `primary-subtle`, `primary-soft`, `primary`, `primary-strong`, `primary-0`, `primary-10`, `primary-20`, `primary-30`, `primary-40`, `primary-50`, `primary-60`, `primary-70`, `primary-80`, `primary-90`, `primary-100`, `secondary-subtle`, `secondary-soft`, `secondary`, `secondary-strong`, `secondary-0`, `secondary-10`, `secondary-20`, `secondary-30`, `secondary-40`, `secondary-50`, `secondary-60`, `secondary-70`, `secondary-80`, `secondary-90`, `secondary-100`, `success-subtle`, `success-soft`, `success`, `success-strong`, `success-0`, `success-10`, `success-20`, `success-30`, `success-40`, `success-50`, `success-60`, `success-70`, `success-80`, `success-90`, `success-100`, `warning-subtle`, `warning-soft`, `warning`, `warning-strong`, `warning-0`, `warning-10`, `warning-20`, `warning-30`, `warning-40`, `warning-50`, `warning-60`, `warning-70`, `warning-80`, `warning-90`, `warning-100`, `alert-subtle`, `alert-soft`, `alert`, `alert-strong`, `alert-0`, `alert-10`, `alert-20`, `alert-30`, `alert-40`, `alert-50`, `alert-60`, `alert-70`, `alert-80`, `alert-90`, `alert-100`, `neutral-subtle`, `neutral-soft`, `neutral`, `neutral-strong`, `neutral-0`, `neutral-10`, `neutral-20`, `neutral-30`, `neutral-40`, `neutral-50`, `neutral-60`, `neutral-70`, `neutral-80`, `neutral-90`, `neutral-100`, `white`, `black`, `grey`, `grey-0`, `grey-10`, `grey-20`, `grey-30`, `grey-40`, `grey-50`, `grey-60`, `grey-70`, `grey-80`, `grey-90`, `grey-100` | `*` | Fill this element by name, and set the text that reads on it: one of the page's three surfaces (base, raised, sunken) with the page text, a hue at one of four shades (subtle and soft with the page text, the base and strong with the text made for the hue) or at one of eleven tones (primary-0 to primary-100), a constant, or a step of the greyscale. On a tone or a grey the text is the page text up to 40 and the page surface from 50. |
+| `data-text` | enum | `primary`, `secondary`, `success`, `warning`, `alert`, `neutral`, `white`, `black`, `grey`, `grey-0`, `grey-10`, `grey-20`, `grey-30`, `grey-40`, `grey-50`, `grey-60`, `grey-70`, `grey-80`, `grey-90`, `grey-100` | `*` | Color this element's words by name: a hue, a constant or a step of the greyscale. On an element that is also painted it wins over the automatic text color. |
 | `data-palette` | boolean |  | `*` | Starts a new palette: the color inputs set on this element re-derive the five hue roles and their tones for everything inside it. |
 
 </div>
@@ -99,10 +98,6 @@ No structural requirements.
 | Token | Description |
 | --- | --- |
 | `--yeti-space-md` | The default padding. |
-| `--yeti-color-text` | The words on any data-surface. |
-| `--yeti-color-surface` | The fill at data-surface="base"; the page's own surface. |
-| `--yeti-color-surface-raised` | The fill at data-surface="raised", a step above the page. |
-| `--yeti-color-surface-sunken` | The fill at data-surface="sunken", a step below the page. |
 
 </div>
 

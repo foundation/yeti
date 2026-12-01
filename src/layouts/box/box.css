@@ -1,5 +1,5 @@
-/* Box: padding, an optional border and an optional surface. The one layout
-   that is only about the space inside its own edges. */
+/* Box: padding and an optional border. The one layout that is only about
+   the space inside its own edges. */
 @layer yeti.layouts {
 	.box { padding: var(--_yeti-gap); }
 	.box:not([data-gap]) { --_yeti-gap: var(--yeti-space-md); }
@@ -7,16 +7,7 @@
 	   and ordinary top and bottom says data-gap-inline="xl" and nothing else. */
 	.box[data-gap-inline] { padding-inline: var(--_yeti-gap-inline); }
 	.box[data-gap-block] { padding-block: var(--_yeti-gap-block); }
-	/* The three surface tokens, which until now almost nothing read. A box is
-	   where they belong: it is the padded rectangle, and a padded rectangle you
-	   can see is a panel. base is the page's own surface, for a panel that sits
-	   on a sunken area without changing tone; raised and sunken step away from
-	   it in either direction. No corner radius: a box is square, and a rounded
-	   panel with a shadow is a card. A surface sets its text as well: text is
-	   inherited already resolved, so in a forced scheme, or on paint, the words
-	   would otherwise be the ones chosen for what is behind the box. */
-	.box[data-surface] { color: var(--yeti-color-text); }
-	.box[data-surface="base"] { background-color: var(--yeti-color-surface); }
-	.box[data-surface="raised"] { background-color: var(--yeti-color-surface-raised); }
-	.box[data-surface="sunken"] { background-color: var(--yeti-color-surface-sunken); }
+	/* No fill of its own and no corner radius: a box is square, and a rounded
+	   panel with a shadow is a card. data-paint gives it a fill, a surface
+	   such as raised or a color, on a box or any other element. */
 }

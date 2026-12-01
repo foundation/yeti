@@ -84,13 +84,13 @@ The stats wrap into columns at least `data-min` wide, the attribute `grid` uses.
 A `stats` has no surface of its own. Put it in a `box` or a `card` for a panel.
 
 <figure class="demo" data-height="sm">
-<div data-preview="How it works (2)"><iframe title="How it works (2), live" srcdoc="&lt;base href=&quot;/yeti/&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;/yeti/yeti.css&quot;&gt;&lt;script type=&quot;module&quot; src=&quot;/yeti/yeti.js&quot;&gt;&lt;/script&gt;&lt;script&gt;addEventListener(&quot;click&quot;,function(e){var a=e.target.closest&amp;&amp;e.target.closest(&#39;a[href=&quot;#&quot;]&#39;);if(a)e.preventDefault();});&lt;/script&gt;&lt;body style=&quot;margin:0;padding:var(--yeti-space-md)&quot;&gt;&lt;div class=&quot;box&quot; data-surface=&quot;raised&quot;&gt;&#10;	&lt;dl class=&quot;stats&quot; data-size=&quot;lg&quot; data-min=&quot;sm&quot;&gt;&#10;		&lt;div&gt;&#10;			&lt;dt&gt;Visitors&lt;/dt&gt;&#10;			&lt;dd&gt;48,210&lt;/dd&gt;&#10;		&lt;/div&gt;&#10;		&lt;div&gt;&#10;			&lt;dt&gt;Signups&lt;/dt&gt;&#10;			&lt;dd&gt;1,904&lt;/dd&gt;&#10;			&lt;dd&gt;&lt;span class=&quot;badge&quot; data-variant=&quot;success&quot;&gt;+8%&lt;/span&gt;&lt;/dd&gt;&#10;		&lt;/div&gt;&#10;	&lt;/dl&gt;&#10;&lt;/div&gt;"></iframe></div>
+<div data-preview="How it works (2)"><iframe title="How it works (2), live" srcdoc="&lt;base href=&quot;/yeti/&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;/yeti/yeti.css&quot;&gt;&lt;script type=&quot;module&quot; src=&quot;/yeti/yeti.js&quot;&gt;&lt;/script&gt;&lt;script&gt;addEventListener(&quot;click&quot;,function(e){var a=e.target.closest&amp;&amp;e.target.closest(&#39;a[href=&quot;#&quot;]&#39;);if(a)e.preventDefault();});&lt;/script&gt;&lt;body style=&quot;margin:0;padding:var(--yeti-space-md)&quot;&gt;&lt;div class=&quot;box&quot; data-paint=&quot;raised&quot;&gt;&#10;	&lt;dl class=&quot;stats&quot; data-size=&quot;lg&quot; data-min=&quot;sm&quot;&gt;&#10;		&lt;div&gt;&#10;			&lt;dt&gt;Visitors&lt;/dt&gt;&#10;			&lt;dd&gt;48,210&lt;/dd&gt;&#10;		&lt;/div&gt;&#10;		&lt;div&gt;&#10;			&lt;dt&gt;Signups&lt;/dt&gt;&#10;			&lt;dd&gt;1,904&lt;/dd&gt;&#10;			&lt;dd&gt;&lt;span class=&quot;badge&quot; data-variant=&quot;success&quot;&gt;+8%&lt;/span&gt;&lt;/dd&gt;&#10;		&lt;/div&gt;&#10;	&lt;/dl&gt;&#10;&lt;/div&gt;"></iframe></div>
 
 <details markdown="1">
 <summary>View Code</summary>
 
 ```html
-<div class="box" data-surface="raised">
+<div class="box" data-paint="raised">
 	<dl class="stats" data-size="lg" data-min="sm">
 		<div>
 			<dt>Visitors</dt>

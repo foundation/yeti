@@ -30,7 +30,7 @@ The page is the skeleton most sites share: a skip link, a sticky nav that folds 
 		<section class="center" aria-labelledby="features-heading">…</section>
 		<section class="center" data-max="md" aria-labelledby="about-heading">…</section>
 	</main>
-	<footer class="box" data-surface="raised">…</footer>
+	<footer class="box" data-paint="raised">…</footer>
 </body>
 ```
 

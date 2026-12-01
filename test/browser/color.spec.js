@@ -83,7 +83,11 @@ for (const scheme of ['light', 'dark']) {
 		await page.emulateMedia({ colorScheme: scheme });
 		await page.addInitScript(PAGE_HELPERS);
 		await page.goto('/test/browser/fixtures/hues.html');
-		const PAIRS = { '#primary': 4.5, '#primary-text': 4.5, '#page': 7, '#primary-on-surface': 4.5, '#primary-subtle': 7 };
+		// The painted shades: page text on subtle and soft, on- on strong.
+		const PAIRS = { '#primary': 4.5, '#primary-text': 4.5, '#page': 7, '#primary-on-surface': 4.5, '#primary-subtle': 7, '#paint-subtle': 7, '#paint-soft': 7, '#paint-strong': 4.5,
+			// The numbered tones away from the middle of the scale; 40 to 60 are
+			// for fills, as the greys are, and promise nothing for text.
+			...Object.fromEntries([0, 10, 20, 30, 70, 80, 90, 100].map((n) => [`#tone-${n}`, 4.5])) };
 		for (const chroma of [0.05, 0.15, 0.2, 0.25, 0.3]) {
 			const rows = await page.evaluate(([c, selectors]) => {
 				const root = document.documentElement;

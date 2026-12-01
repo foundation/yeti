@@ -42,9 +42,9 @@ test.describe('box', () => {
 		expect(await style(page, '#on-paint', 'color')).toBe(await style(page, 'body', 'color'));
 	});
 
-	test('data-surface fills the box from the matching token, and nothing fills it without one', async ({ page }) => {
+	test('data-paint fills a box with a surface from the matching token, and nothing fills it without one', async ({ page }) => {
 		await open(page, 'box');
-		// A box with no data-surface is transparent: the thing behind it shows
+		// A box with no data-paint is transparent: the thing behind it shows
 		// through, which is what makes it safe to put one inside a card. #box
 		// is not the one to ask, because the fixture gives it an inline colour
 		// from the days when a box had no other way to be seen.

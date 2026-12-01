@@ -12,7 +12,7 @@ Most of what a page needs is an attribute or a token. Look here before writing a
 - Where a rule goes: unlayered CSS beats everything in Yeti, so a stylesheet of your own needs no specificity tricks. `@layer yeti.theme` sits below the components, so use it for bare elements only. A rule on a component is unlayered, or goes in `@layer yeti.components`, loaded after Yeti, when `data-*` attributes such as `data-paint` must still win. Unlayered CSS beats those too.
 - Modules: every component works with no script, and a module adds to it. Load one with `<script type="module" src=".../js/enter.js"></script>`, or all of them with `yeti.js`. Each block below names its module.
 - Light and dark: nothing to switch on. The root declares `color-scheme: light dark`, so a page follows the reader with no meta tag, class or attribute. Pin it with `html { color-scheme: dark; }`.
-- A region that is always dark: `<section class="box band" data-surface="base">` with `.band { color-scheme: dark; }`. A surface sets its fill and its text. Any other element needs all three: `.band { color-scheme: dark; background-color: var(--yeti-color-surface); color: var(--yeti-color-text); }`, because the scheme alone flips links and buttons, but the text color is inherited already resolved. Use `light` the same way.
+- A region that is always dark: `<section class="band" data-paint="base">` with `.band { color-scheme: dark; }`. data-paint sets the fill and the text on any element; the scheme alone would flip links and buttons but leave the text color inherited already resolved. Use `light` the same way.
 - The site's colors: set the hues on `:root`, such as `--yeti-hue-primary: 55`. Hues only take effect there. A variant is one hue site-wide, so do not repurpose `secondary` for one element.
 - One element in another color: set the derived tokens on it, each a `light-dark()` pair: `.hero .button { --yeti-color-primary: light-dark(oklch(50% .13 55), oklch(75% .13 55)); --yeti-color-primary-strong: light-dark(oklch(42% .13 55), oklch(82% .13 55)); --yeti-on-primary: light-dark(#fff, #000); }`. Set these on any element and everything below it follows.
 - Links: `--yeti-link-color` and `--yeti-link-color-hover`, on `:root` for the site or on any element for everything below it. Do not remap primary for them. On `:root` use a token such as `var(--yeti-color-primary-text)`, because a plain color does not change in dark mode or a dark region. A token set on `:root` resolves there, so a region that re-points that token must set the link color too.
@@ -22,36 +22,35 @@ Most of what a page needs is an attribute or a token. Look here before writing a
 
 ## box (layout, class="box")
 
-Pads its content on all sides, with an optional border and an optional surface.
+Pads its content on all sides, with an optional border. data-paint gives it a fill.
 
 Attributes:
 - data-gap: none | xs | sm | md (default) | lg | xl | 2xl | 3xl | 4xl | xs-sm | xs-md | xs-lg | xs-xl | xs-2xl | xs-3xl | xs-4xl | sm-md | sm-lg | sm-xl | sm-2xl | sm-3xl | sm-4xl | md-lg | md-xl | md-2xl | md-3xl | md-4xl | lg-xl | lg-2xl | lg-3xl | lg-4xl | xl-2xl | xl-3xl | xl-4xl | 2xl-3xl | 2xl-4xl | 3xl-4xl — Padding on every side.
 - data-gap-inline: none | xs | sm | md | lg | xl | 2xl | 3xl | 4xl | xs-sm | xs-md | xs-lg | xs-xl | xs-2xl | xs-3xl | xs-4xl | sm-md | sm-lg | sm-xl | sm-2xl | sm-3xl | sm-4xl | md-lg | md-xl | md-2xl | md-3xl | md-4xl | lg-xl | lg-2xl | lg-3xl | lg-4xl | xl-2xl | xl-3xl | xl-4xl | 2xl-3xl | 2xl-4xl | 3xl-4xl — Padding on the two sides only, over whatever data-gap set: a band wide at the sides and ordinary top and bottom.
 - data-gap-block: none | xs | sm | md | lg | xl | 2xl | 3xl | 4xl | xs-sm | xs-md | xs-lg | xs-xl | xs-2xl | xs-3xl | xs-4xl | sm-md | sm-lg | sm-xl | sm-2xl | sm-3xl | sm-4xl | md-lg | md-xl | md-2xl | md-3xl | md-4xl | lg-xl | lg-2xl | lg-3xl | lg-4xl | xl-2xl | xl-3xl | xl-4xl | 2xl-3xl | 2xl-4xl | 3xl-4xl — Padding top and bottom only, over whatever data-gap set.
-- data-surface: base | raised | sunken — Fill the box with one of the three surface tones and set the page text on it, making it a visible panel. Absent, the box is transparent and only its padding does anything.
 
 On children:
 - data-border on * (boolean) — Draw a border of the border width, in the border color. Works on any element; it is a box's most common marker, which is why it is listed here.
-- data-paint on *: primary | secondary | success | warning | alert | neutral | white | black | grey | grey-0 | grey-10 | grey-20 | grey-30 | grey-40 | grey-50 | grey-60 | grey-70 | grey-80 | grey-90 | grey-100 — Fill this element with a color by name: a hue at its base step with the text made for it, a constant, or a step of the greyscale. Up to grey-40 the text stays the page text; from grey-50 it becomes the page surface.
-- data-text on *: primary | secondary | success | warning | alert | neutral | white | black | grey | grey-0 | grey-10 | grey-20 | grey-30 | grey-40 | grey-50 | grey-60 | grey-70 | grey-80 | grey-90 | grey-100 — Color this element's words by name, from the same list. On an element that is also painted it wins over the automatic text color.
+- data-paint on *: base | raised | sunken | primary-subtle | primary-soft | primary | primary-strong | primary-0 | primary-10 | primary-20 | primary-30 | primary-40 | primary-50 | primary-60 | primary-70 | primary-80 | primary-90 | primary-100 | secondary-subtle | secondary-soft | secondary | secondary-strong | secondary-0 | secondary-10 | secondary-20 | secondary-30 | secondary-40 | secondary-50 | secondary-60 | secondary-70 | secondary-80 | secondary-90 | secondary-100 | success-subtle | success-soft | success | success-strong | success-0 | success-10 | success-20 | success-30 | success-40 | success-50 | success-60 | success-70 | success-80 | success-90 | success-100 | warning-subtle | warning-soft | warning | warning-strong | warning-0 | warning-10 | warning-20 | warning-30 | warning-40 | warning-50 | warning-60 | warning-70 | warning-80 | warning-90 | warning-100 | alert-subtle | alert-soft | alert | alert-strong | alert-0 | alert-10 | alert-20 | alert-30 | alert-40 | alert-50 | alert-60 | alert-70 | alert-80 | alert-90 | alert-100 | neutral-subtle | neutral-soft | neutral | neutral-strong | neutral-0 | neutral-10 | neutral-20 | neutral-30 | neutral-40 | neutral-50 | neutral-60 | neutral-70 | neutral-80 | neutral-90 | neutral-100 | white | black | grey | grey-0 | grey-10 | grey-20 | grey-30 | grey-40 | grey-50 | grey-60 | grey-70 | grey-80 | grey-90 | grey-100 — Fill this element by name, and set the text that reads on it: one of the page's three surfaces (base, raised, sunken) with the page text, a hue at one of four shades (subtle and soft with the page text, the base and strong with the text made for the hue) or at one of eleven tones (primary-0 to primary-100), a constant, or a step of the greyscale. On a tone or a grey the text is the page text up to 40 and the page surface from 50.
+- data-text on *: primary | secondary | success | warning | alert | neutral | white | black | grey | grey-0 | grey-10 | grey-20 | grey-30 | grey-40 | grey-50 | grey-60 | grey-70 | grey-80 | grey-90 | grey-100 — Color this element's words by name: a hue, a constant or a step of the greyscale. On an element that is also painted it wins over the automatic text color.
 - data-palette on * (boolean) — Starts a new palette: the color inputs set on this element re-derive the five hue roles and their tones for everything inside it.
 
 ### When to use it
 
-A box is the thing to reach for when content needs breathing room from its edges: a card body, a callout, a panel in a sidebar. Combine it with a stack inside for the spacing between its children, and with `data-surface` or `data-border` to make it something you can see.
+A box is the thing to reach for when content needs breathing room from its edges: a card body, a callout, a panel in a sidebar. Combine it with a stack inside for the spacing between its children, and with `data-paint` or `data-border` to make it something you can see.
 
 ### How it works
 
-`padding` on all four sides from `data-gap`, a border of `--yeti-border-width` in `--yeti-color-border` when `data-border` is present (the marker works on any element, not only a box), and a fill from `data-surface`. Nothing else. Unlike the spacing layouts, a box does not reset its children's margins, so paragraphs inside it keep their prose rhythm.
+`padding` on all four sides from `data-gap`, a border of `--yeti-border-width` in `--yeti-color-border` when `data-border` is present (the marker works on any element, not only a box), and a fill from `data-paint`. Nothing else. Unlike the spacing layouts, a box does not reset its children's margins, so paragraphs inside it keep their prose rhythm.
 
-`data-surface` takes the three surface tones. `raised` is a step above the page and is what a panel usually wants; `sunken` is a step below, for a well that content sits in; `base` is the page's own surface, for a panel inside a sunken area that should not change tone. Without it a box is transparent and only its padding does anything, which is right when the thing behind it is already a surface. A surface sets the page text as well as the fill, so its words read on it wherever it sits, and `color-scheme` on the box is all a band that stays dark needs.
+For a panel, `data-paint` takes the three surfaces of the page. `raised` is a step above the page and is what a panel usually wants; `sunken` is a step below, for a well that content sits in; `base` is the page's own surface, for a panel inside a sunken area that should not change tone. Without a fill a box is transparent and only its padding does anything, which is right when the thing behind it is already a surface. Every fill sets the text that reads on it as well, so a box's words read wherever it sits, and `color-scheme` on the box is all a band that stays dark needs.
 
 `data-gap-inline` and `data-gap-block` pad one axis over whatever `data-gap` set, so a band that is wide at the sides and ordinary top and bottom is `data-gap-inline="xl"` and nothing else. They take the same words as `data-gap`, fluid pairs included. This is the whole of Yeti's padding utility: any element becomes a box with the class, and the box says how much.
 
 There is no corner radius, on purpose. A box is square. A rounded panel that lifts off the page is a `card`, and the two should not blur into each other.
 
 ```html
-<div class="box" data-surface="raised" data-border>
+<div class="box" data-paint="raised" data-border>
 	<div class="stack" data-gap="sm">
 		<h3>Title</h3>
 		<p>Body</p>
@@ -61,7 +60,7 @@ There is no corner radius, on purpose. A box is square. A rounded panel that lif
 
 ### Painting anything
 
-`data-surface` names a role of the page: raised, sunken, or the page itself. A color by name is `data-paint`, and any element can carry it, not only a box: a hue at its base step, one of three constants, or a step of a greyscale that flips with the scheme, with `data-text` for the words alone. The [color guide](guides/color.md) has the list, the rule for the text on each, and what a grey step means.
+`data-paint` works on any element, not only a box, and takes more than the surfaces: a hue at one of four shades, `subtle`, `soft`, the base and `strong`, as in `primary-subtle` or `alert`, or at one of eleven tones, `primary-0` to `primary-100`; one of three constants; or a step of a greyscale that flips with the scheme. Each sets the text that reads on it, and `data-text` colors the words alone. The surfaces are the page's roles, so a theme that changes its surfaces changes them too; the rest are colors by name. [Painting an element](guides/color.md#painting-an-element), in the color guide, shows every value and the rule for the text on each.
 
 ### Why this name
 
@@ -69,10 +68,6 @@ There is no plainer word for a padded rectangle. Foundation 6's Callout was a st
 
 Tokens:
 - --yeti-space-md — The default padding.
-- --yeti-color-text — The words on any data-surface.
-- --yeti-color-surface — The fill at data-surface="base"; the page's own surface.
-- --yeti-color-surface-raised — The fill at data-surface="raised", a step above the page.
-- --yeti-color-surface-sunken — The fill at data-surface="sunken", a step below the page.
 
 Accessibility contract:
 Purely visual. A box has no semantics; use a section or article element when the content is one.
@@ -1746,7 +1741,7 @@ One thing in a box: an article in a listing, a product, a person, a plan. Put ca
 
 ### How it works
 
-A card is a flex column on the raised surface with a border and a radius. A picture, video, or `figure` placed first bleeds through the padding to the card's edges and, while it sits on top, is cropped to `data-ratio`. Everything after it is the body, spaced at the card's gap. A `footer` is pushed to the bottom, so a row of cards of different lengths keeps its actions aligned. `data-raised` trades the border for a shadow; `data-variant` colors the border and draws a bar along the top without tinting the text. From the `md` width of content, a card with a picture becomes a two-column row: the picture down the left, the body taking the rest. The picture fills that column, so `data-ratio` has nothing to say about it any more; narrower than that the card stacks, picture on top, the form a phone and a grid cell want, and the ratio governs it again. `data-threshold` moves that switch to any width stop: `xs` for a card that should be a row almost everywhere, `xl` for one that should stack until it has a whole column. A card in a grid with `data-rows` keeps its picture and footer aligned with its neighbours' and does not switch to the row. It is not the `box` layout's `data-surface="raised"`, which is a tone.
+A card is a flex column on the raised surface with a border and a radius. A picture, video, or `figure` placed first bleeds through the padding to the card's edges and, while it sits on top, is cropped to `data-ratio`. Everything after it is the body, spaced at the card's gap. A `footer` is pushed to the bottom, so a row of cards of different lengths keeps its actions aligned. `data-raised` trades the border for a shadow; `data-variant` colors the border and draws a bar along the top without tinting the text. From the `md` width of content, a card with a picture becomes a two-column row: the picture down the left, the body taking the rest. The picture fills that column, so `data-ratio` has nothing to say about it any more; narrower than that the card stacks, picture on top, the form a phone and a grid cell want, and the ratio governs it again. `data-threshold` moves that switch to any width stop: `xs` for a card that should be a row almost everywhere, `xl` for one that should stack until it has a whole column. A card in a grid with `data-rows` keeps its picture and footer aligned with its neighbours' and does not switch to the row. It is not the `box` layout's `data-paint="raised"`, which is a tone.
 
 Two things follow from how that query works. Only a card with a picture is a size container, because a size container has no intrinsic width: a card that always was one collapsed to its padding as a cluster item. And anything pressable inside a card sits above a stretched link, so a footer button in a card whose heading carries `data-stretch` still takes the click.
 
@@ -2366,7 +2361,8 @@ Children:
 - > [data-error]: at least 0, at most 1. The error message, hidden until the control is invalid.
 
 Tokens:
-- --yeti-field-gap — Space between label, control, and hint.
+- --yeti-field-gap — Space between label, control, and hint: half the smallest space stop by default.
+- --yeti-leading-tight — The line height of a label above its control.
 - --yeti-control-size — Minimum height of the control.
 - --yeti-control-radius — Corner of the control.
 - --yeti-control-border — Border of the control at rest.
@@ -3129,7 +3125,7 @@ The stats wrap into columns at least `data-min` wide, the attribute `grid` uses.
 A `stats` has no surface of its own. Put it in a `box` or a `card` for a panel.
 
 ```html demo sm
-<div class="box" data-surface="raised">
+<div class="box" data-paint="raised">
 	<dl class="stats" data-size="lg" data-min="sm">
 		<div>
 			<dt>Visitors</dt>
@@ -4271,7 +4267,7 @@ Every public custom property, with its group and default. A theme is a file that
 - --yeti-card-gap (card): var(--yeti-space-sm) — Space between a card's parts.
 - --yeti-card-border (card): var(--yeti-color-border) — Border of cards; transparent when raised.
 - --yeti-card-surface (card): var(--yeti-color-surface-raised) — Background of cards.
-- --yeti-field-gap (field): var(--yeti-space-xs) — Space between a field's label, control, and hint.
+- --yeti-field-gap (field): calc(0.5 * var(--yeti-space-xs)) — Space between a field's label, control, and hint.
 - --yeti-switch-track (field): var(--yeti-control-border) — Fill and border of an off switch's track. Keep it 3:1 against the page surface.
 - --yeti-switch-thumb (field): var(--yeti-control-surface) — The thumb of an off switch.
 - --yeti-table-stripe (table): var(--yeti-color-surface-sunken) — Fill of even rows with data-striped.
@@ -4564,7 +4560,7 @@ Two colors read against each other when one is much lighter than the other. Hue 
 
 ```html demo lg lg
 <div class="grid" data-min="xs" data-gap="md" data-palette style="--yeti-hue-primary: 250; --yeti-chroma: 0.15">
-	<div class="box stack" data-surface="base" data-gap="sm" style="color-scheme: light">
+	<div class="box stack" data-paint="base" data-gap="sm" style="color-scheme: light">
 		<strong>Light</strong>
 		<div class="box" data-gap="sm" style="background: var(--yeti-color-primary-subtle)">Subtle, 0.95</div>
 		<div class="box" data-gap="sm" style="background: var(--yeti-color-primary-soft)">Soft, 0.85</div>
@@ -4572,7 +4568,7 @@ Two colors read against each other when one is much lighter than the other. Hue 
 		<div class="box" data-gap="sm" style="background: var(--yeti-color-primary-strong); color: var(--yeti-on-primary)">Strong, 0.42</div>
 		<div style="color: var(--yeti-color-primary-text)">Text, 0.35</div>
 	</div>
-	<div class="box stack" data-surface="base" data-gap="sm" style="color-scheme: dark">
+	<div class="box stack" data-paint="base" data-gap="sm" style="color-scheme: dark">
 		<strong>Dark</strong>
 		<div class="box" data-gap="sm" style="background: var(--yeti-color-primary-subtle)">Subtle, 0.25</div>
 		<div class="box" data-gap="sm" style="background: var(--yeti-color-primary-soft)">Soft, 0.35</div>
@@ -4738,6 +4734,8 @@ These are promises, not intentions. The browser tests check them at every hue an
 | `on-` text on every base hue | 4.5:1 |
 | `-text` of every hue on the page surface | 4.5:1 |
 | page text on every `-subtle` tint | 7:1 |
+| page text on every `-soft` tint | 7:1 |
+| `on-` text on every `-strong` fill | 4.5:1 |
 
 </div>
 
@@ -4754,6 +4752,7 @@ A brand color keeps its own set. The browser tests check these over a grid of br
 | the `-line` step on the page surface | 4.5:1 |
 | `-text` on `-subtle` | 4.5:1 |
 | `-text` on `-soft` | 4.5:1 |
+| page text on `-soft` | 4.5:1 |
 
 </div>
 
@@ -4785,50 +4784,70 @@ The words are the same as `data-paint` uses below, and that is the point: this i
 
 `data-variant` also takes `black` and `white`. They are the constants, not hues: a black button is black in dark mode too. Reach for them on a painted band, where a control in the band's own hue would disappear. That is what they are for: on the plain page one of them disappears in one scheme, white on a light page and black on a dark one, so they are not a substitute for `neutral`.
 
-### A color by name
+### Painting an element
 
-Anything can be painted. `data-paint` sets the background of any element, and the words on it, from one list: the six hues at their base step, three constants, and the eleven steps of the greyscale. `data-text` sets the words alone, from the same list, and on an element that is also painted it wins over the automatic color. Neither needs a class, and both outrank whatever background or color the element's own component gave it, so a `card` or a `button` can be painted too.
+Anything can be painted. `data-paint` sets the background of any element, and the words on it, from one list: the page's three surfaces, the six hues at four shades and eleven tones each, three constants, and the eleven steps of the greyscale. `data-text` sets the words alone, from the same list less the surfaces, the shades and the tones, and on an element that is also painted it wins over the automatic color. Neither needs a class, and both outrank whatever background or color the element's own component gave it, so a `card` or a `button` can be painted too.
 
-- **A hue** paints the base color and puts its `on-` text on it, the same pair a button uses.
+- **`base`, `raised` and `sunken`** are the page's own surfaces: the page, a step above it for a panel, and a step below it for a well. They are roles, not colors, so a theme that changes its surfaces changes them, and they take the page text.
+- **A hue** paints the base color and puts its `on-` text on it, the same pair a button uses. Each hue has three more shades. `-subtle` and `-soft` are tints near the page, light in light mode and dark in dark mode, and take the page text. `-strong`, the hover fill, takes the `on-` text. So `primary-subtle` is a quiet tinted panel and `alert-strong` a loud one. Every one of those pairs is a [promise](#text-on-color).
 - **`white`, `black` and `grey`** are the only three colors in Yeti that never move: white and black are what they say, and `grey` is 18% reflectance, the photographic middle. White takes black text, black takes white, and grey takes black. Reach for them when a thing must be that color on every page, a caption band over a photograph, and for the greyscale otherwise.
 - **`grey-0` to `grey-100`**, in tens, is the greyscale. `grey-0` is the page surface and `grey-100` is the page text, and each step is ten percent of the way from the one toward the other. A painted grey takes the page text up to `grey-40` and the page surface from `grey-50`, because half-way toward the text is where the text stops reading. The middle steps, `grey-40` to `grey-60`, suit a fill more than a block of text: no text color reaches full contrast on them.
-
-A grey names a distance, not a color. In light mode the scale runs from white toward black; in dark mode from black toward white; and `grey-20` is a quiet panel near the page in both. That is the whole reason the steps are numbers and not names. The frame below shows the scale the way the page's own scheme reads it, so on a page that follows your setting it reverses when you change it; the second row is the primary hue at the same eleven steps, which is a token rather than a paint value.
+- **`primary-0` to `primary-100`**, and the same for each hue, are the greyscale again with the hue under it: the same eleven distances from the page, tinted. They follow the greys' text rule, the page text up to 40 and the page surface from 50, and the same caution: from 0 to 30 and from 70 to 100 the words reach 4.5:1 at every hue and chroma, and the middle steps are for fills. `primary-10` is a tint that stays near the page in both schemes, quieter than `primary-subtle` in dark mode.
 
 ```html demo sm
-<div class="stack" data-gap="sm">
-	<div class="cluster" data-gap="xs">
-		<span class="box" data-gap="xs" data-paint="grey-0">0</span>
-		<span class="box" data-gap="xs" data-paint="grey-10">10</span>
-		<span class="box" data-gap="xs" data-paint="grey-20">20</span>
-		<span class="box" data-gap="xs" data-paint="grey-30">30</span>
-		<span class="box" data-gap="xs" data-paint="grey-40">40</span>
-		<span class="box" data-gap="xs" data-paint="grey-50">50</span>
-		<span class="box" data-gap="xs" data-paint="grey-60">60</span>
-		<span class="box" data-gap="xs" data-paint="grey-70">70</span>
-		<span class="box" data-gap="xs" data-paint="grey-80">80</span>
-		<span class="box" data-gap="xs" data-paint="grey-90">90</span>
-		<span class="box" data-gap="xs" data-paint="grey-100">100</span>
-	</div>
-	<div class="cluster" data-gap="xs" aria-hidden="true">
-		<span class="box" data-gap="sm" style="background-color: var(--yeti-color-primary-0)"></span>
-		<span class="box" data-gap="sm" style="background-color: var(--yeti-color-primary-10)"></span>
-		<span class="box" data-gap="sm" style="background-color: var(--yeti-color-primary-20)"></span>
-		<span class="box" data-gap="sm" style="background-color: var(--yeti-color-primary-30)"></span>
-		<span class="box" data-gap="sm" style="background-color: var(--yeti-color-primary-40)"></span>
-		<span class="box" data-gap="sm" style="background-color: var(--yeti-color-primary-50)"></span>
-		<span class="box" data-gap="sm" style="background-color: var(--yeti-color-primary-60)"></span>
-		<span class="box" data-gap="sm" style="background-color: var(--yeti-color-primary-70)"></span>
-		<span class="box" data-gap="sm" style="background-color: var(--yeti-color-primary-80)"></span>
-		<span class="box" data-gap="sm" style="background-color: var(--yeti-color-primary-90)"></span>
-		<span class="box" data-gap="sm" style="background-color: var(--yeti-color-primary-100)"></span>
-	</div>
+<div class="cluster" data-gap="sm">
+	<div class="box" data-gap="sm" data-paint="sunken" data-border>sunken</div>
+	<div class="box" data-gap="sm" data-paint="base" data-border>base</div>
+	<div class="box" data-gap="sm" data-paint="raised" data-border>raised</div>
+</div>
+```
+
+The page's three surfaces. The borders are only there to show where each one ends.
+
+```html demo lg
+<div class="scroller" role="region" aria-label="Every hue at its four shades" tabindex="0">
+	<table>
+		<thead>
+			<tr><th scope="col">Hue</th><th scope="col">subtle</th><th scope="col">soft</th><th scope="col">base</th><th scope="col">strong</th></tr>
+		</thead>
+		<tbody>
+			<tr><th scope="row">primary</th><td data-paint="primary-subtle">Aa</td><td data-paint="primary-soft">Aa</td><td data-paint="primary">Aa</td><td data-paint="primary-strong">Aa</td></tr>
+			<tr><th scope="row">secondary</th><td data-paint="secondary-subtle">Aa</td><td data-paint="secondary-soft">Aa</td><td data-paint="secondary">Aa</td><td data-paint="secondary-strong">Aa</td></tr>
+			<tr><th scope="row">success</th><td data-paint="success-subtle">Aa</td><td data-paint="success-soft">Aa</td><td data-paint="success">Aa</td><td data-paint="success-strong">Aa</td></tr>
+			<tr><th scope="row">warning</th><td data-paint="warning-subtle">Aa</td><td data-paint="warning-soft">Aa</td><td data-paint="warning">Aa</td><td data-paint="warning-strong">Aa</td></tr>
+			<tr><th scope="row">alert</th><td data-paint="alert-subtle">Aa</td><td data-paint="alert-soft">Aa</td><td data-paint="alert">Aa</td><td data-paint="alert-strong">Aa</td></tr>
+			<tr><th scope="row">neutral</th><td data-paint="neutral-subtle">Aa</td><td data-paint="neutral-soft">Aa</td><td data-paint="neutral">Aa</td><td data-paint="neutral-strong">Aa</td></tr>
+		</tbody>
+	</table>
+</div>
+```
+
+Every hue at its four shades, with the text each one takes: the page text on subtle and soft, the hue's `on-` text on the base and strong. A value is the hue's name and the shade, `success-subtle`, with the base shade the name alone.
+
+A grey names a distance, not a color. In light mode the scale runs from white toward black; in dark mode from black toward white; and `grey-20` is a quiet panel near the page in both. That is the whole reason the steps are numbers and not names. The frame below shows the scale the way the page's own scheme reads it, so on a page that follows your setting it reverses when you change it; the rows under it are each hue at the same eleven steps. The middle tones are for fills: a word on 40, 50 or 60 does not reach full contrast at every hue.
+
+```html demo lg
+<div class="scroller" role="region" aria-label="The greyscale and every hue at its eleven tones" tabindex="0">
+	<table>
+		<thead>
+			<tr><th scope="col">Scale</th><th scope="col">0</th><th scope="col">10</th><th scope="col">20</th><th scope="col">30</th><th scope="col">40</th><th scope="col">50</th><th scope="col">60</th><th scope="col">70</th><th scope="col">80</th><th scope="col">90</th><th scope="col">100</th></tr>
+		</thead>
+		<tbody>
+			<tr><th scope="row">grey</th><td data-paint="grey-0">Aa</td><td data-paint="grey-10">Aa</td><td data-paint="grey-20">Aa</td><td data-paint="grey-30">Aa</td><td data-paint="grey-40">Aa</td><td data-paint="grey-50">Aa</td><td data-paint="grey-60">Aa</td><td data-paint="grey-70">Aa</td><td data-paint="grey-80">Aa</td><td data-paint="grey-90">Aa</td><td data-paint="grey-100">Aa</td></tr>
+			<tr><th scope="row">primary</th><td data-paint="primary-0">Aa</td><td data-paint="primary-10">Aa</td><td data-paint="primary-20">Aa</td><td data-paint="primary-30">Aa</td><td data-paint="primary-40">Aa</td><td data-paint="primary-50">Aa</td><td data-paint="primary-60">Aa</td><td data-paint="primary-70">Aa</td><td data-paint="primary-80">Aa</td><td data-paint="primary-90">Aa</td><td data-paint="primary-100">Aa</td></tr>
+			<tr><th scope="row">secondary</th><td data-paint="secondary-0">Aa</td><td data-paint="secondary-10">Aa</td><td data-paint="secondary-20">Aa</td><td data-paint="secondary-30">Aa</td><td data-paint="secondary-40">Aa</td><td data-paint="secondary-50">Aa</td><td data-paint="secondary-60">Aa</td><td data-paint="secondary-70">Aa</td><td data-paint="secondary-80">Aa</td><td data-paint="secondary-90">Aa</td><td data-paint="secondary-100">Aa</td></tr>
+			<tr><th scope="row">success</th><td data-paint="success-0">Aa</td><td data-paint="success-10">Aa</td><td data-paint="success-20">Aa</td><td data-paint="success-30">Aa</td><td data-paint="success-40">Aa</td><td data-paint="success-50">Aa</td><td data-paint="success-60">Aa</td><td data-paint="success-70">Aa</td><td data-paint="success-80">Aa</td><td data-paint="success-90">Aa</td><td data-paint="success-100">Aa</td></tr>
+			<tr><th scope="row">warning</th><td data-paint="warning-0">Aa</td><td data-paint="warning-10">Aa</td><td data-paint="warning-20">Aa</td><td data-paint="warning-30">Aa</td><td data-paint="warning-40">Aa</td><td data-paint="warning-50">Aa</td><td data-paint="warning-60">Aa</td><td data-paint="warning-70">Aa</td><td data-paint="warning-80">Aa</td><td data-paint="warning-90">Aa</td><td data-paint="warning-100">Aa</td></tr>
+			<tr><th scope="row">alert</th><td data-paint="alert-0">Aa</td><td data-paint="alert-10">Aa</td><td data-paint="alert-20">Aa</td><td data-paint="alert-30">Aa</td><td data-paint="alert-40">Aa</td><td data-paint="alert-50">Aa</td><td data-paint="alert-60">Aa</td><td data-paint="alert-70">Aa</td><td data-paint="alert-80">Aa</td><td data-paint="alert-90">Aa</td><td data-paint="alert-100">Aa</td></tr>
+			<tr><th scope="row">neutral</th><td data-paint="neutral-0">Aa</td><td data-paint="neutral-10">Aa</td><td data-paint="neutral-20">Aa</td><td data-paint="neutral-30">Aa</td><td data-paint="neutral-40">Aa</td><td data-paint="neutral-50">Aa</td><td data-paint="neutral-60">Aa</td><td data-paint="neutral-70">Aa</td><td data-paint="neutral-80">Aa</td><td data-paint="neutral-90">Aa</td><td data-paint="neutral-100">Aa</td></tr>
+		</tbody>
+	</table>
 </div>
 ```
 
 A button inside a painted band keeps its own colors, and on a band in the brand hue a brand-colored button disappears; paint the button too, `data-paint="white"` on a primary band, and it reads. Inside a painted element, a plain link and a caption take the element's color too. Without that, a link inside a primary band would be primary on primary. A link that is a button keeps its own colors, because it is a button, and a caption that names its own `data-text` keeps that. A painted element also keeps its background on paper: browsers drop backgrounds when printing unless told otherwise, and a band's words were chosen for that background, so Yeti asks for them to stay; the reader's own print setting can still take them away.
 
-```html demo md
+```html demo lg
 <div class="stack" data-gap="md">
 	<section class="box" data-paint="primary" data-gap="lg">
 		<h2>A painted band</h2>
@@ -4853,10 +4872,10 @@ Yeti declares `color-scheme: light dark` on the root, so the page follows the re
 
 A page pinned to one scheme sets `color-scheme` on the root, and every color in Yeti follows because each is a `light-dark()` pair; `dark` pins it the other way.
 
-Forcing a scheme on any other element flips the links, buttons and components below it, but the text color arrives inherited and already resolved, and nothing paints the element itself. A `box` with `data-surface` does both, so a band that is always dark needs only the scheme:
+Forcing a scheme on any other element flips the links, buttons and components below it, but the text color arrives inherited and already resolved, and nothing paints the element itself. `data-paint` does both, on any element: `base` paints the page's own surface and sets the page text, so a band that is always dark needs only the scheme:
 
 ```html
-<section class="box band" data-surface="base">…</section>
+<section class="band" data-paint="base">…</section>
 ```
 
 ```css
@@ -5216,7 +5235,7 @@ Three of these get confused. On a phone, the nav's open panel looks like a subna
 Many sites end with a footer of links in columns, each under a short heading, and a line of small print below. Yeti has no footer component, because the layouts already make one: a sunken `box` for the band, a `container` so that what sits inside can answer to the footer's width, a `grid` for the columns, a `stack` for each column, and a `cluster` for the small print.
 
 ```html demo lg sm
-<footer class="box" data-surface="sunken">
+<footer class="box" data-paint="sunken">
 	<div class="container stack" data-gap="xl">
 		<nav class="grid" data-min="2xs" data-gap="lg" aria-label="Footer">
 			<div class="stack" data-gap="sm">

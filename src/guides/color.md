@@ -135,7 +135,7 @@ Two colors read against each other when one is much lighter than the other. Hue 
 
 ```html demo lg lg
 <div class="grid" data-min="xs" data-gap="md" data-palette style="--yeti-hue-primary: 250; --yeti-chroma: 0.15">
-	<div class="box stack" data-surface="base" data-gap="sm" style="color-scheme: light">
+	<div class="box stack" data-paint="base" data-gap="sm" style="color-scheme: light">
 		<strong>Light</strong>
 		<div class="box" data-gap="sm" style="background: var(--yeti-color-primary-subtle)">Subtle, 0.95</div>
 		<div class="box" data-gap="sm" style="background: var(--yeti-color-primary-soft)">Soft, 0.85</div>
@@ -143,7 +143,7 @@ Two colors read against each other when one is much lighter than the other. Hue 
 		<div class="box" data-gap="sm" style="background: var(--yeti-color-primary-strong); color: var(--yeti-on-primary)">Strong, 0.42</div>
 		<div style="color: var(--yeti-color-primary-text)">Text, 0.35</div>
 	</div>
-	<div class="box stack" data-surface="base" data-gap="sm" style="color-scheme: dark">
+	<div class="box stack" data-paint="base" data-gap="sm" style="color-scheme: dark">
 		<strong>Dark</strong>
 		<div class="box" data-gap="sm" style="background: var(--yeti-color-primary-subtle)">Subtle, 0.25</div>
 		<div class="box" data-gap="sm" style="background: var(--yeti-color-primary-soft)">Soft, 0.35</div>
@@ -309,6 +309,8 @@ These are promises, not intentions. The browser tests check them at every hue an
 | `on-` text on every base hue | 4.5:1 |
 | `-text` of every hue on the page surface | 4.5:1 |
 | page text on every `-subtle` tint | 7:1 |
+| page text on every `-soft` tint | 7:1 |
+| `on-` text on every `-strong` fill | 4.5:1 |
 
 </div>
 
@@ -325,6 +327,7 @@ A brand color keeps its own set. The browser tests check these over a grid of br
 | the `-line` step on the page surface | 4.5:1 |
 | `-text` on `-subtle` | 4.5:1 |
 | `-text` on `-soft` | 4.5:1 |
+| page text on `-soft` | 4.5:1 |
 
 </div>
 
@@ -356,50 +359,70 @@ The words are the same as `data-paint` uses below, and that is the point: this i
 
 `data-variant` also takes `black` and `white`. They are the constants, not hues: a black button is black in dark mode too. Reach for them on a painted band, where a control in the band's own hue would disappear. That is what they are for: on the plain page one of them disappears in one scheme, white on a light page and black on a dark one, so they are not a substitute for `neutral`.
 
-## A color by name
+## Painting an element
 
-Anything can be painted. `data-paint` sets the background of any element, and the words on it, from one list: the six hues at their base step, three constants, and the eleven steps of the greyscale. `data-text` sets the words alone, from the same list, and on an element that is also painted it wins over the automatic color. Neither needs a class, and both outrank whatever background or color the element's own component gave it, so a `card` or a `button` can be painted too.
+Anything can be painted. `data-paint` sets the background of any element, and the words on it, from one list: the page's three surfaces, the six hues at four shades and eleven tones each, three constants, and the eleven steps of the greyscale. `data-text` sets the words alone, from the same list less the surfaces, the shades and the tones, and on an element that is also painted it wins over the automatic color. Neither needs a class, and both outrank whatever background or color the element's own component gave it, so a `card` or a `button` can be painted too.
 
-- **A hue** paints the base color and puts its `on-` text on it, the same pair a button uses.
+- **`base`, `raised` and `sunken`** are the page's own surfaces: the page, a step above it for a panel, and a step below it for a well. They are roles, not colors, so a theme that changes its surfaces changes them, and they take the page text.
+- **A hue** paints the base color and puts its `on-` text on it, the same pair a button uses. Each hue has three more shades. `-subtle` and `-soft` are tints near the page, light in light mode and dark in dark mode, and take the page text. `-strong`, the hover fill, takes the `on-` text. So `primary-subtle` is a quiet tinted panel and `alert-strong` a loud one. Every one of those pairs is a [promise](#text-on-color).
 - **`white`, `black` and `grey`** are the only three colors in Yeti that never move: white and black are what they say, and `grey` is 18% reflectance, the photographic middle. White takes black text, black takes white, and grey takes black. Reach for them when a thing must be that color on every page, a caption band over a photograph, and for the greyscale otherwise.
 - **`grey-0` to `grey-100`**, in tens, is the greyscale. `grey-0` is the page surface and `grey-100` is the page text, and each step is ten percent of the way from the one toward the other. A painted grey takes the page text up to `grey-40` and the page surface from `grey-50`, because half-way toward the text is where the text stops reading. The middle steps, `grey-40` to `grey-60`, suit a fill more than a block of text: no text color reaches full contrast on them.
-
-A grey names a distance, not a color. In light mode the scale runs from white toward black; in dark mode from black toward white; and `grey-20` is a quiet panel near the page in both. That is the whole reason the steps are numbers and not names. The frame below shows the scale the way the page's own scheme reads it, so on a page that follows your setting it reverses when you change it; the second row is the primary hue at the same eleven steps, which is a token rather than a paint value.
+- **`primary-0` to `primary-100`**, and the same for each hue, are the greyscale again with the hue under it: the same eleven distances from the page, tinted. They follow the greys' text rule, the page text up to 40 and the page surface from 50, and the same caution: from 0 to 30 and from 70 to 100 the words reach 4.5:1 at every hue and chroma, and the middle steps are for fills. `primary-10` is a tint that stays near the page in both schemes, quieter than `primary-subtle` in dark mode.
 
 ```html demo sm
-<div class="stack" data-gap="sm">
-	<div class="cluster" data-gap="xs">
-		<span class="box" data-gap="xs" data-paint="grey-0">0</span>
-		<span class="box" data-gap="xs" data-paint="grey-10">10</span>
-		<span class="box" data-gap="xs" data-paint="grey-20">20</span>
-		<span class="box" data-gap="xs" data-paint="grey-30">30</span>
-		<span class="box" data-gap="xs" data-paint="grey-40">40</span>
-		<span class="box" data-gap="xs" data-paint="grey-50">50</span>
-		<span class="box" data-gap="xs" data-paint="grey-60">60</span>
-		<span class="box" data-gap="xs" data-paint="grey-70">70</span>
-		<span class="box" data-gap="xs" data-paint="grey-80">80</span>
-		<span class="box" data-gap="xs" data-paint="grey-90">90</span>
-		<span class="box" data-gap="xs" data-paint="grey-100">100</span>
-	</div>
-	<div class="cluster" data-gap="xs" aria-hidden="true">
-		<span class="box" data-gap="sm" style="background-color: var(--yeti-color-primary-0)"></span>
-		<span class="box" data-gap="sm" style="background-color: var(--yeti-color-primary-10)"></span>
-		<span class="box" data-gap="sm" style="background-color: var(--yeti-color-primary-20)"></span>
-		<span class="box" data-gap="sm" style="background-color: var(--yeti-color-primary-30)"></span>
-		<span class="box" data-gap="sm" style="background-color: var(--yeti-color-primary-40)"></span>
-		<span class="box" data-gap="sm" style="background-color: var(--yeti-color-primary-50)"></span>
-		<span class="box" data-gap="sm" style="background-color: var(--yeti-color-primary-60)"></span>
-		<span class="box" data-gap="sm" style="background-color: var(--yeti-color-primary-70)"></span>
-		<span class="box" data-gap="sm" style="background-color: var(--yeti-color-primary-80)"></span>
-		<span class="box" data-gap="sm" style="background-color: var(--yeti-color-primary-90)"></span>
-		<span class="box" data-gap="sm" style="background-color: var(--yeti-color-primary-100)"></span>
-	</div>
+<div class="cluster" data-gap="sm">
+	<div class="box" data-gap="sm" data-paint="sunken" data-border>sunken</div>
+	<div class="box" data-gap="sm" data-paint="base" data-border>base</div>
+	<div class="box" data-gap="sm" data-paint="raised" data-border>raised</div>
+</div>
+```
+
+The page's three surfaces. The borders are only there to show where each one ends.
+
+```html demo lg
+<div class="scroller" role="region" aria-label="Every hue at its four shades" tabindex="0">
+	<table>
+		<thead>
+			<tr><th scope="col">Hue</th><th scope="col">subtle</th><th scope="col">soft</th><th scope="col">base</th><th scope="col">strong</th></tr>
+		</thead>
+		<tbody>
+			<tr><th scope="row">primary</th><td data-paint="primary-subtle">Aa</td><td data-paint="primary-soft">Aa</td><td data-paint="primary">Aa</td><td data-paint="primary-strong">Aa</td></tr>
+			<tr><th scope="row">secondary</th><td data-paint="secondary-subtle">Aa</td><td data-paint="secondary-soft">Aa</td><td data-paint="secondary">Aa</td><td data-paint="secondary-strong">Aa</td></tr>
+			<tr><th scope="row">success</th><td data-paint="success-subtle">Aa</td><td data-paint="success-soft">Aa</td><td data-paint="success">Aa</td><td data-paint="success-strong">Aa</td></tr>
+			<tr><th scope="row">warning</th><td data-paint="warning-subtle">Aa</td><td data-paint="warning-soft">Aa</td><td data-paint="warning">Aa</td><td data-paint="warning-strong">Aa</td></tr>
+			<tr><th scope="row">alert</th><td data-paint="alert-subtle">Aa</td><td data-paint="alert-soft">Aa</td><td data-paint="alert">Aa</td><td data-paint="alert-strong">Aa</td></tr>
+			<tr><th scope="row">neutral</th><td data-paint="neutral-subtle">Aa</td><td data-paint="neutral-soft">Aa</td><td data-paint="neutral">Aa</td><td data-paint="neutral-strong">Aa</td></tr>
+		</tbody>
+	</table>
+</div>
+```
+
+Every hue at its four shades, with the text each one takes: the page text on subtle and soft, the hue's `on-` text on the base and strong. A value is the hue's name and the shade, `success-subtle`, with the base shade the name alone.
+
+A grey names a distance, not a color. In light mode the scale runs from white toward black; in dark mode from black toward white; and `grey-20` is a quiet panel near the page in both. That is the whole reason the steps are numbers and not names. The frame below shows the scale the way the page's own scheme reads it, so on a page that follows your setting it reverses when you change it; the rows under it are each hue at the same eleven steps. The middle tones are for fills: a word on 40, 50 or 60 does not reach full contrast at every hue.
+
+```html demo lg
+<div class="scroller" role="region" aria-label="The greyscale and every hue at its eleven tones" tabindex="0">
+	<table>
+		<thead>
+			<tr><th scope="col">Scale</th><th scope="col">0</th><th scope="col">10</th><th scope="col">20</th><th scope="col">30</th><th scope="col">40</th><th scope="col">50</th><th scope="col">60</th><th scope="col">70</th><th scope="col">80</th><th scope="col">90</th><th scope="col">100</th></tr>
+		</thead>
+		<tbody>
+			<tr><th scope="row">grey</th><td data-paint="grey-0">Aa</td><td data-paint="grey-10">Aa</td><td data-paint="grey-20">Aa</td><td data-paint="grey-30">Aa</td><td data-paint="grey-40">Aa</td><td data-paint="grey-50">Aa</td><td data-paint="grey-60">Aa</td><td data-paint="grey-70">Aa</td><td data-paint="grey-80">Aa</td><td data-paint="grey-90">Aa</td><td data-paint="grey-100">Aa</td></tr>
+			<tr><th scope="row">primary</th><td data-paint="primary-0">Aa</td><td data-paint="primary-10">Aa</td><td data-paint="primary-20">Aa</td><td data-paint="primary-30">Aa</td><td data-paint="primary-40">Aa</td><td data-paint="primary-50">Aa</td><td data-paint="primary-60">Aa</td><td data-paint="primary-70">Aa</td><td data-paint="primary-80">Aa</td><td data-paint="primary-90">Aa</td><td data-paint="primary-100">Aa</td></tr>
+			<tr><th scope="row">secondary</th><td data-paint="secondary-0">Aa</td><td data-paint="secondary-10">Aa</td><td data-paint="secondary-20">Aa</td><td data-paint="secondary-30">Aa</td><td data-paint="secondary-40">Aa</td><td data-paint="secondary-50">Aa</td><td data-paint="secondary-60">Aa</td><td data-paint="secondary-70">Aa</td><td data-paint="secondary-80">Aa</td><td data-paint="secondary-90">Aa</td><td data-paint="secondary-100">Aa</td></tr>
+			<tr><th scope="row">success</th><td data-paint="success-0">Aa</td><td data-paint="success-10">Aa</td><td data-paint="success-20">Aa</td><td data-paint="success-30">Aa</td><td data-paint="success-40">Aa</td><td data-paint="success-50">Aa</td><td data-paint="success-60">Aa</td><td data-paint="success-70">Aa</td><td data-paint="success-80">Aa</td><td data-paint="success-90">Aa</td><td data-paint="success-100">Aa</td></tr>
+			<tr><th scope="row">warning</th><td data-paint="warning-0">Aa</td><td data-paint="warning-10">Aa</td><td data-paint="warning-20">Aa</td><td data-paint="warning-30">Aa</td><td data-paint="warning-40">Aa</td><td data-paint="warning-50">Aa</td><td data-paint="warning-60">Aa</td><td data-paint="warning-70">Aa</td><td data-paint="warning-80">Aa</td><td data-paint="warning-90">Aa</td><td data-paint="warning-100">Aa</td></tr>
+			<tr><th scope="row">alert</th><td data-paint="alert-0">Aa</td><td data-paint="alert-10">Aa</td><td data-paint="alert-20">Aa</td><td data-paint="alert-30">Aa</td><td data-paint="alert-40">Aa</td><td data-paint="alert-50">Aa</td><td data-paint="alert-60">Aa</td><td data-paint="alert-70">Aa</td><td data-paint="alert-80">Aa</td><td data-paint="alert-90">Aa</td><td data-paint="alert-100">Aa</td></tr>
+			<tr><th scope="row">neutral</th><td data-paint="neutral-0">Aa</td><td data-paint="neutral-10">Aa</td><td data-paint="neutral-20">Aa</td><td data-paint="neutral-30">Aa</td><td data-paint="neutral-40">Aa</td><td data-paint="neutral-50">Aa</td><td data-paint="neutral-60">Aa</td><td data-paint="neutral-70">Aa</td><td data-paint="neutral-80">Aa</td><td data-paint="neutral-90">Aa</td><td data-paint="neutral-100">Aa</td></tr>
+		</tbody>
+	</table>
 </div>
 ```
 
 A button inside a painted band keeps its own colors, and on a band in the brand hue a brand-colored button disappears; paint the button too, `data-paint="white"` on a primary band, and it reads. Inside a painted element, a plain link and a caption take the element's color too. Without that, a link inside a primary band would be primary on primary. A link that is a button keeps its own colors, because it is a button, and a caption that names its own `data-text` keeps that. A painted element also keeps its background on paper: browsers drop backgrounds when printing unless told otherwise, and a band's words were chosen for that background, so Yeti asks for them to stay; the reader's own print setting can still take them away.
 
-```html demo md
+```html demo lg
 <div class="stack" data-gap="md">
 	<section class="box" data-paint="primary" data-gap="lg">
 		<h2>A painted band</h2>
@@ -424,10 +447,10 @@ Yeti declares `color-scheme: light dark` on the root, so the page follows the re
 
 A page pinned to one scheme sets `color-scheme` on the root, and every color in Yeti follows because each is a `light-dark()` pair; `dark` pins it the other way.
 
-Forcing a scheme on any other element flips the links, buttons and components below it, but the text color arrives inherited and already resolved, and nothing paints the element itself. A `box` with `data-surface` does both, so a band that is always dark needs only the scheme:
+Forcing a scheme on any other element flips the links, buttons and components below it, but the text color arrives inherited and already resolved, and nothing paints the element itself. `data-paint` does both, on any element: `base` paints the page's own surface and sets the page text, so a band that is always dark needs only the scheme:
 
 ```html
-<section class="box band" data-surface="base">…</section>
+<section class="band" data-paint="base">…</section>
 ```
 
 ```css

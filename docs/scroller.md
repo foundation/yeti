@@ -14,17 +14,17 @@ nav_order: 6
 ## Example
 
 <figure class="demo" data-height="xl">
-<div data-preview="Scroller"><iframe title="Scroller, live" srcdoc="&lt;base href=&quot;/yeti/&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;/yeti/yeti.css&quot;&gt;&lt;script type=&quot;module&quot; src=&quot;/yeti/yeti.js&quot;&gt;&lt;/script&gt;&lt;script&gt;addEventListener(&quot;click&quot;,function(e){var a=e.target.closest&amp;&amp;e.target.closest(&#39;a[href=&quot;#&quot;]&#39;);if(a)e.preventDefault();});&lt;/script&gt;&lt;body style=&quot;margin:0;padding:var(--yeti-space-md)&quot;&gt;&lt;div class=&quot;scroller&quot; data-snap data-width=&quot;sm&quot; role=&quot;region&quot; aria-label=&quot;Featured articles&quot; tabindex=&quot;0&quot;&gt;&#10;	&lt;article class=&quot;box&quot; data-surface=&quot;raised&quot; data-border&gt;One&lt;/article&gt;&#10;	&lt;article class=&quot;box&quot; data-surface=&quot;raised&quot; data-border&gt;Two&lt;/article&gt;&#10;	&lt;article class=&quot;box&quot; data-surface=&quot;raised&quot; data-border&gt;Three&lt;/article&gt;&#10;	&lt;article class=&quot;box&quot; data-surface=&quot;raised&quot; data-border&gt;Four&lt;/article&gt;&#10;&lt;/div&gt;"></iframe></div>
+<div data-preview="Scroller"><iframe title="Scroller, live" srcdoc="&lt;base href=&quot;/yeti/&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;/yeti/yeti.css&quot;&gt;&lt;script type=&quot;module&quot; src=&quot;/yeti/yeti.js&quot;&gt;&lt;/script&gt;&lt;script&gt;addEventListener(&quot;click&quot;,function(e){var a=e.target.closest&amp;&amp;e.target.closest(&#39;a[href=&quot;#&quot;]&#39;);if(a)e.preventDefault();});&lt;/script&gt;&lt;body style=&quot;margin:0;padding:var(--yeti-space-md)&quot;&gt;&lt;div class=&quot;scroller&quot; data-snap data-width=&quot;sm&quot; role=&quot;region&quot; aria-label=&quot;Featured articles&quot; tabindex=&quot;0&quot;&gt;&#10;	&lt;article class=&quot;box&quot; data-paint=&quot;raised&quot; data-border&gt;One&lt;/article&gt;&#10;	&lt;article class=&quot;box&quot; data-paint=&quot;raised&quot; data-border&gt;Two&lt;/article&gt;&#10;	&lt;article class=&quot;box&quot; data-paint=&quot;raised&quot; data-border&gt;Three&lt;/article&gt;&#10;	&lt;article class=&quot;box&quot; data-paint=&quot;raised&quot; data-border&gt;Four&lt;/article&gt;&#10;&lt;/div&gt;"></iframe></div>
 
 <details markdown="1">
 <summary>View Code</summary>
 
 ```html
 <div class="scroller" data-snap data-width="sm" role="region" aria-label="Featured articles" tabindex="0">
-	<article class="box" data-surface="raised" data-border>One</article>
-	<article class="box" data-surface="raised" data-border>Two</article>
-	<article class="box" data-surface="raised" data-border>Three</article>
-	<article class="box" data-surface="raised" data-border>Four</article>
+	<article class="box" data-paint="raised" data-border>One</article>
+	<article class="box" data-paint="raised" data-border>Two</article>
+	<article class="box" data-paint="raised" data-border>Three</article>
+	<article class="box" data-paint="raised" data-border>Four</article>
 </div>
 ```
 

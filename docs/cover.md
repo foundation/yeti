@@ -14,16 +14,16 @@ nav_order: 3
 ## Example
 
 <figure class="demo" data-height="xl" data-resize="both">
-<div data-preview="Cover"><iframe title="Cover, live" srcdoc="&lt;base href=&quot;/yeti/&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;/yeti/yeti.css&quot;&gt;&lt;script type=&quot;module&quot; src=&quot;/yeti/yeti.js&quot;&gt;&lt;/script&gt;&lt;script&gt;addEventListener(&quot;click&quot;,function(e){var a=e.target.closest&amp;&amp;e.target.closest(&#39;a[href=&quot;#&quot;]&#39;);if(a)e.preventDefault();});&lt;/script&gt;&lt;body style=&quot;margin:0;padding:var(--yeti-space-md)&quot;&gt;&lt;header class=&quot;cover box&quot; data-gap=&quot;lg&quot; data-surface=&quot;sunken&quot;&gt;&#10;	&lt;nav class=&quot;box&quot; data-surface=&quot;raised&quot; data-border aria-label=&quot;Site&quot;&gt;&lt;a href=&quot;#&quot;&gt;Yeti&lt;/a&gt;&lt;/nav&gt;&#10;	&lt;h1 class=&quot;box&quot; data-surface=&quot;raised&quot; data-border data-center&gt;A heading centered in the viewport&lt;/h1&gt;&#10;	&lt;p class=&quot;box&quot; data-surface=&quot;raised&quot; data-border&gt;Pinned to the bottom.&lt;/p&gt;&#10;&lt;/header&gt;"></iframe></div>
+<div data-preview="Cover"><iframe title="Cover, live" srcdoc="&lt;base href=&quot;/yeti/&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;/yeti/yeti.css&quot;&gt;&lt;script type=&quot;module&quot; src=&quot;/yeti/yeti.js&quot;&gt;&lt;/script&gt;&lt;script&gt;addEventListener(&quot;click&quot;,function(e){var a=e.target.closest&amp;&amp;e.target.closest(&#39;a[href=&quot;#&quot;]&#39;);if(a)e.preventDefault();});&lt;/script&gt;&lt;body style=&quot;margin:0;padding:var(--yeti-space-md)&quot;&gt;&lt;header class=&quot;cover box&quot; data-gap=&quot;lg&quot; data-paint=&quot;sunken&quot;&gt;&#10;	&lt;nav class=&quot;box&quot; data-paint=&quot;raised&quot; data-border aria-label=&quot;Site&quot;&gt;&lt;a href=&quot;#&quot;&gt;Yeti&lt;/a&gt;&lt;/nav&gt;&#10;	&lt;h1 class=&quot;box&quot; data-paint=&quot;raised&quot; data-border data-center&gt;A heading centered in the viewport&lt;/h1&gt;&#10;	&lt;p class=&quot;box&quot; data-paint=&quot;raised&quot; data-border&gt;Pinned to the bottom.&lt;/p&gt;&#10;&lt;/header&gt;"></iframe></div>
 
 <details markdown="1">
 <summary>View Code</summary>
 
 ```html
-<header class="cover box" data-gap="lg" data-surface="sunken">
-	<nav class="box" data-surface="raised" data-border aria-label="Site"><a href="#">Yeti</a></nav>
-	<h1 class="box" data-surface="raised" data-border data-center>A heading centered in the viewport</h1>
-	<p class="box" data-surface="raised" data-border>Pinned to the bottom.</p>
+<header class="cover box" data-gap="lg" data-paint="sunken">
+	<nav class="box" data-paint="raised" data-border aria-label="Site"><a href="#">Yeti</a></nav>
+	<h1 class="box" data-paint="raised" data-border data-center>A heading centered in the viewport</h1>
+	<p class="box" data-paint="raised" data-border>Pinned to the bottom.</p>
 </header>
 ```
 

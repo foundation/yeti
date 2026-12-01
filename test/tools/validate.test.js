@@ -303,7 +303,7 @@ const MAPPINGS = [
 	['data-show', 'width', '--_yeti-show', (v) => v],
 	['data-hide', 'width', '--_yeti-hide', (v) => v],
 	['data-paint', 'paint', 'background-color', () => 'red'],
-	['data-text', 'paint', 'color', () => 'red'],
+	['data-text', 'text', 'color', () => 'red'],
 	['data-gap-inline', 'gap', '--_yeti-gap-inline', () => '0'],
 	['data-gap-block', 'gap', '--_yeti-gap-block', () => '0'],
 	['data-space', 'gap', '--_yeti-space', () => '0'],
@@ -780,22 +780,22 @@ test('a marker inside nested components of one kind is reported once', () => {
 	assert.equal(r.lines.length, 1);
 });
 
-test('data-paint and data-text are markers checked against the paint vocabulary', () => {
+test('data-paint and data-text are markers checked against the paint and text vocabularies', () => {
 	const tree = layoutTree({
 		'src/layouts/rail/manifest.json': validManifest({
 			markers: [
 				{ name: 'data-paint', type: 'enum', vocabulary: 'paint', on: '*', description: 'x' },
-				{ name: 'data-text', type: 'enum', vocabulary: 'paint', on: '*', description: 'x' },
+				{ name: 'data-text', type: 'enum', vocabulary: 'text', on: '*', description: 'x' },
 			],
 		}),
 		'src/layouts/rail/example.html': '<div class="rail" data-paint="gray-20">\n\t<p data-paint="grey-75">x</p>\n\t<span data-text="blue">y</span>\n</div>\n',
 	});
 	assert.deepEqual(run(tree).lines, [
-		'src/layouts/rail/example.html:1: .rail <div>: attribute data-paint="gray-20" on <div> is not one of primary, secondary, success, warning, alert, neutral, white, black, grey, grey-0, grey-10, grey-20, grey-30, grey-40, grey-50, grey-60, grey-70, grey-80, grey-90, grey-100',
-		'src/layouts/rail/example.html:2: .rail <div>: attribute data-paint="grey-75" on <p> is not one of primary, secondary, success, warning, alert, neutral, white, black, grey, grey-0, grey-10, grey-20, grey-30, grey-40, grey-50, grey-60, grey-70, grey-80, grey-90, grey-100',
+		'src/layouts/rail/example.html:1: .rail <div>: attribute data-paint="gray-20" on <div> is not one of base, raised, sunken, primary-subtle, primary-soft, primary, primary-strong, primary-0, primary-10, primary-20, primary-30, primary-40, primary-50, primary-60, primary-70, primary-80, primary-90, primary-100, secondary-subtle, secondary-soft, secondary, secondary-strong, secondary-0, secondary-10, secondary-20, secondary-30, secondary-40, secondary-50, secondary-60, secondary-70, secondary-80, secondary-90, secondary-100, success-subtle, success-soft, success, success-strong, success-0, success-10, success-20, success-30, success-40, success-50, success-60, success-70, success-80, success-90, success-100, warning-subtle, warning-soft, warning, warning-strong, warning-0, warning-10, warning-20, warning-30, warning-40, warning-50, warning-60, warning-70, warning-80, warning-90, warning-100, alert-subtle, alert-soft, alert, alert-strong, alert-0, alert-10, alert-20, alert-30, alert-40, alert-50, alert-60, alert-70, alert-80, alert-90, alert-100, neutral-subtle, neutral-soft, neutral, neutral-strong, neutral-0, neutral-10, neutral-20, neutral-30, neutral-40, neutral-50, neutral-60, neutral-70, neutral-80, neutral-90, neutral-100, white, black, grey, grey-0, grey-10, grey-20, grey-30, grey-40, grey-50, grey-60, grey-70, grey-80, grey-90, grey-100',
+		'src/layouts/rail/example.html:2: .rail <div>: attribute data-paint="grey-75" on <p> is not one of base, raised, sunken, primary-subtle, primary-soft, primary, primary-strong, primary-0, primary-10, primary-20, primary-30, primary-40, primary-50, primary-60, primary-70, primary-80, primary-90, primary-100, secondary-subtle, secondary-soft, secondary, secondary-strong, secondary-0, secondary-10, secondary-20, secondary-30, secondary-40, secondary-50, secondary-60, secondary-70, secondary-80, secondary-90, secondary-100, success-subtle, success-soft, success, success-strong, success-0, success-10, success-20, success-30, success-40, success-50, success-60, success-70, success-80, success-90, success-100, warning-subtle, warning-soft, warning, warning-strong, warning-0, warning-10, warning-20, warning-30, warning-40, warning-50, warning-60, warning-70, warning-80, warning-90, warning-100, alert-subtle, alert-soft, alert, alert-strong, alert-0, alert-10, alert-20, alert-30, alert-40, alert-50, alert-60, alert-70, alert-80, alert-90, alert-100, neutral-subtle, neutral-soft, neutral, neutral-strong, neutral-0, neutral-10, neutral-20, neutral-30, neutral-40, neutral-50, neutral-60, neutral-70, neutral-80, neutral-90, neutral-100, white, black, grey, grey-0, grey-10, grey-20, grey-30, grey-40, grey-50, grey-60, grey-70, grey-80, grey-90, grey-100',
 		'src/layouts/rail/example.html:3: .rail <div>: attribute data-text="blue" on <span> is not one of primary, secondary, success, warning, alert, neutral, white, black, grey, grey-0, grey-10, grey-20, grey-30, grey-40, grey-50, grey-60, grey-70, grey-80, grey-90, grey-100',
 	]);
-	tree['src/layouts/rail/example.html'] = '<div class="rail"><p data-paint="grey-40">x</p><span data-text="primary">y</span><b data-paint="grey-80" data-text="white">z</b></div>\n';
+	tree['src/layouts/rail/example.html'] = '<div class="rail"><p data-paint="grey-40">x</p><span data-text="primary">y</span><b data-paint="grey-80" data-text="white">z</b><i data-paint="raised">r</i><i data-paint="alert-subtle">s</i></div>\n';
 	assert.deepEqual(run(tree).lines, []);
 });
 

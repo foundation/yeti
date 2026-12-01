@@ -97,7 +97,6 @@ Every layout is configured with a small set of `data-*` attributes, drawn from a
 | `data-span` | `1`, `2`, `3`, `4`, `5`, `6` | columns (> *) |
 | `data-split` | boolean | stack (> *) |
 | `data-sticky` | boolean | shell (> div > :is(nav, aside)), sidebar (> *), stack (> *) |
-| `data-surface` | `base`, `raised`, `sunken` | box |
 | `data-threshold` | `3xs`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl` | columns, hero |
 | `data-width` | `3xs`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl` | media, scroller, shell, sidebar |
 
@@ -107,7 +106,7 @@ Every layout is configured with a small set of `data-*` attributes, drawn from a
 
 A name in parentheses is the descendant that carries the attribute, not the layout itself: `layer (> *)` means a child of a `layer`. This table is generated from the manifests by `npm run docs`; the paragraphs around it are not.
 
-Four names in the table are not layout at all and work on any element: `data-paint`, `data-text` and `data-palette`, which the [color guide](color.md) covers, and `data-border`, which draws the border width in the border color. They are listed under the layout that introduced them, with `(*)` for where they apply; two more, `data-numeric`, which lines up digits with tabular figures, and `data-nowrap`, which keeps text on one line, are in the [components guide](components.md)'s table. On a control the plain border color outranks the variant's, so `data-border` belongs on surfaces.
+Four names in the table are not layout at all and work on any element: `data-paint` and `data-text`, which [painting an element](color.md#painting-an-element) covers, `data-palette`, which the [color guide](color.md#a-palette-for-one-part-of-a-page) covers, and `data-border`, which draws the border width in the border color. They are listed under the layout that introduced them, with `(*)` for where they apply; two more, `data-numeric`, which lines up digits with tabular figures, and `data-nowrap`, which keeps text on one line, are in the [components guide](components.md)'s table. On a control the plain border color outranks the variant's, so `data-border` belongs on surfaces.
 
 For the sizing attributes the mapping rule is always the same: a value is a token suffix. `data-gap="lg"` reads `--yeti-space-lg`; `data-width="sm"` reads `--yeti-width-sm`. The attribute names the property to set; the value names the step on Yeti's scale to set it to. The rest — `data-align`, `data-justify`, `data-ratio`, `data-columns`, `data-side` — name a behaviour rather than a token; `attributes.css` maps each value to the CSS keyword it means.
 
@@ -151,7 +150,7 @@ Most of what version 6's margin and padding classes did was adjust a layout that
 	<p>Its paragraphs sit close.</p>
 	<h3 data-space="xl">A heading with room above it</h3>
 	<p>Then back to the stack's own rhythm.</p>
-	<div class="box" data-gap="sm" data-gap-inline="xl" data-surface="raised" data-border>A box padded a little top and bottom and a lot at the sides.</div>
+	<div class="box" data-gap="sm" data-gap-inline="xl" data-paint="raised" data-border>A box padded a little top and bottom and a lot at the sides.</div>
 </div>
 ```
 
