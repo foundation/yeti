@@ -61,7 +61,7 @@ Those three are the ones that repeat. Here is the whole list, every attribute th
 | `data-numbered` | boolean | toc |
 | `data-numeric` | boolean | table (*) |
 | `data-once` | boolean | enter |
-| `data-orientation` | `horizontal`, `vertical` | tabs |
+| `data-orientation` | `horizontal`, `vertical` | steps, tabs |
 | `data-panel` | `drawer` | dialog |
 | `data-panel` | `sheet`, `drawer`, `screen`, `bar` | nav |
 | `data-placement` | `top`, `bottom`, `start`, `end` | dialog, popover, tooltip |

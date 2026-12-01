@@ -14,14 +14,14 @@ nav_order: 2
 ## Example
 
 <figure class="demo" data-height="sm">
-<div data-preview="Avatar"><iframe title="Avatar, live" srcdoc="&lt;base href=&quot;/yeti/&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;/yeti/yeti.css&quot;&gt;&lt;script type=&quot;module&quot; src=&quot;/yeti/yeti.js&quot;&gt;&lt;/script&gt;&lt;script&gt;addEventListener(&quot;click&quot;,function(e){var a=e.target.closest&amp;&amp;e.target.closest(&#39;a[href=&quot;#&quot;]&#39;);if(a)e.preventDefault();});&lt;/script&gt;&lt;body style=&quot;margin:0;padding:var(--yeti-space-md)&quot;&gt;&lt;p&gt;&#10;	&lt;span class=&quot;avatar&quot;&gt;&lt;img src=&quot;data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 8 8&#39;%3E%3Crect width=&#39;8&#39; height=&#39;8&#39; fill=&#39;%23789&#39;/%3E%3C/svg%3E&quot; alt=&quot;Ana Ruiz&quot;&gt;&lt;/span&gt;&#10;	&lt;span class=&quot;avatar&quot; role=&quot;img&quot; aria-label=&quot;Joe Workman&quot;&gt;JW&lt;/span&gt;&#10;	&lt;span class=&quot;avatar&quot; data-variant=&quot;success&quot; role=&quot;img&quot; aria-label=&quot;Sam Lee&quot;&gt;SL&lt;/span&gt;&#10;&lt;/p&gt;"></iframe></div>
+<div data-preview="Avatar"><iframe title="Avatar, live" srcdoc="&lt;base href=&quot;/yeti/&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;/yeti/yeti.css&quot;&gt;&lt;script type=&quot;module&quot; src=&quot;/yeti/yeti.js&quot;&gt;&lt;/script&gt;&lt;script&gt;addEventListener(&quot;click&quot;,function(e){var a=e.target.closest&amp;&amp;e.target.closest(&#39;a[href=&quot;#&quot;]&#39;);if(a)e.preventDefault();});&lt;/script&gt;&lt;body style=&quot;margin:0;padding:var(--yeti-space-md)&quot;&gt;&lt;p&gt;&#10;	&lt;span class=&quot;avatar&quot;&gt;&lt;img src=&quot;yeti.svg&quot; alt=&quot;Yeti&quot;&gt;&lt;/span&gt;&#10;	&lt;span class=&quot;avatar&quot; role=&quot;img&quot; aria-label=&quot;Joe Workman&quot;&gt;JW&lt;/span&gt;&#10;	&lt;span class=&quot;avatar&quot; data-variant=&quot;success&quot; role=&quot;img&quot; aria-label=&quot;Sam Lee&quot;&gt;SL&lt;/span&gt;&#10;&lt;/p&gt;"></iframe></div>
 
 <details markdown="1">
 <summary>View Code</summary>
 
 ```html
 <p>
-	<span class="avatar"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%23789'/%3E%3C/svg%3E" alt="Ana Ruiz"></span>
+	<span class="avatar"><img src="yeti.svg" alt="Yeti"></span>
 	<span class="avatar" role="img" aria-label="Joe Workman">JW</span>
 	<span class="avatar" data-variant="success" role="img" aria-label="Sam Lee">SL</span>
 </p>
@@ -39,14 +39,14 @@ A person's picture, or their initials when there is no picture: beside a comment
 A square box as tall as a control, with a round corner by default. It uses the button's height formula, so an avatar and a button of the same `data-size` line up in a row. A picture inside it fills the box and is cropped, not stretched.
 
 <figure class="demo" data-height="sm">
-<div data-preview="How it works"><iframe title="How it works, live" srcdoc="&lt;base href=&quot;/yeti/&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;/yeti/yeti.css&quot;&gt;&lt;script type=&quot;module&quot; src=&quot;/yeti/yeti.js&quot;&gt;&lt;/script&gt;&lt;script&gt;addEventListener(&quot;click&quot;,function(e){var a=e.target.closest&amp;&amp;e.target.closest(&#39;a[href=&quot;#&quot;]&#39;);if(a)e.preventDefault();});&lt;/script&gt;&lt;body style=&quot;margin:0;padding:var(--yeti-space-md)&quot;&gt;&lt;p&gt;&#10;	&lt;span class=&quot;avatar&quot;&gt;&lt;img src=&quot;data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 8 8&#39;%3E%3Crect width=&#39;8&#39; height=&#39;8&#39; fill=&#39;%23789&#39;/%3E%3C/svg%3E&quot; alt=&quot;Ana Ruiz&quot;&gt;&lt;/span&gt;&#10;	&lt;span class=&quot;avatar&quot; role=&quot;img&quot; aria-label=&quot;Joe Workman&quot;&gt;JW&lt;/span&gt;&#10;&lt;/p&gt;"></iframe></div>
+<div data-preview="How it works"><iframe title="How it works, live" srcdoc="&lt;base href=&quot;/yeti/&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;/yeti/yeti.css&quot;&gt;&lt;script type=&quot;module&quot; src=&quot;/yeti/yeti.js&quot;&gt;&lt;/script&gt;&lt;script&gt;addEventListener(&quot;click&quot;,function(e){var a=e.target.closest&amp;&amp;e.target.closest(&#39;a[href=&quot;#&quot;]&#39;);if(a)e.preventDefault();});&lt;/script&gt;&lt;body style=&quot;margin:0;padding:var(--yeti-space-md)&quot;&gt;&lt;p&gt;&#10;	&lt;span class=&quot;avatar&quot;&gt;&lt;img src=&quot;yeti.svg&quot; alt=&quot;Yeti&quot;&gt;&lt;/span&gt;&#10;	&lt;span class=&quot;avatar&quot; role=&quot;img&quot; aria-label=&quot;Joe Workman&quot;&gt;JW&lt;/span&gt;&#10;&lt;/p&gt;"></iframe></div>
 
 <details markdown="1">
 <summary>View Code</summary>
 
 ```html
 <p>
-	<span class="avatar"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%23789'/%3E%3C/svg%3E" alt="Ana Ruiz"></span>
+	<span class="avatar"><img src="yeti.svg" alt="Yeti"></span>
 	<span class="avatar" role="img" aria-label="Joe Workman">JW</span>
 </p>
 ```

@@ -1349,7 +1349,7 @@ A square box as tall as a control, with a round corner by default. It uses the b
 
 ```html demo sm
 <p>
-	<span class="avatar"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%23789'/%3E%3C/svg%3E" alt="Ana Ruiz"></span>
+	<span class="avatar"><img src="yeti.svg" alt="Yeti"></span>
 	<span class="avatar" role="img" aria-label="Joe Workman">JW</span>
 </p>
 ```
@@ -3125,6 +3125,7 @@ Attributes:
 - data-variant: primary (default) | secondary | success | warning | alert | danger | neutral | black | white — The hue of the done and current markers and of the rail between done steps.
 - data-size: sm | md (default) | lg — The text step; the markers scale with it.
 - data-threshold: 3xs | 2xs | xs | sm (default) | md | lg | xl | 2xl — The list's own width at or above which the steps sit in a row; below it they stack in a column.
+- data-orientation: horizontal | vertical — Fixes the steps in a row (horizontal) or a column (vertical) at any width, in place of data-threshold. Absent, the list switches by its width.
 
 ### When to use it
 
@@ -3155,6 +3156,16 @@ The list is a row when it is wide enough and a column below that, by its own wid
 	<li>Profile</li>
 	<li aria-current="step">Team</li>
 	<li>Billing</li>
+</ol>
+```
+
+`data-orientation` fixes the direction at any width, and `data-threshold` no longer applies. `vertical` keeps a column, such as in a sidebar beside a long form. `horizontal` keeps a row, so keep its labels short.
+
+```html demo sm
+<ol class="steps" role="list" aria-label="Onboarding" data-orientation="vertical">
+	<li>Create your account</li>
+	<li aria-current="step">Invite your team</li>
+	<li>Connect a project</li>
 </ol>
 ```
 

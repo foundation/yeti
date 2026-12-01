@@ -81,6 +81,25 @@ The list is a row when it is wide enough and a column below that, by its own wid
 </details>
 </figure>
 
+`data-orientation` fixes the direction at any width, and `data-threshold` no longer applies. `vertical` keeps a column, such as in a sidebar beside a long form. `horizontal` keeps a row, so keep its labels short.
+
+<figure class="demo" data-height="sm">
+<div data-preview="How it works (3)"><iframe title="How it works (3), live" srcdoc="&lt;base href=&quot;/yeti/&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;/yeti/yeti.css&quot;&gt;&lt;script type=&quot;module&quot; src=&quot;/yeti/yeti.js&quot;&gt;&lt;/script&gt;&lt;script&gt;addEventListener(&quot;click&quot;,function(e){var a=e.target.closest&amp;&amp;e.target.closest(&#39;a[href=&quot;#&quot;]&#39;);if(a)e.preventDefault();});&lt;/script&gt;&lt;body style=&quot;margin:0;padding:var(--yeti-space-md)&quot;&gt;&lt;ol class=&quot;steps&quot; role=&quot;list&quot; aria-label=&quot;Onboarding&quot; data-orientation=&quot;vertical&quot;&gt;&#10;	&lt;li&gt;Create your account&lt;/li&gt;&#10;	&lt;li aria-current=&quot;step&quot;&gt;Invite your team&lt;/li&gt;&#10;	&lt;li&gt;Connect a project&lt;/li&gt;&#10;&lt;/ol&gt;"></iframe></div>
+
+<details markdown="1">
+<summary>View Code</summary>
+
+```html
+<ol class="steps" role="list" aria-label="Onboarding" data-orientation="vertical">
+	<li>Create your account</li>
+	<li aria-current="step">Invite your team</li>
+	<li>Connect a project</li>
+</ol>
+```
+
+</details>
+</figure>
+
 `data-variant` picks the hue of the done and current markers and defaults to `primary`. `data-size` sets the text, and the markers scale with it.
 
 ## Accessibility
@@ -106,6 +125,7 @@ The finished steps are only drawn as finished. Where a visitor must also hear wh
 | `data-variant` | enum | `primary`, `secondary`, `success`, `warning`, `alert`, `danger`, `neutral`, `black`, `white` | `primary` | The hue of the done and current markers and of the rail between done steps. |
 | `data-size` | enum | `sm`, `md`, `lg` | `md` | The text step; the markers scale with it. |
 | `data-threshold` | enum | `3xs`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl` | `sm` | The list's own width at or above which the steps sit in a row; below it they stack in a column. |
+| `data-orientation` | enum | `horizontal`, `vertical` |  | Fixes the steps in a row (horizontal) or a column (vertical) at any width, in place of data-threshold. Absent, the list switches by its width. |
 
 </div>
 

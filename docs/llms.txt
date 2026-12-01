@@ -696,6 +696,7 @@ Attributes:
 - data-variant: primary (default) | secondary | success | warning | alert | danger | neutral | black | white — The hue of the done and current markers and of the rail between done steps.
 - data-size: sm | md (default) | lg — The text step; the markers scale with it.
 - data-threshold: 3xs | 2xs | xs | sm (default) | md | lg | xl | 2xl — The list's own width at or above which the steps sit in a row; below it they stack in a column.
+- data-orientation: horizontal | vertical — Fixes the steps in a row (horizontal) or a column (vertical) at any width, in place of data-threshold. Absent, the list switches by its width.
 
 Children:
 - > li: at least 2. One step: its label as text, or a link to a done step. The current step carries aria-current="step".
