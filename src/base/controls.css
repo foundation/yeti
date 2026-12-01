@@ -16,6 +16,25 @@
 		background-color: var(--yeti-color-surface);
 	}
 
+	/* A bare checkbox or radio stays the browser's own, at the size of the
+	   text it sits in rather than the browser's fixed 13px, which is smaller
+	   than the text at every size. Every engine scales its own drawing
+	   cleanly. Its middle meets the middle of the capitals beside it, in any
+	   font: middle centres the margin box on the lowercase letters, and a
+	   bottom margin of what a capital is taller than those lifts the box by
+	   half of it. Not an offset from the baseline, which each engine places
+	   differently on a checkbox (WebKit 2px lower than Chromium). The
+	   browser's other margins go: the space in the markup is the gap to the
+	   label, and a box at the start of a line lines up with the text above
+	   it. A component that draws its own control, such as .field, sets the
+	   size and the margin again. */
+	input:is([type="checkbox"], [type="radio"]) {
+		inline-size: 1em;
+		block-size: 1em;
+		margin: 0 0 calc(1cap - 1ex);
+		vertical-align: middle;
+	}
+
 	textarea {
 		min-block-size: 4lh;
 		resize: vertical;

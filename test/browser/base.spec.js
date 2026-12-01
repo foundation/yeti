@@ -191,6 +191,32 @@ test.describe('base controls and media', () => {
 		expect(await style(page, '#submit', 'cursor')).toBe('default');
 	});
 
+	test('a bare checkbox or radio is the size of the text it sits in', async ({ page }) => {
+		const box = (s) => page.evaluate((sel) => { const r = document.querySelector(sel).getBoundingClientRect(); return [r.width, r.height]; }, s);
+		// Layout rounds to a 64th of a pixel, so compare to a tenth.
+		const md = await px(page, '#check', 'fontSize');
+		for (const side of await box('#check')) expect(side).toBeCloseTo(md, 1);
+		const large = await px(page, '#radio-large', 'fontSize');
+		expect(large).toBeGreaterThan(md);
+		for (const side of await box('#radio-large')) expect(side).toBeCloseTo(large, 1);
+		expect(await px(page, '#check', 'marginInlineStart')).toBe(0);
+		// Its middle meets the middle of the capitals beside it: a zero-size
+		// marker on the baseline gives the baseline, 1cap the capital's height.
+		for (const id of ['check', 'radio-large']) {
+			const [middle, capMiddle] = await page.evaluate((i) => {
+				const input = document.getElementById(i);
+				const mark = document.createElement('span');
+				mark.style.cssText = 'display:inline-block;inline-size:1cap;block-size:0;vertical-align:baseline';
+				input.parentElement.append(mark);
+				const r = input.getBoundingClientRect();
+				const m = mark.getBoundingClientRect();
+				mark.remove();
+				return [r.top + r.height / 2, m.bottom - m.width / 2];
+			}, id);
+			expect(Math.abs(middle - capMiddle)).toBeLessThan(1);
+		}
+	});
+
 	test('tables have header emphasis, padding, and row rules', async ({ page }) => {
 		expect(await style(page, '#th', 'fontWeight')).toBe(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--yeti-weight-bold').trim()));
 		expect(await px(page, '#td', 'paddingTop')).toBeCloseTo(await token(page, '--yeti-space-sm'), 1);
