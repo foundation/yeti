@@ -1,0 +1,21 @@
+/* Truncate: text that does not fit is cut off with an ellipsis instead of
+   wrapping or overflowing. One line by default; data-lines keeps that many
+   lines and cuts the last. The prefixed line clamp is the one every engine
+   ships: the unprefixed property is not yet Baseline, and the prefixed one
+   needs the prefixed box display to take effect. */
+@layer yeti.utilities {
+	.truncate {
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+	}
+	.truncate[data-lines] {
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		white-space: normal;
+	}
+	.truncate[data-lines="2"] { -webkit-line-clamp: 2; }
+	.truncate[data-lines="3"] { -webkit-line-clamp: 3; }
+	.truncate[data-lines="4"] { -webkit-line-clamp: 4; }
+	.truncate[data-lines="5"] { -webkit-line-clamp: 5; }
+}

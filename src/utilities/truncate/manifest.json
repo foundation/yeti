@@ -1,0 +1,34 @@
+{
+  "$schema": "../../../schema/manifest.schema.json",
+  "name": "truncate",
+  "kind": "utility",
+  "group": "Content",
+  "description": "Cuts off text that does not fit with an ellipsis: on one line, or after a set number of lines.",
+  "class": "truncate",
+  "attributes": [
+    {
+      "name": "data-lines",
+      "type": "enum",
+      "values": ["2", "3", "4", "5"],
+      "description": "Keeps this many lines and cuts the last one with an ellipsis. Absent, the text stays on one line."
+    }
+  ],
+  "classes": [],
+  "children": [],
+  "tokens": [],
+  "a11y": {
+    "requiredAttributes": [],
+    "keyboard": [],
+    "notes": "The cut is visual only: a screen reader reads the whole text. A sighted reader cannot see the rest, so truncate only text whose full version is one step away, such as a title that links to its page. A title attribute is not a way to show it, since touch and keyboard users never see one."
+  },
+  "js": null,
+  "support": {
+    "unguarded": ["-webkit-line-clamp"],
+    "guarded": []
+  },
+  "since": "7.0.0",
+  "example": "example.html",
+  "demo": {
+    "height": "sm"
+  }
+}
