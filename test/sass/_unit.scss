@@ -48,3 +48,21 @@
   }
 
 }
+
+@include test-module('Line height with a custom root size') {
+  $original-font-size: $global-font-size;
+  $global-font-size: 125% !global;
+
+  @include test('Uses the root size for rem bases') {
+    @include assert-equal(unitless-calc(48, 1.8rem), divide(4, 3));
+    @include assert-equal(unitless-calc(48px, 1.8rem), divide(4, 3));
+    @include assert-equal(unitless-calc(2.4rem, 1.8rem), divide(4, 3));
+    @include assert-equal(unitless-calc(1.4, 1.8rem), 1.4);
+  }
+
+  $global-font-size: 14px !global;
+  @include test('Supports pixel root sizes') {
+    @include assert-equal(unitless-calc(36, divide(30, 14) * 1rem), 1.2);
+  }
+  $global-font-size: $original-font-size !global;
+}

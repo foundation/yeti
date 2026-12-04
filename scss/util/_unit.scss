@@ -116,6 +116,15 @@ $global-font-size: 100% !default;
     $base: $global-font-size;
   }
 
+  // Resolve rem values against the root font size.
+  $rem-base: $global-font-size;
+  @if unit($rem-base) == '%' {
+    $rem-base: divide($rem-base, 100%) * 16px;
+  }
+  @else if unit($rem-base) == 'rem' or unit($rem-base) == 'em' {
+    $rem-base: strip-unit($rem-base) * 16px;
+  }
+
   // First, lets convert our $base to pixels
 
   // If the base font size is a %, then multiply it by 16px
@@ -124,7 +133,7 @@ $global-font-size: 100% !default;
   }
 
   @if unit($base) == 'rem' {
-    $base: strip-unit($base) * 16px;
+    $base: strip-unit($base) * $rem-base;
   }
 
   @if unit($base) == 'em' {
@@ -137,7 +146,7 @@ $global-font-size: 100% !default;
   }
 
   @if unit($value) == 'rem' {
-    $value: strip-unit($value) * $base;
+    $value: strip-unit($value) * $rem-base;
   }
 
   @if unit($value) == 'em' {
