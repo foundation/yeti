@@ -72,7 +72,7 @@ describe('Accordion Menu', function() {
       plugin.down($html.find('.is-accordion-submenu').eq(0));
 
       plugin.up($html.find('.is-accordion-submenu').eq(0));
-      $html.find('.is-accordion-submenu-parent').eq(0).should.have.attr('aria-expanded', 'false');
+      $html.find('.is-accordion-submenu-parent').eq(0).children('a').first().should.have.attr('aria-expanded', 'false');
     });
 
     it('fires up.zf.accordionMenu event', function(done) {
@@ -110,7 +110,7 @@ describe('Accordion Menu', function() {
       plugin = new Foundation.AccordionMenu($html, {});
 
       plugin.down($html.find('.is-accordion-submenu').eq(0));
-      $html.find('.is-accordion-submenu-parent').eq(0).should.have.attr('aria-expanded', 'true');
+      $html.find('.is-accordion-submenu-parent').eq(0).children('a').first().should.have.attr('aria-expanded', 'true');
     });
 
     it('closes open submenu if multiOpen is false', function() {
@@ -186,4 +186,34 @@ describe('Accordion Menu', function() {
     });
   });
 
+});
+
+describe('Accordion menu ARIA', function() {
+  [false, true].forEach(function(submenuToggle) {
+    it('sets ARIA state on the interactive submenu control (separate toggle: ' + submenuToggle + ')', function() {
+      var $menu = $('<ul class="vertical menu accordion-menu"><li id="parent-item"><a href="#">Parent</a><ul><li><a href="#">Child</a></li></ul></li></ul>').appendTo('body');
+      var plugin = new Foundation.AccordionMenu($menu, {submenuToggle: submenuToggle, slideSpeed: 0});
+      try {
+        var $parent = $menu.children('li');
+        var $control = $parent.children(submenuToggle ? 'button' : 'a');
+        var $submenu = $parent.children('ul');
+        $menu.should.not.have.attr('aria-multiselectable');
+        $parent.should.not.have.attr('aria-expanded');
+        $control.should.have.attr('role', 'menuitem');
+        $control.should.have.attr('aria-expanded', 'false');
+        $control.should.have.attr('aria-controls', $submenu.attr('id'));
+        $submenu.should.have.attr('role', 'menu');
+        $submenu.should.have.attr('aria-labelledby', $control.attr('id'));
+        plugin.down($submenu);
+        $control.should.have.attr('aria-expanded', 'true');
+        if (!submenuToggle) getComputedStyle($control[0], '::after').transform.should.not.equal('none');
+        plugin.up($submenu);
+        $control.should.have.attr('aria-expanded', 'false');
+        $parent.attr('id').should.equal('parent-item');
+      } finally {
+        plugin.destroy();
+        $menu.remove();
+      }
+    });
+  });
 });
