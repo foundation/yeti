@@ -245,16 +245,25 @@
 // Offset classes
 @mixin xy-offset-cell-classes {
   @include -zf-each-breakpoint {
+    $offset-bp: $-zf-size;
     @for $i from 1 through $grid-columns {
       // Offsets
       $o: $i - 1;
 
-      .#{$-zf-size}-offset-#{$o} {
-        @include xy-cell-offset($o, $gutters: $grid-padding-gutters, $gutter-type: padding);
+      .#{$offset-bp}-offset-#{$o} {
+        @include xy-cell-offset($o, $gutters: $grid-padding-gutters, $gutter-type: padding, $breakpoint: $offset-bp);
       }
 
-      .grid-margin-x > .#{$-zf-size}-offset-#{$o} {
-        @include xy-cell-offset($o);
+      .grid-margin-x > .#{$offset-bp}-offset-#{$o} {
+        @include xy-cell-offset($o, $breakpoint: $offset-bp);
+      }
+
+      @each $collapse-bp in $breakpoint-classes {
+        @include breakpoint($collapse-bp) {
+          .#{$collapse-bp}-margin-collapse > .#{$offset-bp}-offset-#{$o} {
+            margin-#{$global-left}: xy-cell-offset($o, $gutter-type: none);
+          }
+        }
       }
     }
   }
