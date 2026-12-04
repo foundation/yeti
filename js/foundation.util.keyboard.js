@@ -27,11 +27,11 @@ var commands = {}
 // Functions pulled out to be referenceable from internals
 function findFocusable($element) {
   if(!$element) {return false; }
-  return $element.find('a[href], area[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), iframe, object, embed, *[tabindex], *[contenteditable]').filter(function() {
+  return $($element.find('a[href], area[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), iframe, object, embed, *[tabindex], *[contenteditable]').filter(function() {
     if (!$(this).is(':visible') || $(this).attr('tabindex') < 0) { return false; } //only have visible elements and those that have a tabindex greater or equal 0
     return true;
   })
-  .sort( function( a, b ) {
+  .get().sort( function( a, b ) {
     if ($(a).attr('tabindex') === $(b).attr('tabindex')) {
       return 0;
     }
@@ -56,7 +56,7 @@ function findFocusable($element) {
     if (aTabIndex > bTabIndex) {
       return 1;
     }
-  });
+  }));
 }
 
 function parseKey(event) {

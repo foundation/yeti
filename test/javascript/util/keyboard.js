@@ -274,3 +274,20 @@ describe('Keyboard util', function() {
     });
   });
 });
+
+describe('Keyboard collection compatibility', function() {
+  it('does not depend on jQuery collection sorting', function() {
+    var originalSort = $.fn.sort;
+    var $html = $('<div><button id="third">Third</button><button id="second" tabindex="2">Second</button><button id="first" tabindex="1">First</button><button disabled>Disabled</button></div>').appendTo('body');
+    delete $.fn.sort;
+    try {
+      var $focusable = Foundation.Keyboard.findFocusable($html);
+      $focusable.should.be.an.instanceof($);
+      $focusable.map(function() { return this.id; }).get().should.deep.equal(['first', 'second', 'third']);
+      Foundation.Keyboard.findFocusable($('<div></div>')).length.should.equal(0);
+    } finally {
+      $.fn.sort = originalSort;
+      $html.remove();
+    }
+  });
+});
