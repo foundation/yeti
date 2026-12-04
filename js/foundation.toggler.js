@@ -63,8 +63,11 @@ class Toggler extends Plugin {
       // Allow for a . at the beginning of the string
       this.className = input[0] === '.' ? input.slice(1) : input;
 
-      // - aria-expanded: according to the elements class set.
-      $triggers.attr('aria-expanded', this.$element.hasClass(this.className));
+      var isOn = this.$element.hasClass(this.className);
+      var expanded = $triggers.first().attr('aria-expanded');
+      // A toggle class can hide the element instead of showing it.
+      this._invertAria = (expanded === 'true' || expanded === 'false') && (expanded === 'true') !== isOn;
+      $triggers.attr('aria-expanded', isOn !== this._invertAria);
     }
 
     // - aria-controls: adding the element id to it if not already in it.
@@ -115,7 +118,7 @@ class Toggler extends Plugin {
       this.$element.trigger('off.zf.toggler');
     }
 
-    this._updateARIA(isOn);
+    this._updateARIA(isOn !== this._invertAria);
     this.$element.find('[data-mutate]').trigger('mutateme.zf.trigger');
   }
 

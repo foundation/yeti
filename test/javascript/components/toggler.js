@@ -159,3 +159,21 @@ describe('Toggler', function() {
     });
   });
 });
+
+describe('Toggler initial expanded state', function() {
+  it('keeps an explicit collapsed state when the toggle class hides the target', function() {
+    var $html = $('<div><button data-toggle="initial-toggle" aria-expanded="false">Toggle</button><div id="initial-toggle" data-toggler="hide" class="hide">Content</div></div>').appendTo('body');
+    var $button = $html.find('button');
+    var plugin = new Foundation.Toggler($html.find('#initial-toggle'));
+    try {
+      $button.should.have.attr('aria-expanded', 'false');
+      plugin.toggle();
+      $button.should.have.attr('aria-expanded', 'true');
+      plugin.toggle();
+      $button.should.have.attr('aria-expanded', 'false');
+    } finally {
+      plugin.destroy();
+      $html.remove();
+    }
+  });
+});
