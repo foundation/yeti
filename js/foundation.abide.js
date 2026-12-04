@@ -466,9 +466,13 @@ class Abide extends Plugin {
         break;
 
       case 'checkbox':
-        this.validateCheckbox($el.attr('name')) || failedValidators.push('required');
-        // validateCheckbox() adds/removes error classes
-        manageErrorClasses = false;
+        if ($el.attr('name')) {
+          this.validateCheckbox($el.attr('name')) || failedValidators.push('required');
+          // validateCheckbox() adds/removes error classes
+          manageErrorClasses = false;
+        } else {
+          clearRequire || failedValidators.push('required');
+        }
         break;
 
       case 'select':
@@ -554,7 +558,7 @@ class Abide extends Plugin {
 
       // Only use one checkbox per group since validateCheckbox() iterates over all associated checkboxes
       if ($(this)[0].type === 'checkbox') {
-        if ($(this).attr('name') === checkboxGroupName) return true;
+        if ($(this).attr('name') && $(this).attr('name') === checkboxGroupName) return true;
         checkboxGroupName = $(this).attr('name');
       }
 
