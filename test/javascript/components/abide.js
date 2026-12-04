@@ -264,3 +264,23 @@ describe('Abide', function() {
     });
   });
 });
+
+describe('Abide unnamed checkboxes', function() {
+  it('validates each unnamed required checkbox independently', function() {
+    var $form = $('<form data-abide novalidate><input type="checkbox" required><input type="checkbox" required><input type="checkbox" name="group" required checked></form>').appendTo('body');
+    var plugin = new Foundation.Abide($form);
+    try {
+      plugin.validateForm().should.equal(false);
+      var $unnamed = $form.find('input:not([name])');
+      $unnamed.eq(0).should.have.class('is-invalid-input');
+      $unnamed.eq(1).should.have.class('is-invalid-input');
+      $unnamed.eq(0).prop('checked', true);
+      plugin.validateForm().should.equal(false);
+      $unnamed.eq(1).prop('checked', true);
+      plugin.validateForm().should.equal(true);
+    } finally {
+      plugin.destroy();
+      $form.remove();
+    }
+  });
+});
