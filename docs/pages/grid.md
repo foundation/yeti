@@ -553,22 +553,22 @@ Block grids are a shorthand way to create equally-sized columns. Add a class of 
 ```html_example
 <div class="row small-up-2 medium-up-3 large-up-4">
   <div class="column column-block">
-    <img src="https://placehold.it/600x600" class="thumbnail" alt="">
+    <img src="{{root}}assets/img/generic/square-1.jpg" class="thumbnail" alt="">
   </div>
   <div class="column column-block">
-    <img src="https://placehold.it/600x600" class="thumbnail" alt="">
+    <img src="{{root}}assets/img/generic/square-2.jpg" class="thumbnail" alt="">
   </div>
   <div class="column column-block">
-    <img src="https://placehold.it/600x600" class="thumbnail" alt="">
+    <img src="{{root}}assets/img/generic/square-3.jpg" class="thumbnail" alt="">
   </div>
   <div class="column column-block">
-    <img src="https://placehold.it/600x600" class="thumbnail" alt="">
+    <img src="{{root}}assets/img/generic/square-4.jpg" class="thumbnail" alt="">
   </div>
   <div class="column column-block">
-    <img src="https://placehold.it/600x600" class="thumbnail" alt="">
+    <img src="{{root}}assets/img/generic/square-5.jpg" class="thumbnail" alt="">
   </div>
   <div class="column column-block">
-    <img src="https://placehold.it/600x600" class="thumbnail" alt="">
+    <img src="{{root}}assets/img/generic/square-6.jpg" class="thumbnail" alt="">
   </div>
 </div>
 ```
