@@ -65,12 +65,12 @@ $menu-icons-back-compat: true !default;
     flex-wrap: wrap;
   }
 
-  li {
+  > li {
     @include disable-mouse-outline;
   }
 
-  a,
-  .button {
+  > li > a,
+  > li > .button {
     line-height: 1;
     text-decoration: none;
     display: block;
@@ -78,14 +78,14 @@ $menu-icons-back-compat: true !default;
   }
 
   // Reset styles of inner elements
-  input,
-  select,
-  a,
-  button {
+  > li > input,
+  > li > select,
+  > li > a,
+  > li > button {
     margin-bottom: 0;
   }
 
-  input {
+  > li > input {
     display: inline-block;
   }
 }
@@ -211,11 +211,11 @@ $menu-icons-back-compat: true !default;
     align-items: center;
   }
 
-  li + li {
+  > li + li {
     margin-#{$dir}: $margin;
   }
 
-  a {
+  > li > a {
     padding: 0;
   }
 }
@@ -241,7 +241,7 @@ $menu-icons-back-compat: true !default;
 /// Adds basic styles for icons in menus.
 @mixin menu-icons() {
   @if $global-flexbox {
-    a {
+    > li > a {
       display: flex;
     }
   }
@@ -264,7 +264,7 @@ $menu-icons-back-compat: true !default;
   @if $global-flexbox {
     &.icon-top,
     &.icon-bottom {
-      li a {
+      > li > a {
         img,
         i,
         svg {
@@ -288,7 +288,7 @@ $menu-icons-back-compat: true !default;
 /// Adds position classes for icons within a menu.
 @mixin menu-icon-position($position: left, $spacing: $menu-icon-spacing) {
   @if $position == left {
-    li a {
+    > li > a {
       @if $global-flexbox {
         flex-flow: row nowrap;
       }
@@ -305,7 +305,7 @@ $menu-icons-back-compat: true !default;
     }
   }
   @else if $position == right {
-    li a {
+    > li > a {
       @if $global-flexbox {
         flex-flow: row nowrap;
       }
@@ -322,7 +322,7 @@ $menu-icons-back-compat: true !default;
     }
   }
   @else if $position == top {
-    li a {
+    > li > a {
       @if $global-flexbox {
         flex-flow: column nowrap;
       }
@@ -346,7 +346,7 @@ $menu-icons-back-compat: true !default;
     }
   }
   @else if $position == bottom {
-    li a {
+    > li > a {
       @if $global-flexbox {
         flex-flow: column nowrap;
       }
@@ -475,13 +475,13 @@ $menu-icons-back-compat: true !default;
     }
 
     // Active state
-    .is-active > a {
+    > li.is-active > a {
       @include menu-state-active;
     }
 
     // Backward Compatibility for active state
     @if $menu-state-back-compat {
-      .active > a {
+      > li.active > a {
         @include menu-state-active;
       }
     }
