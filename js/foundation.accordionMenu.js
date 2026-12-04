@@ -50,13 +50,11 @@ class AccordionMenu extends Plugin {
     var _this = this;
 
     this.$element.find('[data-submenu]').not('.is-active').slideUp(0);//.find('a').css('padding-left', '1rem');
-    this.$element.attr({
-      'aria-multiselectable': this.options.multiOpen
-    });
+    this.$element.removeAttr('aria-multiselectable');
 
     this.$menuLinks = this.$element.find('.is-accordion-submenu-parent');
     this.$menuLinks.each(function() {
-      var linkId = this.id || GetYoDigits(6, 'acc-menu-link'),
+      var linkId = (!_this.options.submenuToggle && $(this).children('a').first().attr('id')) || GetYoDigits(6, 'acc-menu-link'),
           $elem = $(this),
           $sub = $elem.children('[data-submenu]'),
           subId = $sub[0].id || GetYoDigits(6, 'acc-menu'),
@@ -64,14 +62,16 @@ class AccordionMenu extends Plugin {
 
       if (_this.options.parentLink) {
         let $anchor = $elem.children('a');
-        $anchor.clone().prependTo($sub).wrap('<li data-is-parent-link class="is-submenu-parent-item is-submenu-item is-accordion-submenu-item"></li>');
+        $anchor.clone().removeAttr('id aria-controls aria-expanded aria-haspopup').prependTo($sub).wrap('<li data-is-parent-link class="is-submenu-parent-item is-submenu-item is-accordion-submenu-item"></li>');
       }
 
       if (_this.options.submenuToggle) {
         $elem.addClass('has-submenu-toggle');
-        $elem.children('a').after('<button id="' + linkId + '" class="submenu-toggle" aria-controls="' + subId + '" aria-expanded="' + isActive + '" title="' + _this.options.submenuToggleText + '"><span class="submenu-toggle-text">' + _this.options.submenuToggleText + '</span></button>');
+        $elem.children('a').after('<button id="' + linkId + '" class="submenu-toggle" role="menuitem" aria-haspopup="true" aria-controls="' + subId + '" aria-expanded="' + isActive + '" title="' + _this.options.submenuToggleText + '"><span class="submenu-toggle-text">' + _this.options.submenuToggleText + '</span></button>');
       } else {
-        $elem.attr({
+        $elem.removeAttr('aria-controls aria-expanded');
+        $elem.children('a').first().attr({
+          'aria-haspopup': true,
           'aria-controls': subId,
           'aria-expanded': isActive,
           'id': linkId
@@ -80,7 +80,7 @@ class AccordionMenu extends Plugin {
       $sub.attr({
         'aria-labelledby': linkId,
         'aria-hidden': !isActive,
-        'role': 'group',
+        'role': 'menu',
         'id': subId
       });
     });
@@ -247,7 +247,7 @@ class AccordionMenu extends Plugin {
       $target.prev('.submenu-toggle').attr({'aria-expanded': true});
     }
     else {
-      $target.parent('.is-accordion-submenu-parent').attr({'aria-expanded': true});
+      $target.parent('.is-accordion-submenu-parent').children('a').attr({'aria-expanded': true});
     }
 
     $target.slideDown(this.options.slideSpeed, () => {
@@ -277,7 +277,7 @@ class AccordionMenu extends Plugin {
       $allmenus.prev('.submenu-toggle').attr('aria-expanded', false);
     }
     else {
-      $allmenus.parent('.is-accordion-submenu-parent').attr('aria-expanded', false);
+      $allmenus.parent('.is-accordion-submenu-parent').children('a').attr('aria-expanded', false);
     }
 
     $target.slideUp(this.options.slideSpeed, () => {

@@ -113,7 +113,7 @@ $accordionmenu-arrow-size: 6px !default;
     @if $accordionmenu-arrows {
       @include zf-accordion-menu-left-right-arrows;
 
-      .is-accordion-submenu-parent[aria-expanded='true'] > a::after {
+      .is-accordion-submenu-parent > a[aria-expanded='true']::after {
         transform: rotate(180deg);
         transform-origin: 50% 50%;
       }
