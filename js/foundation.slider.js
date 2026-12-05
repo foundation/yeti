@@ -142,6 +142,10 @@ class Slider extends Plugin {
   * @param {Number} pctOfBar - floating point, the relative position of the slider (typically between 0-1) to be transformed to a value
   */
   _value(pctOfBar) {
+    if (this.options.vertical) {
+      pctOfBar = 1 - pctOfBar;
+    }
+
     switch(this.options.positionValueFunction) {
     case "pow":
       pctOfBar = this._powTransform(pctOfBar);
@@ -151,14 +155,7 @@ class Slider extends Plugin {
       break;
     }
 
-    var value
-    if (this.options.vertical) {
-      // linear interpolation which is working with negative values for start
-      // https://math.stackexchange.com/a/1019084
-      value = parseFloat(this.options.end) + pctOfBar * (this.options.start - this.options.end)
-    } else {
-      value = (this.options.end - this.options.start) * pctOfBar + parseFloat(this.options.start);
-    }
+    var value = (this.options.end - this.options.start) * pctOfBar + parseFloat(this.options.start);
 
     return value
   }
