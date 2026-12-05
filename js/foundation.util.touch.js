@@ -30,7 +30,7 @@ function onTouchEnd(e) {
 }
 
 function onTouchMove(e) {
-  if (true === $.spotSwipe.preventDefault) { e.preventDefault(); }
+  if (e.cancelable && true === $.spotSwipe.preventDefault) { e.preventDefault(); }
 
   if(isMoving) {
     var x = e.touches[0].pageX;
@@ -47,7 +47,7 @@ function onTouchMove(e) {
     //   dir = dy > 0 ? 'down' : 'up';
     // }
     if(dir) {
-      e.preventDefault();
+      if (e.cancelable) e.preventDefault();
       onTouchEnd.apply(this, arguments);
       $(this)
         .trigger($.Event('swipe', Object.assign({}, e)), dir)
@@ -65,7 +65,7 @@ function onTouchStart(e) {
     isMoving = true;
     didMoved = false;
     startTime = new Date().getTime();
-    this.addEventListener('touchmove', onTouchMove, { passive : true === $.spotSwipe.preventDefault });
+    this.addEventListener('touchmove', onTouchMove, { passive: false });
     this.addEventListener('touchend', onTouchEnd, false);
   }
 }
