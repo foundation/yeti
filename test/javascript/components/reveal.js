@@ -412,3 +412,31 @@ describe('Reveal', function() {
     });
   });
 });
+
+
+describe('Reveal smooth scrolling', function() {
+  it('restores the scroll position immediately without changing the page scroll behavior', function() {
+    var style = document.documentElement.style;
+    var oldBehavior = style.getPropertyValue('scroll-behavior');
+    var oldPriority = style.getPropertyPriority('scroll-behavior');
+    var $spacer = $('<div style="height: 4000px"></div>').appendTo('body');
+    var $modal = $('<div class="reveal" data-reveal>Content</div>').appendTo('body');
+    var plugin = new Foundation.Reveal($modal);
+    try {
+      style.setProperty('scroll-behavior', 'smooth', 'important');
+      $('html').css('top', '-600px');
+      plugin._enableScroll(-600);
+      window.scrollY.should.equal(600);
+      style.getPropertyValue('scroll-behavior').should.equal('smooth');
+      style.getPropertyPriority('scroll-behavior').should.equal('important');
+    } finally {
+      style.setProperty('scroll-behavior', 'auto');
+      window.scrollTo(0, 0);
+      if (oldBehavior) style.setProperty('scroll-behavior', oldBehavior, oldPriority);
+      else style.removeProperty('scroll-behavior');
+      plugin.destroy();
+      $modal.remove();
+      $spacer.remove();
+    }
+  });
+});
