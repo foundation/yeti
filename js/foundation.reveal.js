@@ -203,9 +203,17 @@ class Reveal extends Plugin {
   _enableScroll(scrollTop) {
     scrollTop = scrollTop || parseInt($("html").css("top"), 10);
     if ($(document).height() > $(window).height()) {
-      $("html")
-        .css("top", "");
+      var style = document.documentElement.style;
+      var scrollBehavior = style.getPropertyValue('scroll-behavior');
+      var scrollPriority = style.getPropertyPriority('scroll-behavior');
+      style.setProperty('scroll-behavior', 'auto', 'important');
+      $("html").css("top", "");
       $(window).scrollTop(-scrollTop);
+      if (scrollBehavior) {
+        style.setProperty('scroll-behavior', scrollBehavior, scrollPriority);
+      } else {
+        style.removeProperty('scroll-behavior');
+      }
     }
   }
 
