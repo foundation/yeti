@@ -203,3 +203,25 @@ describe('Dropdown Menu', function () {
   });
 
 });
+
+describe('Dropdown Menu escape focus', function() {
+  [false, true].forEach(function(nested) {
+    it('returns focus to the submenu trigger (nested: ' + nested + ')', function() {
+      var $menu = $('<ul class="dropdown menu"><li><a href="#first">First</a></li><li><a href="#parent">Parent</a><ul class="menu"><li><a href="#child">Child</a></li><li><a href="#inner">Inner</a><ul class="menu"><li><a href="#leaf">Leaf</a></li></ul></li></ul></li></ul>').appendTo('body');
+      var plugin = new Foundation.DropdownMenu($menu, {hoverDelay: 0});
+      try {
+        var $main = $menu.children('li').last().children('ul');
+        plugin._show($main);
+        var $submenu = nested ? $main.find('ul') : $main;
+        if (nested) plugin._show($submenu);
+        $submenu.children('li').first().children('a').focus().trigger($.Event('keydown', {which: 27}));
+        document.activeElement.should.equal($submenu.parent('li').children('a')[0]);
+        $submenu.should.not.have.class('js-dropdown-active');
+        if (nested) $main.should.have.class('js-dropdown-active');
+      } finally {
+        plugin.destroy();
+        $menu.remove();
+      }
+    });
+  });
+});
