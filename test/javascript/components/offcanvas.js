@@ -318,3 +318,17 @@ describe('Off Canvas', function() {
   });
 
 });
+
+describe('Off Canvas responsive overlay', function() {
+  it('uses the off-canvas position even when an in-canvas class is active', function() {
+    var $html = $('<div><div class="off-canvas position-left in-canvas-for-large" id="responsive-pane" data-off-canvas></div><div class="off-canvas-content" data-off-canvas-content>Content</div></div>').appendTo('body');
+    var plugin = new Foundation.OffCanvas($html.find('[data-off-canvas]'));
+    try {
+      plugin.$overlay.should.have.class('is-overlay-fixed');
+      plugin.$element.should.have.class('in-canvas-for-large');
+    } finally {
+      plugin.destroy();
+      $html.remove();
+    }
+  });
+});
