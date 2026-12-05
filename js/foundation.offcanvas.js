@@ -108,7 +108,10 @@ class OffCanvas extends Plugin {
     // Add an overlay over the content if necessary
     if (this.options.contentOverlay === true) {
       var overlay = document.createElement('div');
-      var overlayPosition = $(this.$element).css("position") === 'fixed' ? 'is-overlay-fixed' : 'is-overlay-absolute';
+      var inCanvasClass = this.$element.attr('class').match(/\bin-canvas-for-\w+/);
+      if (inCanvasClass) this.$element.removeClass(inCanvasClass[0]);
+      var overlayPosition = this.$element.css('position') === 'fixed' ? 'is-overlay-fixed' : 'is-overlay-absolute';
+      if (inCanvasClass) this.$element.addClass(inCanvasClass[0]);
       overlay.setAttribute('class', 'js-off-canvas-overlay ' + overlayPosition);
       this.$overlay = $(overlay);
       if(overlayPosition === 'is-overlay-fixed') {
