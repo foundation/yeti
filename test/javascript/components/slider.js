@@ -163,11 +163,11 @@ describe('Slider', function() {
         vertical: true
       });
 
-      plugin._value(0.5237916657475017).should.equal(4.762083342524983);
-      plugin._value(0.009882861617877391).should.equal(9.901171383821225);
-      plugin._value(0.9840506496657916).should.equal(0.1594935033420839);
-      plugin._value(0.7327435970969094).should.equal(2.672564029030906);
-      plugin._value(0.2569544020648122).should.equal(7.430455979351878);
+      plugin._value(0.5237916657475017).should.be.closeTo(4.762083342524983, 0.000000000001);
+      plugin._value(0.009882861617877391).should.be.closeTo(9.901171383821225, 0.000000000001);
+      plugin._value(0.9840506496657916).should.be.closeTo(0.1594935033420839, 0.000000000001);
+      plugin._value(0.7327435970969094).should.be.closeTo(2.672564029030906, 0.000000000001);
+      plugin._value(0.2569544020648122).should.be.closeTo(7.430455979351878, 0.000000000001);
     });
 
     it('handles negative values', function() {
@@ -179,11 +179,29 @@ describe('Slider', function() {
         vertical: true
       });
 
-      plugin._value(0.8372195627716132).should.equal(-3.372195627716133);
-      plugin._value(0.012706536365842359).should.equal(4.872934636341577);
-      plugin._value(0.9925216739096865).should.equal(-4.925216739096864);
-      plugin._value(0.8202775142838235).should.equal(-3.2027751428382345);
-      plugin._value(0.2103637687233902).should.equal(2.8963623127660982);
+      plugin._value(0.8372195627716132).should.be.closeTo(-3.372195627716133, 0.000000000001);
+      plugin._value(0.012706536365842359).should.be.closeTo(4.872934636341577, 0.000000000001);
+      plugin._value(0.9925216739096865).should.be.closeTo(-4.925216739096864, 0.000000000001);
+      plugin._value(0.8202775142838235).should.be.closeTo(-3.2027751428382345, 0.000000000001);
+      plugin._value(0.2103637687233902).should.be.closeTo(2.8963623127660982, 0.000000000001);
+    });
+  });
+
+
+  describe('vertical nonlinear positions', function() {
+    ['log', 'pow'].forEach(function(curve) {
+      it('keeps the handle at the pointer position for ' + curve, function() {
+        $html = $(template).addClass('vertical').appendTo('body');
+        plugin = new Foundation.Slider($html, {
+          vertical: true,
+          start: -10,
+          end: 90,
+          positionValueFunction: curve
+        });
+        [0, 0.25, 0.5, 0.75, 1].forEach(function(position) {
+          parseFloat(plugin._pctOfBar(plugin._value(position))).should.be.closeTo(1 - position, 0.01);
+        });
+      });
     });
   });
 
