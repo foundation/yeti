@@ -3,6 +3,7 @@
 @import '../../scss/util/math';
 @import '../../scss/global';
 @import '../../scss/components/responsive-embed';
+@import '../../scss/components/button';
 @import '../../scss/grid/grid';
 
 @include test-module('Components') {
@@ -37,6 +38,20 @@
       'Creates a fixed flex property from a percentage value');
     @include assert-equal(flex-grid-column(1 of 2), 0 0 50%,
       'Creates a fixed flex property from an x of y value');
+  }
+
+  @include test('Disabled Button Opacity [mixin]') {
+    @include assert {
+      @include output { @include button-disabled(0.7); }
+      @include expect { opacity: 0.7; cursor: not-allowed; }
+    }
+  }
+
+  @include test('Default Disabled Button Opacity [mixin]') {
+    @include assert {
+      @include output { @include button-disabled; }
+      @include expect { opacity: $button-opacity-disabled; cursor: not-allowed; }
+    }
   }
 
 }
