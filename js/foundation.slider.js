@@ -382,10 +382,8 @@ class Slider extends Plugin {
       }
       var offsetPct = percent(barXY, barDim);
 
+      if (Rtl() && !vertical) { offsetPct = 1 - offsetPct; }
       value = this._value(offsetPct);
-
-      // turn everything around for RTL, yay math!
-      if (Rtl() && !this.options.vertical) {value = this.options.end - value;}
 
       value = _this._adjustValue(null, value);
 

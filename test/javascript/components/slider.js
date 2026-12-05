@@ -294,4 +294,33 @@ describe('Slider', function() {
       plugin.$handle.should.have.attr('aria-valuenow', (10 - 1 * 10).toString());
     });
   });
+  describe('RTL pointer input', function() {
+    var previousDir;
+    beforeEach(function() {
+      previousDir = document.documentElement.getAttribute('dir');
+      document.documentElement.setAttribute('dir', 'rtl');
+    });
+    afterEach(function() {
+      if (previousDir === null) document.documentElement.removeAttribute('dir');
+      else document.documentElement.setAttribute('dir', previousDir);
+    });
+
+    ['linear', 'pow', 'log'].forEach(function(positionValueFunction) {
+      it('keeps pointer values inside a nonzero ' + positionValueFunction + ' range', function() {
+        $html = $(template).css('width', '200px').appendTo('body');
+        plugin = new Foundation.Slider($html, {
+          start: 10, end: 110, step: 0.01, decimal: 2,
+          positionValueFunction: positionValueFunction
+        });
+        var rect = $html[0].getBoundingClientRect();
+        [0, 0.25, 0.5, 0.75, 1].forEach(function(position) {
+          var expected = plugin._value(1 - position);
+          var event = $.Event('click', {pageX: rect.left + rect.width * position, pageY: 0});
+          plugin._handleEvent(event, plugin.$handle);
+          parseFloat(plugin.$handle.attr('aria-valuenow')).should.be.closeTo(expected, 0.011);
+        });
+      });
+    });
+  });
+
 });
