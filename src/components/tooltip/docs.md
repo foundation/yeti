@@ -10,6 +10,8 @@ Where anchor positioning exists the bubble is fixed and anchored to the trigger,
 
 A caret bridges the gap between the bubble and the trigger, on whichever side the bubble sits. It is anchored to the trigger rather than to the bubble, because a bubble near the edge of the viewport slides sideways to stay on screen and a caret carried along with it would end up pointing at nothing. It takes the bubble's color and needs no markup of its own.
 
+A bubble with no room on its side, such as one above a trigger at the top of the viewport, flips to the opposite side, and its caret flips with it. That needs anchored container queries, which only Chromium has so far. Elsewhere the bubble stays on its side even with no room there, because moving the bubble without its caret would leave the caret pointing at nothing.
+
 ```html
 <span class="tooltip" data-placement="end">
 	<button class="button" type="button" aria-label="Copy" aria-describedby="copy-tip" data-emphasis="low">⧉</button>

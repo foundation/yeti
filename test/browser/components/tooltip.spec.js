@@ -12,6 +12,7 @@ const settle = (page, selector) => page.evaluate((s) => new Promise((resolve) =>
 /** The id of whatever is painted at a point. The caret is a pseudo-element, so hitting it reports the bubble. */
 const at = (page, x, y) => page.evaluate(([px, py]) => document.elementFromPoint(px, py)?.id ?? null, [x, y]);
 const anchored = (page) => page.evaluate(() => CSS.supports('anchor-name: --a') && CSS.supports('position-area', 'block-start'));
+const flips = (page) => page.evaluate(() => CSS.supports('container-type', 'anchored'));
 const centre = (box) => box.left + box.width / 2;
 const middle = (box) => box.top + box.height / 2;
 
@@ -131,6 +132,35 @@ test.describe('tooltip', () => {
 			expect(measured.depth, `${trigger} caret depth`).toBeGreaterThan(measured.gap);
 			await page.mouse.move(2, 2);
 		}
+	});
+
+	test('a bubble with no room on its side flips to the other and takes its caret along', async ({ page }) => {
+		await open(page);
+		test.skip(!await flips(page), 'without anchored container queries the bubble keeps its side');
+		// Each trigger is pinned to a viewport corner, against the edge its bubble would sit beyond.
+		for (const name of ['top', 'bottom', 'start', 'end']) {
+			await page.hover(`#cramped-${name}-trigger`);
+			await settle(page, `#cramped-${name}-tip`);
+			const [trigger, tip] = await Promise.all([rect(page, `#cramped-${name}-trigger`), rect(page, `#cramped-${name}-tip`)]);
+			const [flipped, point] = {
+				top: [tip.top >= trigger.bottom - 1, [centre(trigger), (trigger.bottom + tip.top) / 2]],
+				bottom: [tip.bottom <= trigger.top + 1, [centre(trigger), (tip.bottom + trigger.top) / 2]],
+				start: [tip.left >= trigger.right - 1, [(trigger.right + tip.left) / 2, middle(trigger)]],
+				end: [tip.right <= trigger.left + 1, [(tip.right + trigger.left) / 2, middle(trigger)]],
+			}[name];
+			expect(flipped, `${name} bubble on the other side`).toBe(true);
+			expect(await at(page, ...point), `${name} caret in the gap`).toBe(`cramped-${name}-tip`);
+			await page.mouse.move(2, 2);
+		}
+	});
+
+	test('without anchored container queries a bubble keeps its side, so its caret still points at the trigger', async ({ page }) => {
+		await open(page);
+		test.skip(!await anchored(page) || await flips(page), 'only an engine with anchor positioning but without the query');
+		await page.hover('#cramped-top-trigger');
+		await settle(page, '#cramped-top-tip');
+		const [trigger, tip] = await Promise.all([rect(page, '#cramped-top-trigger'), rect(page, '#cramped-top-tip')]);
+		expect(tip.top).toBeLessThan(trigger.top);
 	});
 
 	test('a scrolling ancestor does not clip it where anchor positioning exists', async ({ page }) => {

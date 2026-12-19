@@ -28,11 +28,20 @@ export const BASELINE_2025 = {
 // readable one beside it.
 const NEVER_LOWER = Features.Colors | Features.Nesting | Features.Selectors | Features.MediaQueries | Features.LogicalProperties | Features.VendorPrefixes;
 
+// lightningcss 1.33 cannot parse an anchored container query,
+// `@container anchored(fallback: flip-block)`, and stops on it. It does parse a
+// style query in the same place, so each anchored query goes in as a style
+// query on a custom property nothing declares and comes back out after
+// minifying. Drop this when lightningcss parses anchored() itself.
+const ANCHORED_IN = /@container\s+anchored\(\s*fallback\s*:/g;
+const ANCHORED_STAND_IN = '--yeti-minify-anchored-fallback';
+const ANCHORED_OUT = new RegExp(`@container style\\(${ANCHORED_STAND_IN}:`, 'g');
+
 /** Minifies a stylesheet without transpiling it. Throws when lightningcss cannot parse it. */
 export function minifyCss({ css, filename = 'yeti.css' }) {
 	const { code, warnings } = transform({
 		filename,
-		code: Buffer.from(css),
+		code: Buffer.from(css.replace(ANCHORED_IN, `@container style(${ANCHORED_STAND_IN}:`)),
 		minify: true,
 		targets: BASELINE_2025,
 		exclude: NEVER_LOWER,
@@ -41,5 +50,5 @@ export function minifyCss({ css, filename = 'yeti.css' }) {
 		// better failure.
 		errorRecovery: false,
 	});
-	return { css: code.toString('utf8'), warnings: warnings ?? [] };
+	return { css: code.toString('utf8').replace(ANCHORED_OUT, '@container anchored(fallback:'), warnings: warnings ?? [] };
 }

@@ -68,3 +68,18 @@ test('minifyCss leaves tan(atan2()) and container query units alone', () => {
 	assert.ok(out.includes('atan2('), 'the minifier dropped or rewrote atan2(');
 	assert.ok(out.includes('cqi'), 'the minifier dropped or rewrote cqi');
 });
+
+// lightningcss 1.33 cannot parse an anchored container query, which the
+// tooltip uses to move its caret when the bubble flips.
+test('minifyCss keeps an anchored container query, for each fallback', () => {
+	const css = `@supports (container-type: anchored) {\n\t.a { container-type: anchored; }\n\t@container anchored(fallback: flip-block) {\n\t\t.a::after { position-area: block-end; }\n\t}\n\t@container anchored(fallback: flip-inline) {\n\t\t.a::after { position-area: inline-start; }\n\t}\n}\n`;
+	const { css: out } = minifyCss({ css });
+	assert.ok(out.includes('@container anchored(fallback:flip-block){.a:after{position-area:block-end}}'), out);
+	assert.ok(out.includes('@container anchored(fallback:flip-inline){.a:after{position-area:inline-start}}'), out);
+	assert.ok(!out.includes('--yeti-'), 'the stand-in leaked into the output');
+});
+
+test('minifyCss leaves a real style() query alone', () => {
+	const { css: out } = minifyCss({ css: '@container style(--x: 1) { .a { color: red; } }' });
+	assert.ok(out.includes('@container style(--x:1)'), out);
+});

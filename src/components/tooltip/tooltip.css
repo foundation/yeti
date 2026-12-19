@@ -125,5 +125,41 @@
 			position-area: inline-end;
 			clip-path: polygon(100% 0, 100% 100%, 0 50%);
 		}
+
+		/* A bubble with no room on its side, above a trigger at the top of the
+		   viewport, say, flips to the opposite side rather than covering its
+		   own trigger. The caret is anchored to the trigger, not carried by the
+		   bubble, so it has to be told the bubble flipped: the bubble is an
+		   anchored container, and the caret, a pseudo-element of it, asks
+		   which fallback won. Where that query is missing the bubble does not
+		   flip at all, since a flipped bubble with its caret left behind would
+		   point at nothing. */
+		@supports (container-type: anchored) {
+			.tooltip > [role="tooltip"] {
+				container-type: anchored;
+				position-try-fallbacks: flip-block;
+			}
+			.tooltip:is([data-placement="start"], [data-placement="end"]) > [role="tooltip"] { position-try-fallbacks: flip-inline; }
+			@container anchored(fallback: flip-block) {
+				.tooltip > [role="tooltip"]::after {
+					position-area: block-end;
+					clip-path: polygon(50% 0, 100% 100%, 0 100%);
+				}
+				.tooltip[data-placement="bottom"] > [role="tooltip"]::after {
+					position-area: block-start;
+					clip-path: polygon(0 0, 100% 0, 50% 100%);
+				}
+			}
+			@container anchored(fallback: flip-inline) {
+				.tooltip[data-placement="start"] > [role="tooltip"]::after {
+					position-area: inline-end;
+					clip-path: polygon(100% 0, 100% 100%, 0 50%);
+				}
+				.tooltip[data-placement="end"] > [role="tooltip"]::after {
+					position-area: inline-start;
+					clip-path: polygon(0 0, 100% 50%, 0 100%);
+				}
+			}
+		}
 	}
 }

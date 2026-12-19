@@ -5,7 +5,9 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Tooltip fixture</title>
 	<link rel="stylesheet" href="../../../../src/yeti.css">
-	<style>#stage { inline-size: 100%; } #scroller { max-inline-size: 12rem; overflow: auto; } #edge-row { display: flex; justify-content: flex-end; }</style>
+	<style>#stage { inline-size: 100%; } #scroller { max-inline-size: 12rem; overflow: auto; } #edge-row { display: flex; justify-content: flex-end; }
+		/* Pinned to the corners, so each bubble has no room on its own side. */
+		.corner { position: fixed; display: flex; gap: 0.5rem; } #corner-top { inset-block-start: 0; inset-inline-end: 0; } #corner-bottom { inset-block-end: 0; inset-inline-start: 0; }</style>
 </head>
 <body>
 	<main>
@@ -41,6 +43,26 @@
 					<span role="tooltip" id="clipped-tip">A hint inside a scroller</span>
 				</span>
 			</div>
+		</div>
+		<div class="corner" id="corner-top">
+			<span class="tooltip">
+				<button class="button" type="button" id="cramped-top-trigger" aria-label="Share" aria-describedby="cramped-top-tip" data-emphasis="medium">H</button>
+				<span role="tooltip" id="cramped-top-tip">Shares the page</span>
+			</span>
+			<span class="tooltip" data-placement="end">
+				<button class="button" type="button" id="cramped-end-trigger" aria-label="Close" aria-describedby="cramped-end-tip" data-emphasis="medium">X</button>
+				<span role="tooltip" id="cramped-end-tip">Closes the panel</span>
+			</span>
+		</div>
+		<div class="corner" id="corner-bottom">
+			<span class="tooltip" data-placement="start">
+				<button class="button" type="button" id="cramped-start-trigger" aria-label="Back" aria-describedby="cramped-start-tip" data-emphasis="medium">B</button>
+				<span role="tooltip" id="cramped-start-tip">Goes back a step</span>
+			</span>
+			<span class="tooltip" data-placement="bottom">
+				<button class="button" type="button" id="cramped-bottom-trigger" aria-label="Next" aria-describedby="cramped-bottom-tip" data-emphasis="medium">N</button>
+				<span role="tooltip" id="cramped-bottom-tip">Goes on a step</span>
+			</span>
 		</div>
 	</main>
 </body>
