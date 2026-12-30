@@ -76,6 +76,17 @@ test.describe('starter page', () => {
 		});
 	}
 
+	// The starter loads no module, so this is the line in its head alone: a
+	// choice a scheme button stored on an earlier visit is on the root before
+	// anything paints.
+	test('a stored scheme is applied by the line in the head', async ({ page }) => {
+		await page.emulateMedia({ colorScheme: 'light' });
+		await page.addInitScript(() => localStorage.setItem('yeti-scheme', 'dark'));
+		await open(page, 1280);
+		await expect(page.locator('html')).toHaveAttribute('data-scheme', 'dark');
+		await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark');
+	});
+
 	for (const scheme of ['light', 'dark']) {
 		test(`has no accessibility violations in ${scheme}`, async ({ page }) => {
 			await page.emulateMedia({ colorScheme: scheme });

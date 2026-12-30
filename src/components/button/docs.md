@@ -39,7 +39,7 @@ A link that is a button, `<a class="button">`, is drawn as a button and never un
 
 ## Buttons that copy and share
 
-`data-action` makes a button do one thing that the browser keeps for script. It takes `copy` or `share`. Both need the optional module `button.js`. A third value, `notify`, raises a notice; it belongs to `notify.js`, and the [notices](notices.md) page covers it. Without the module such a button does nothing at all, so on a page that does not load it, leave the button out, or add it with the script that loads the module.
+`data-action` makes a button do one thing that the browser keeps for script. It takes `copy` or `share`. Both need the optional module `button.js`. A third value, `notify`, raises a notice; it belongs to `notify.js`, and the [notices](notices.md) page covers it. A fourth, `scheme`, switches the page between light and dark; it has its own module and [its own section](#switch-light-and-dark-mode) below. Without the module such a button does nothing at all, so on a page that does not load it, leave the button out, or add it with the script that loads the module.
 
 ```html
 <pre id="install"><code>npm install @foundation/yeti</code></pre>
@@ -76,6 +76,109 @@ The module dispatches `yeti:copy` on the button each time it puts text on the cl
 
 An action the module does not know is left alone, so a `data-action` that belongs to another script on the page does no harm.
 
+## Switch light and dark mode
+
+`data-action="scheme"` makes a button that lets the visitor choose between light and dark.
+
+```html demo sm
+<div class="cluster">
+	<button class="button" type="button" data-action="scheme" data-emphasis="low" aria-pressed="false" aria-label="Dark mode" title="Switch between light and dark"></button>
+	<button class="button" type="button" data-action="scheme" title="Switch between light and dark">
+		<span data-scheme="light">Light mode</span>
+		<span data-scheme="dark">Dark mode</span>
+	</button>
+</div>
+```
+
+It needs the optional module `scheme.js`, and without it the button does nothing.
+
+```html
+<button class="button" type="button" data-action="scheme" data-emphasis="low" aria-pressed="false" aria-label="Dark mode" title="Switch between light and dark"></button>
+
+<script type="module" src="…/js/scheme.js"></script>
+```
+
+A page starts by following the visitor's system setting, as every Yeti page does. A click takes the other scheme: dark on a light page, light on a dark one. The module puts the choice on the root element as `data-scheme="dark"` or `data-scheme="light"`, and every color follows.
+
+There is no third state to pick. When a click lands on the scheme the visitor's system shows anyway, the choice is taken away and the page follows the system again. A visitor who tries dark and clicks back has changed nothing.
+
+The choice is kept in the browser's `localStorage` under `yeti-scheme`, so it holds on the next page and on the next visit, and other open tabs of the site change with it. Where the browser blocks storage the button still works, and the choice lasts for that page.
+
+The choice is for the screen. A printed page is what it would be with no choice made, which a browser prints light.
+
+Load the module once. `yeti.js` already holds it, so a page that loads `yeti.js` does not load `scheme.js` as well.
+
+### The icon
+
+Yeti draws the button's icon: a sun on a light page and a moon on a dark one. The markup carries no `svg`. A button with no words is the usual one:
+
+```html
+<button class="button" type="button" data-action="scheme" data-emphasis="low" aria-pressed="false" aria-label="Dark mode" title="Switch between light and dark"></button>
+```
+
+The stylesheet picks the icon, not the script, so it is right from the first paint. It follows the page: the visitor's choice when they have made one, and their system otherwise. A button in a bar that is forced dark on a light page still shows the sun, because it reports the page and not the bar.
+
+The icon is the sign of the state, so the button is not filled while the page is dark as other pressed buttons are.
+
+To use your own pair, set the two tokens. Each is an image used as a mask over the button's text color, so only the shape of the drawing counts and its own colors do not:
+
+```css
+:root {
+	--yeti-scheme-icon-light: url("sun.svg");
+	--yeti-scheme-icon-dark: url("moon.svg");
+}
+```
+
+A button that carries its own `svg` keeps that one and gets none from Yeti. It is then an ordinary icon that does not change, so the button is filled while the page is dark.
+
+### The words
+
+Words on the button can follow the page as the icon does. Write them twice, one child marked `data-scheme="light"` and one marked `data-scheme="dark"`:
+
+```html
+<button class="button" type="button" data-action="scheme" title="Switch between light and dark">
+	<span data-scheme="light">Light mode</span>
+	<span data-scheme="dark">Dark mode</span>
+</button>
+```
+
+The stylesheet shows the one that matches the page and hides the other, so the words are right from the first paint too. They are yours, in any language and at any length: "Light" and "Dark" work as well. The icon is drawn before them.
+
+Words written straight into the button, with no such pair, stay as they are on both schemes.
+
+### The name
+
+A screen reader needs a name for the button, and something that says which scheme is on.
+
+- **A button with no words** takes its name from `aria-label`. Name it for the dark scheme, "Dark mode", and leave the name alone. The module keeps the button's `aria-pressed`: `true` while the page shows dark, whether the visitor chose dark or their system did. A screen reader says "Dark mode, pressed" or "Dark mode, not pressed".
+- **A button with the two words** is named by the word that shows, because the hidden one is hidden from a screen reader as well. That name already says the state, so this button carries no `aria-pressed`, and the module takes one off if it finds it.
+
+A `title` says what a click does. A pointer held over the button shows it, which helps most on a button that is only an icon, and a screen reader reads it after the name. It does not stand in for the name: an icon-only button still needs its `aria-label`.
+
+### Before the first paint
+
+A module runs after the page is parsed, and the browser may paint before that. A visitor who chose dark on a light system would then see a light page for a moment on every load. One line in the `<head>` puts the stored choice on the root before anything is painted:
+
+```html
+<script>try{const s=localStorage.getItem('yeti-scheme');if(s)document.documentElement.dataset.scheme=s}catch{}</script>
+```
+
+Copy it as it is: an ordinary script, not a module and not deferred, because either of those would run too late. The line is optional. A page without it works the same, with that moment on each load. A site whose content security policy forbids inline scripts allows this one by its hash, or leaves it out. The [starter page](guides/install.md#start-a-page) has the line already.
+
+### A site with one scheme
+
+A site pinned to one scheme, with `html { color-scheme: light; }` in its theme or its own CSS, stays pinned. That rule outranks the visitor's choice, so the button would change nothing. Leave the button off such a site.
+
+### The event
+
+The module dispatches `yeti:scheme` each time the scheme the page shows changes: after a click, when another tab of the site changes the choice, when the visitor's system changes while the page follows it, and when the module applies a stored choice as it loads on a page without the line in its head. It is dispatched on the root element, `<html>`, and not on the button, because a change that comes from another tab has no button. Its detail is `{ scheme, auto }`: `scheme` is `light` or `dark`, and `auto` is `true` while the page follows the system. It bubbles, so a listener on `document` hears it. Use it for what CSS cannot follow, such as a chart drawn on a canvas.
+
+The event reports a change, so a script that draws on load reads the scheme for itself first. The visitor's choice is on the root when they have made one, and their system decides otherwise:
+
+```js
+const scheme = document.documentElement.dataset.scheme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+```
+
 ## Accessibility
 
-A `button` is a button and an `a` is a link; the class changes the look, not the role, so use the element that matches what happens. An icon-only button needs an `aria-label`. A toggle is either a `label.button` wrapping a native radio or checkbox, whose own checked state is what a screen reader announces, or a button carrying `aria-pressed`, and the pressed look follows either. A button that is waiting on a request carries `aria-busy="true"` and `aria-disabled="true"` together: it dims, shows a progress cursor, and your handler ignores presses until the request returns. The focus ring is the page's ring and is never removed. A copy or share button needs `aria-live="polite"`, so a screen reader says the new label when it shows. Give it a `data-done` label too: without one, nothing tells any reader that something was copied. An icon-only copy or share button still needs an `aria-label`. Text over every fill meets AA in both color schemes; the test suite checks each variant.
+A `button` is a button and an `a` is a link; the class changes the look, not the role, so use the element that matches what happens. An icon-only button needs an `aria-label`. A toggle is either a `label.button` wrapping a native radio or checkbox, whose own checked state is what a screen reader announces, or a button carrying `aria-pressed`, and the pressed look follows either. A button that is waiting on a request carries `aria-busy="true"` and `aria-disabled="true"` together: it dims, shows a progress cursor, and your handler ignores presses until the request returns. The focus ring is the page's ring and is never removed. A scheme button with no words is a toggle whose `aria-pressed` the module keeps, so give it an `aria-label` that does not change with the state; one whose words follow the page is named by the word that shows and carries no `aria-pressed`. A copy or share button needs `aria-live="polite"`, so a screen reader says the new label when it shows. Give it a `data-done` label too: without one, nothing tells any reader that something was copied. An icon-only copy or share button still needs an `aria-label`. Text over every fill meets AA in both color schemes; the test suite checks each variant.

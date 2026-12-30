@@ -12,6 +12,9 @@
 	<link rel="stylesheet" href="../yeti.css">
 	<!-- Your theme: the essential settings, all commented out until you edit them. -->
 	<link rel="stylesheet" href="theme.css">
+	<!-- A visitor's own choice of light or dark, applied before the page paints so it never shows the other for a moment.
+	     It does nothing until a scheme button, below, has been used. -->
+	<script>try{const s=localStorage.getItem('yeti-scheme');if(s)document.documentElement.dataset.scheme=s}catch{}</script>
 	<!-- Optional modules. The page works with none of them; the nav needs none. -->
 	<!-- A table of contents that follows the reader: -->
 	<!-- <script type="module" src="../js/toc.js"></script> -->
@@ -21,6 +24,8 @@
 	<!-- <script type="module" src="../js/tabs.js"></script> -->
 	<!-- A form's validation messages: -->
 	<!-- <script type="module" src="../js/validate.js"></script> -->
+	<!-- A button that switches between light and dark: -->
+	<!-- <script type="module" src="../js/scheme.js"></script> -->
 	<!-- Or every module in one file: -->
 	<!-- <script type="module" src="../yeti.js"></script> -->
 </head>
@@ -37,7 +42,11 @@
 			<li><a href="#about">About</a></li>
 			<li><a href="#contact">Contact</a></li>
 		</ul>
-		<div data-actions><a class="button" href="#contact" data-size="sm">Get in touch</a></div>
+		<div data-actions>
+			<!-- A button that switches between light and dark. Yeti draws its icon: a sun on a light page, a moon on a dark one. It needs scheme.js, in the head, or yeti.js, which holds it. -->
+			<!-- <button class="button" type="button" data-action="scheme" data-emphasis="low" aria-pressed="false" aria-label="Dark mode" title="Switch between light and dark"></button> -->
+			<a class="button" href="#contact" data-size="sm">Get in touch</a>
+		</div>
 	</nav>
 
 	<main id="content" class="stack" data-gap="3xl">

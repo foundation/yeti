@@ -41,6 +41,45 @@
 		flex: none;
 	}
 
+	/* The scheme button draws its own icon, a sun on a light page and a moon
+	   on a dark one, so its markup carries none. The drawing is a mask over
+	   the text color, sized as an svg icon is. Which drawing comes from the
+	   root's --_yeti-scheme-light, which tokens/color.css sets from the
+	   visitor's own choice or, with none made, from their system: on a
+	   light page it holds nothing and the first var() below is the light
+	   drawing; on a dark page it has no value, that var() fails, and the
+	   mask falls back to the dark drawing. It is not picked with
+	   light-dark(), which would answer for the element: a button in a bar
+	   forced dark on a light page still says the page is light. No script
+	   is asked, so the icon is right on the first paint. A button that
+	   brings its own svg keeps that one and gets no second icon. */
+	.button[data-action="scheme"]:not(:has(> svg))::before {
+		content: "";
+		inline-size: 1em;
+		block-size: 1em;
+		flex: none;
+		background-color: currentColor;
+		--_yeti-scheme-icon: var(--_yeti-scheme-light) var(--yeti-scheme-icon-light);
+		mask: var(--_yeti-scheme-icon, var(--yeti-scheme-icon-dark)) center / contain no-repeat;
+	}
+
+	/* Its words can follow the page as well. The button then holds them
+	   twice, a child marked data-scheme="light" and one marked "dark", and
+	   the same switch shows the one that matches: on a light page the first
+	   var() below is "inline" for the light word and "none" for the dark
+	   one, and on a dark page each fails and falls back to the other. The
+	   hidden word is out of the accessibility tree too, so the button's
+	   name is the word that shows. */
+	.button[data-action="scheme"] > [data-scheme="light"] {
+		--_yeti-scheme-word: var(--_yeti-scheme-light) inline;
+		display: var(--_yeti-scheme-word, none);
+	}
+
+	.button[data-action="scheme"] > [data-scheme="dark"] {
+		--_yeti-scheme-word: var(--_yeti-scheme-light) none;
+		display: var(--_yeti-scheme-word, inline);
+	}
+
 	/* High emphasis (the default): a solid fill that steps up on hover. */
 	.button:is(:hover, :active) {
 		background-color: var(--_yeti-variant-strong);
@@ -75,7 +114,7 @@
 
 	/* A pressed medium or low toggle keeps its pressed fill on hover, instead
 	   of stepping down to the emphasis hover rules above. */
-	.button:is([data-emphasis="medium"], [data-emphasis="low"]):is([aria-pressed="true"], :has(> input:checked)):is(:hover, :active) {
+	.button:is([data-emphasis="medium"], [data-emphasis="low"]):is([aria-pressed="true"]:not([data-action="scheme"]:not(:has(> svg))), :has(> input:checked)):is(:hover, :active) {
 		background-color: var(--_yeti-variant-strong);
 		border-color: var(--_yeti-variant-strong);
 		color: var(--_yeti-on-variant);
@@ -83,8 +122,10 @@
 
 	/* Pressed toggles, busy, and disabled, from the attributes that mean them.
 	   A label.button wrapping a radio or checkbox is a toggle too, pressed
-	   while its input is checked and disabled while its input is. */
-	.button:is([aria-pressed="true"], :has(> input:checked)) {
+	   while its input is checked and disabled while its input is. A scheme
+	   button that draws its own icon is left out here and wherever else the
+	   pressed fill is drawn: the icon is the sign of its state. */
+	.button:is([aria-pressed="true"]:not([data-action="scheme"]:not(:has(> svg))), :has(> input:checked)) {
 		background-color: var(--_yeti-variant-strong);
 		border-color: var(--_yeti-variant-strong);
 		color: var(--_yeti-on-variant);
@@ -148,14 +189,23 @@
 	   highlight's text color; every color it keeps is a system color, its
 	   focus ring's included. */
 	@media (forced-colors: active) {
+		/* Forced colors paint a background with the page's own, which would
+		   leave the masked icon the color of what is behind it. */
+		.button[data-action="scheme"]:not(:has(> svg))::before {
+			forced-color-adjust: none;
+			background-color: ButtonText;
+		}
+		.button[data-action="scheme"]:not(:has(> svg)):is(:disabled, [aria-disabled="true"])::before {
+			background-color: GrayText;
+		}
 		.button:is(:disabled, [aria-disabled="true"], :has(> input:disabled)),
 		.button:is(:disabled, [aria-disabled="true"], :has(> input:disabled)):is(:hover, :active),
 		.button[data-emphasis]:is(:disabled, [aria-disabled="true"], :has(> input:disabled)):is(:hover, :active) {
 			border-color: GrayText;
 			color: GrayText;
 		}
-		.button:is([aria-pressed="true"], :has(> input:checked)),
-		.button[data-emphasis]:is([aria-pressed="true"], :has(> input:checked)):is(:hover, :active) {
+		.button:is([aria-pressed="true"]:not([data-action="scheme"]:not(:has(> svg))), :has(> input:checked)),
+		.button[data-emphasis]:is([aria-pressed="true"]:not([data-action="scheme"]:not(:has(> svg))), :has(> input:checked)):is(:hover, :active) {
 			forced-color-adjust: none;
 			background-color: Highlight;
 			border-color: Highlight;

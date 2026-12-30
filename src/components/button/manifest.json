@@ -9,17 +9,20 @@
     { "name": "data-variant", "type": "enum", "vocabulary": "variant", "default": "primary", "description": "Which hue's ladder the button uses." },
     { "name": "data-emphasis", "type": "enum", "vocabulary": "emphasis", "default": "high", "description": "How loud: high is a solid fill, medium an outline, low text alone." },
     { "name": "data-size", "type": "enum", "vocabulary": "size-control", "default": "md", "description": "Scales the text and the padding together." },
-    { "name": "data-action", "type": "enum", "values": ["copy", "notify", "share"], "description": "Read by a module: what a click does. copy puts the text of the element data-target names on the clipboard. share opens the browser's share sheet for the page, or for the link data-target names, and copies the link where the browser has no share sheet. Both are button.js. notify is notify.js, from the notices component: it puts a copy of the template data-target names in the page's notices region." },
+    { "name": "data-action", "type": "enum", "values": ["copy", "notify", "scheme", "share"], "description": "Read by a module: what a click does. copy puts the text of the element data-target names on the clipboard. share opens the browser's share sheet for the page, or for the link data-target names, and copies the link where the browser has no share sheet. Both are button.js. scheme flips the page between light and dark, remembers the visitor's choice, and goes back to following their system when the choice is what the system shows; it is scheme.js. notify is notify.js, from the notices component: it puts a copy of the template data-target names in the page's notices region." },
     { "name": "data-target", "type": "string", "description": "Read by the module: the id of the element the action works on. For copy, the element whose text is copied, or whose value when it is a form field. For share, a link to share in place of the page. For notify, the id of a `template`." },
     { "name": "data-done", "type": "string", "description": "Read by the module: the label the button shows for two seconds once something is on the clipboard, in your own words." }
   ],
   "classes": [],
   "children": [
-    { "selector": "> svg", "min": 0, "max": 1, "description": "An optional icon, sized to the text." },
+    { "selector": "> svg", "min": 0, "max": 1, "description": "An optional icon, sized to the text. A scheme button with no svg draws its own, a sun or a moon." },
+    { "selector": "> [data-scheme]", "min": 0, "max": 2, "description": "On a scheme button, its words for one scheme: one child with data-scheme=\"light\" and one with data-scheme=\"dark\". The one that matches the page shows and the other is hidden, from a screen reader too." },
     { "selector": "> input", "min": 0, "max": 1, "description": "On a label.button, the radio or checkbox that makes it a toggle: hidden from sight, still focusable, pressed while checked." }
   ],
   "tokens": [
     { "name": "--yeti-button-radius", "public": true, "description": "Corner radius." },
+    { "name": "--yeti-scheme-icon-light", "public": true, "description": "What the scheme button draws on a light page: an image used as a mask." },
+    { "name": "--yeti-scheme-icon-dark", "public": true, "description": "What the scheme button draws on a dark page: an image used as a mask." },
     { "name": "--yeti-button-weight", "public": true, "description": "Text weight." },
     { "name": "--yeti-button-padding", "public": true, "description": "Inline padding as a multiple of the size's space step." },
     { "name": "--yeti-button-padding-block", "public": true, "description": "Block padding as a multiple of the size's space step." },
@@ -40,6 +43,8 @@
     { "name": "--yeti-space-sm", "public": true, "description": "The space step when data-size is absent." },
     { "name": "--yeti-opacity-muted", "public": true, "description": "Opacity when disabled or busy." },
     { "name": "--yeti-color-focus", "public": true, "description": "The focus ring a label.button toggle draws for its hidden input." },
+    { "name": "--_yeti-scheme-icon", "public": false },
+    { "name": "--_yeti-scheme-word", "public": false },
     { "name": "--_yeti-variant", "public": false },
     { "name": "--_yeti-variant-subtle", "public": false },
     { "name": "--_yeti-variant-strong", "public": false },
@@ -50,8 +55,8 @@
     { "name": "--_yeti-size-space", "public": false },
     { "name": "--_yeti-variant-soft", "public": false }
   ],
-  "a11y": { "requiredAttributes": [], "keyboard": [ { "key": "Enter / Space", "action": "Activates a button element; Enter follows a link." }, { "key": "Space / Arrow keys", "action": "On a label.button toggle, Space checks its input; the arrow keys move the choice within a radio group." } ], "notes": "Put the class on a button, an a, a submit input, or a label wrapping a radio or checkbox, nothing else. Use button for actions and a for navigation. An icon-only button needs an aria-label. A toggle is a label wrapping a native radio or checkbox, which needs no script, or a button with aria-pressed, which needs your script to move it; a button that is waiting sets aria-busy=\"true\" together with aria-disabled=\"true\", and your handler ignores presses while it waits. A copy or share button carries aria-live=\"polite\" and a data-done label: the label read aloud is the only sign a screen reader gets that something was copied." },
-  "js": [ { "module": "button.js", "optional": true, "events": [ { "name": "yeti:copy", "description": "Dispatched on the button once the browser has put text on the clipboard: after a copy, and after a share in a browser with no share sheet." }, { "name": "yeti:share", "description": "Dispatched on the button once the browser's share sheet reports that the visitor shared." } ] } ],
+  "a11y": { "requiredAttributes": [], "keyboard": [ { "key": "Enter / Space", "action": "Activates a button element; Enter follows a link." }, { "key": "Space / Arrow keys", "action": "On a label.button toggle, Space checks its input; the arrow keys move the choice within a radio group." } ], "notes": "Put the class on a button, an a, a submit input, or a label wrapping a radio or checkbox, nothing else. Use button for actions and a for navigation. An icon-only button needs an aria-label. A toggle is a label wrapping a native radio or checkbox, which needs no script, or a button with aria-pressed, which needs your script to move it; a button that is waiting sets aria-busy=\"true\" together with aria-disabled=\"true\", and your handler ignores presses while it waits. A copy or share button carries aria-live=\"polite\" and a data-done label: the label read aloud is the only sign a screen reader gets that something was copied. A scheme button with no words is a toggle whose aria-pressed the module keeps: true while the page shows dark, so name it for the dark scheme with aria-label=\"Dark mode\" and do not change the name with the state; the icon Yeti draws is not read out. A scheme button that holds its words twice, a child with data-scheme=\"light\" and one with data-scheme=\"dark\", is named by the word that shows; it carries no aria-pressed, and the module removes one. A title that says what a click does is read after the name and is no substitute for it." },
+  "js": [ { "module": "button.js", "optional": true, "events": [ { "name": "yeti:copy", "description": "Dispatched on the button once the browser has put text on the clipboard: after a copy, and after a share in a browser with no share sheet." }, { "name": "yeti:share", "description": "Dispatched on the button once the browser's share sheet reports that the visitor shared." } ] }, { "module": "scheme.js", "optional": true, "events": [ { "name": "yeti:scheme", "detail": "{ scheme, auto }", "description": "Dispatched on the root element, not on the button, whenever the scheme the page shows changes: after a click, when another tab of the site changes the choice, when the visitor's system changes while the page follows it, and when the module applies a stored choice as it loads. scheme is the scheme now showing, light or dark; auto is true while the page follows the system." } ] } ],
   "support": { "unguarded": ["inline flexbox", "logical properties"], "guarded": [] },
   "since": "7.0.0",
   "example": "example.html",

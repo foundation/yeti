@@ -35,6 +35,8 @@ The page is the skeleton most sites share: a skip link, a sticky nav that folds 
 
 It links `../yeti.css`, so it opens straight from the package; moved anywhere else, point the link at the CDN copy its comment gives. Edit the values in `theme.css` before you write any CSS of your own: the hues, the scale, the fonts and the corners are most of what makes a site look like itself, and the [theming guide](theming.md) explains each.
 
+Its head carries one short script, which applies a visitor's stored choice of light or dark before the page paints. It does nothing until the page has a [scheme button](../button.md#switch-light-and-dark-mode), which the nav holds commented out. The module it needs is commented out with the others in the head.
+
 ## Getting the files
 
 Yeti is in alpha, and each alpha is published under the `next` tag, so ask for that tag to get the newest one. There are three ways to have it. The examples on the rest of this page use the npm paths.
@@ -45,7 +47,7 @@ With npm:
 npm install @foundation/yeti@next
 ```
 
-The package ships `dist/`: the bundled `yeti.css` and its minified twin `yeti.min.css`, the same source tree unbundled under `css/`, the thirteen modules under `js/` and all but one of them in one `yeti.js` with `yeti.min.js` beside it, the two example themes under `themes/`, the starter page and theme under `starter/`, and the machine-readable files described further down.
+The package ships `dist/`: the bundled `yeti.css` and its minified twin `yeti.min.css`, the same source tree unbundled under `css/`, the fourteen modules under `js/` and all but one of them in one `yeti.js` with `yeti.min.js` beside it, the two example themes under `themes/`, the starter page and theme under `starter/`, and the machine-readable files described further down.
 
 `yeti.css` and `yeti.js` hold every part but one: the [demo](../demo.md) frame, which only a documentation page needs. A page that uses it loads `css/components/demo/demo.css` and `js/demo.js` after them.
 
@@ -196,7 +198,7 @@ A module finds its own elements and is safe on a page that has none of them. Lea
 
 ## Events
 
-A module says what it did. Each dispatches one `CustomEvent` on the component's own element, bubbling and composed, so a single listener on `document` hears every instance on the page:
+A module says what it did. Each dispatches one `CustomEvent` on the component's own element, bubbling and composed, so a single listener on `document` hears every instance on the page. The scheme button's event is the one exception: it is dispatched on the root element, because the scheme is the page's and a change can come from another tab:
 
 <div class="scroller" role="region" aria-label="The events each module dispatches" tabindex="0" markdown="1">
 
@@ -209,6 +211,7 @@ A module says what it did. Each dispatches one `CustomEvent` on the component's 
 | `yeti:slide` | the `.carousel` | `{ index, slide }` |
 | `yeti:invalid` | the `form`, when a submit is refused | `{ controls }` |
 | `yeti:current` | the `.toc`, when the mark moves | `{ link, heading }` |
+| `yeti:scheme` | the root element, when the scheme the page shows changes | `{ scheme, auto }` |
 
 </div>
 
