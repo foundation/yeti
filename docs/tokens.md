@@ -393,6 +393,8 @@ Public tokens are the theming API: set them in your own stylesheet and everythin
 | `--yeti-button-weight` | `var(--yeti-weight-strong)` | Weight of button text. |
 | `--yeti-button-padding` | `2` | Inline padding as a multiple of the size's space step. |
 | `--yeti-button-padding-block` | `0.25` | Block padding as a multiple of the size's space step. The control height still sets the minimum, so this shows on a wrapped label, and a theme raises it for roomier buttons. |
+| `--yeti-scheme-icon-light` | `a sun` | What the scheme button draws on a light page. An image used as a mask over the button's text color, so only its shape counts; a theme may supply its own. |
+| `--yeti-scheme-icon-dark` | `a moon` | What the scheme button draws on a dark page. An image used as a mask over the button's text color, so only its shape counts; a theme may supply its own. |
 
 </div>
 
@@ -721,4 +723,4 @@ Public tokens are the theming API: set them in your own stylesheet and everythin
 
 </div>
 
-Yeti also defines 105 internal `--_yeti-*` tokens. They derive from the public ones and may change between minor versions; override the public token instead.
+Yeti also defines 106 internal `--_yeti-*` tokens. They derive from the public ones and may change between minor versions; override the public token instead.

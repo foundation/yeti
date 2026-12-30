@@ -113,6 +113,19 @@
 		--yeti-color-focus: var(--yeti-color-primary-line, var(--yeti-color-primary)); /* #006bbb */
 	}
 
+	/* Whether the page is in the light scheme, as a switch the scheme button
+	   reads to pick one of its two signs. It holds nothing on a light page,
+	   and no value at all on a dark one: a var() that reads it then fails,
+	   and falls back to the dark sign. Worked out here, once, and
+	   inherited, so the answer is the page's wherever the button sits, and
+	   so the question of what the visitor's system asks for stays out of
+	   the components, which carry no media queries. The visitor's own
+	   choice, below, answers before their system does. */
+	:root { --_yeti-scheme-light: ; }
+	@media (prefers-color-scheme: dark) {
+		:root { --_yeti-scheme-light: initial; }
+	}
+
 	/* A visitor's own choice, which the scheme button's module (scheme.js)
 	   puts on the root and takes off again. A value neither rule knows
 	   leaves the page following the visitor's system. A page pinned to one
@@ -121,8 +134,8 @@
 	   the page is what it would be with no choice made, which a browser
 	   prints light, so nobody's dark choice becomes pale text on white. */
 	@media not print {
-		:root[data-scheme="light"] { color-scheme: light; }
-		:root[data-scheme="dark"] { color-scheme: dark; }
+		:root[data-scheme="light"] { color-scheme: light; --_yeti-scheme-light: ; }
+		:root[data-scheme="dark"] { color-scheme: dark; --_yeti-scheme-light: initial; }
 	}
 
 	/* A visitor who asks for more contrast gets stronger borders. Literal

@@ -9,6 +9,10 @@
 //
 // aria-pressed says which scheme shows, true while it is dark, on every
 // scheme button on the page, and the button's own CSS draws a pressed button.
+// A button that holds its words twice, one child marked data-scheme="light"
+// and one marked "dark", is the exception: the CSS shows the word that
+// matches the page, so its name already says the state, and aria-pressed
+// beside that name would say "Light mode, not pressed" on a light page.
 //
 // A module runs after the page is parsed, which is after a first paint, so a
 // visitor who chose dark would see a light page for a moment on every load.
@@ -81,7 +85,10 @@ if (!document[WIRED]) {
 
 	const sync = () => {
 		const pressed = String(showing() === 'dark');
-		for (const button of document.querySelectorAll(buttons)) button.setAttribute('aria-pressed', pressed);
+		for (const button of document.querySelectorAll(buttons)) {
+			if (button.querySelector(':scope > [data-scheme]')) button.removeAttribute('aria-pressed');
+			else button.setAttribute('aria-pressed', pressed);
+		}
 	};
 
 	// Dispatched on the root, the element whose scheme changed: a change that

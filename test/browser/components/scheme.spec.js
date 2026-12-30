@@ -1,4 +1,5 @@
 import { test, expect } from 'playwright/test';
+import { withoutModule } from '../lib/layout.js';
 
 // The scheme button: data-action="scheme" flips the page between light and
 // dark, remembers the choice, and goes back to following the system when the
@@ -114,7 +115,7 @@ test('a click in a dark system pins light and remembers it', async ({ page }) =>
 test('a click on a button\'s icon is a click on the button', async ({ page }) => {
 	const errors = await open(page);
 	await pressed(page, 'false');
-	await page.locator('#icon').click();
+	await page.locator('#dot').click();
 	await pinned(page, 'dark');
 	await pressed(page, 'true');
 	expect(errors).toEqual([]);
@@ -316,5 +317,198 @@ test.describe('with the line in the head', () => {
 		await pressed(page, 'true');
 		expect(await reported()).toEqual([]);
 		expect(errors).toEqual([]);
+	});
+});
+
+// Yeti draws the icon: a sun on a light page and a moon on a dark one, as a
+// mask over the button's text color. Each drawing is a token on the root,
+// and which one shows is the stylesheet's doing, from the page's scheme, so
+// it is right on the first paint with no script asked.
+test.describe('the icon', () => {
+	// A mark that only one of the two drawings carries.
+	const SUN = 'circle';
+	const MOON = '11.9309';
+	const before = (page, id, property) => page.locator(id).evaluate((el, name) => getComputedStyle(el, '::before')[name], property);
+	const draws = (page, id, mark) => expect.poll(() => before(page, id, 'maskImage'), `${id} draws ${mark}`).toContain(mark);
+	const background = (page, id) => page.locator(id).evaluate((el) => getComputedStyle(el).backgroundColor);
+
+	for (const [system, mark] of [['light', SUN], ['dark', MOON]]) {
+		test(`follows a ${system} system with no module`, async ({ page }) => {
+			await withoutModule(page, 'scheme');
+			const errors = await visit(page, { system });
+			await draws(page, '#two', mark);
+			expect(errors).toEqual([]);
+		});
+	}
+
+	for (const [system, choice, mark] of [['dark', 'light', SUN], ['light', 'dark', MOON]]) {
+		test(`follows a stored ${choice} choice over a ${system} system, from the line in the head alone`, async ({ page }) => {
+			await withoutModule(page, 'scheme');
+			const errors = await open(page, { system, stored: choice, fixture: WITH_HEAD_LINE });
+			await expect(root(page)).toHaveAttribute('data-scheme', choice);
+			await draws(page, '#two', mark);
+			expect(errors).toEqual([]);
+		});
+	}
+
+	test('follows the system when the root carries a value that is no scheme', async ({ page }) => {
+		await withoutModule(page, 'scheme');
+		const errors = await open(page, { system: 'dark', stored: 'blue', fixture: WITH_HEAD_LINE });
+		await expect(root(page)).toHaveAttribute('data-scheme', 'blue');
+		await draws(page, '#two', MOON);
+		expect(errors).toEqual([]);
+	});
+
+	test('changes with a click and changes back', async ({ page }) => {
+		const errors = await open(page);
+		await pressed(page, 'false');
+		await draws(page, '#two', SUN);
+		await page.locator('#two').click();
+		await pinned(page, 'dark');
+		await draws(page, '#two', MOON);
+		await page.locator('#two').click();
+		await auto(page);
+		await draws(page, '#two', SUN);
+		expect(errors).toEqual([]);
+	});
+
+	test('shows the page\'s scheme, not that of a band forced dark around it', async ({ page }) => {
+		const errors = await open(page);
+		await pressed(page, 'false');
+		await expect(page.locator('#band')).toHaveCSS('color-scheme', 'dark');
+		await draws(page, '#banded', SUN);
+		expect(errors).toEqual([]);
+	});
+
+	test('is a square the size of the text, in the text\'s color', async ({ page }) => {
+		const errors = await open(page);
+		const text = await page.locator('#two').evaluate((el) => ({ size: getComputedStyle(el).fontSize, color: getComputedStyle(el).color }));
+		expect(await before(page, '#two', 'width')).toBe(text.size);
+		expect(await before(page, '#two', 'height')).toBe(text.size);
+		expect(await before(page, '#two', 'backgroundColor')).toBe(text.color);
+		expect(errors).toEqual([]);
+	});
+
+	test('sits beside the words of a button that has them', async ({ page }) => {
+		const errors = await open(page);
+		await draws(page, '#one', SUN);
+		expect(errors).toEqual([]);
+	});
+
+	test('is the sign of the state, so the button is not filled as well', async ({ page }) => {
+		const errors = await open(page, { system: 'dark' });
+		await pressed(page, 'true', ['#one', '#two', '#single']);
+		const plain = await background(page, '#plain');
+		expect(await background(page, '#two')).toBe(plain);
+		expect(await background(page, '#one')).toBe(plain);
+		expect(errors).toEqual([]);
+	});
+
+	test('a button that brings its own svg gets no second icon, and keeps the fill', async ({ page }) => {
+		const errors = await open(page, { system: 'dark' });
+		await pressed(page, 'true', ['#single']);
+		expect(await before(page, '#single', 'content')).toBe('none');
+		expect(await background(page, '#single')).not.toBe(await background(page, '#plain'));
+		expect(errors).toEqual([]);
+	});
+
+	test('a theme\'s own drawing takes the place of Yeti\'s', async ({ page }) => {
+		const errors = await open(page);
+		await page.evaluate(() => document.documentElement.style.setProperty('--yeti-scheme-icon-light',
+			'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\'%3E%3Crect id=\'theirs\' width=\'24\' height=\'24\'/%3E%3C/svg%3E")'));
+		await draws(page, '#two', 'theirs');
+		await draws(page, '#banded', 'theirs');
+		expect(errors).toEqual([]);
+	});
+
+	test('a drawing set on one part of the page reaches only the buttons inside it', async ({ page }) => {
+		const errors = await open(page);
+		await page.evaluate(() => document.querySelector('#band').style.setProperty('--yeti-scheme-icon-light',
+			'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\'%3E%3Crect id=\'banded-own\' width=\'24\' height=\'24\'/%3E%3C/svg%3E")'));
+		await draws(page, '#banded', 'banded-own');
+		await draws(page, '#two', SUN);
+		expect(errors).toEqual([]);
+	});
+
+	// Forced colors paint an element's background with the page's, which
+	// would leave a masked icon the color of what is behind it.
+	test('is drawn in the button\'s text color in forced colors', async ({ page, browserName }) => {
+		test.skip(browserName !== 'chromium', 'forced-colors emulation differs by engine');
+		await page.emulateMedia({ forcedColors: 'active' });
+		const errors = await open(page);
+		const system = (keyword) => page.evaluate((k) => {
+			const probe = document.createElement('span');
+			probe.style.cssText = `forced-color-adjust: none; color: ${k}`;
+			document.body.append(probe);
+			const color = getComputedStyle(probe).color;
+			probe.remove();
+			return color;
+		}, keyword);
+		expect(await before(page, '#two', 'backgroundColor')).toBe(await system('ButtonText'));
+		expect(await before(page, '#inert', 'backgroundColor')).toBe(await system('GrayText'));
+		expect(errors).toEqual([]);
+	});
+});
+
+// A button may carry its words twice, once for each scheme, and the
+// stylesheet shows the pair's one that matches the page, as it picks the icon.
+test.describe('the words', () => {
+	const shows = async (page, scheme) => {
+		await expect(page.locator(`#${scheme}-word`), `the ${scheme} word`).toBeVisible();
+		await expect(page.locator(`#${scheme === 'light' ? 'dark' : 'light'}-word`), 'the other word').toBeHidden();
+	};
+
+	for (const system of ['light', 'dark']) {
+		test(`follow a ${system} system with no module`, async ({ page }) => {
+			await withoutModule(page, 'scheme');
+			const errors = await visit(page, { system });
+			await shows(page, system);
+			expect(errors).toEqual([]);
+		});
+	}
+
+	for (const [system, choice] of [['dark', 'light'], ['light', 'dark']]) {
+		test(`follow a stored ${choice} choice over a ${system} system, from the line in the head alone`, async ({ page }) => {
+			await withoutModule(page, 'scheme');
+			const errors = await open(page, { system, stored: choice, fixture: WITH_HEAD_LINE });
+			await shows(page, choice);
+			expect(errors).toEqual([]);
+		});
+	}
+
+	test('change with a click and change back', async ({ page }) => {
+		await visit(page);
+		await shows(page, 'light');
+		await page.locator('#words').click();
+		await shows(page, 'dark');
+		await page.locator('#words').click();
+		await shows(page, 'light');
+	});
+
+	test('name the button for the scheme that shows', async ({ page }) => {
+		await visit(page);
+		await expect(page.locator('#words')).toHaveAccessibleName('Light mode');
+		await page.locator('#words').click();
+		await expect(page.locator('#words')).toHaveAccessibleName('Dark mode');
+	});
+
+	// The name already says which scheme shows. A pressed state beside it
+	// would say "Light mode, not pressed" on a light page.
+	test('say the state, so the module takes aria-pressed off such a button', async ({ page }) => {
+		await visit(page, { system: 'dark' });
+		await pressed(page, 'true');
+		await expect(page.locator('#words')).not.toHaveAttribute('aria-pressed');
+		await page.locator('#two').click();
+		await pressed(page, 'false');
+		await expect(page.locator('#words')).not.toHaveAttribute('aria-pressed');
+	});
+
+	test('sit beside the icon, which is still drawn', async ({ page }) => {
+		await visit(page);
+		const mask = await page.locator('#words').evaluate((el) => getComputedStyle(el, '::before').maskImage);
+		expect(mask).toContain('circle');
+		const [icon, word] = await page.locator('#words').evaluate((el) => [parseFloat(getComputedStyle(el, '::before').width), el.querySelector('#light-word').getBoundingClientRect().width]);
+		expect(icon).toBeGreaterThan(0);
+		expect(word).toBeGreaterThan(0);
 	});
 });

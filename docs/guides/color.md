@@ -478,7 +478,7 @@ Yeti declares `color-scheme: light dark` on the root, so the page follows the re
 
 A page pinned to one scheme sets `color-scheme` on the root, and every color in Yeti follows because each is a `light-dark()` pair; `dark` pins it the other way.
 
-To let the reader choose instead, give them a [scheme button](../button.md#a-button-that-switches-light-and-dark): one button that flips the page between light and dark and remembers the choice.
+To let the reader choose instead, give them a [scheme button](../button.md#switch-light-and-dark-mode): one button that flips the page between light and dark and remembers the choice.
 
 Forcing a scheme on any other element flips the links, buttons and components below it, but the text color arrives inherited and already resolved, and nothing paints the element itself. `data-paint` does both, on any element: `base` paints the page's own surface and sets the page text, so a band that is always dark needs only the scheme:
 

@@ -5,6 +5,12 @@
 		--yeti-leaders-line: 2px dotted var(--yeti-color-text-muted);
 		--yeti-divider-line: var(--yeti-border-width) solid var(--yeti-color-border);
 		--yeti-button-radius: var(--yeti-radius-md);
+		/* The scheme button's two signs: what it draws on a light page and
+		   on a dark one. Each is used as a mask over the button's text
+		   color, so only the drawing's shape counts and its own colors do
+		   not. A theme with its own pair sets them here. */
+		--yeti-scheme-icon-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='5'/%3E%3Cpath d='M12 1v2M19.778 4.222l-1.414 1.414M23 12h-2M19.778 19.778l-1.414-1.414M12 23v-2M4.222 19.778l1.414-1.414M1 12h2M4.222 4.222l1.414 1.414'/%3E%3C/svg%3E");
+		--yeti-scheme-icon-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11.9309C3 16.9396 7.0596 21 12.0674 21C15.4803 21 18.4528 19.1141 20 16.3273C19.4852 16.4181 18.9554 16.4655 18.4145 16.4655C13.4068 16.4655 9.34716 12.4051 9.34716 7.39637C9.34716 5.80122 9.75892 4.30225 10.4819 3C6.23006 3.74996 3 7.46316 3 11.9309Z'/%3E%3Cpath fill='black' stroke='none' d='M18.85 6.15L17.5 3L16.15 6.15L13 7.5L16.15 8.85L17.5 12L18.85 8.85L22 7.5L18.85 6.15Z'/%3E%3C/svg%3E");
 		--yeti-button-weight: var(--yeti-weight-strong);
 		--yeti-button-padding: 2;
 		/* Block padding as a multiple of the size's space step, like the inline

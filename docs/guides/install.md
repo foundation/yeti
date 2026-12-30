@@ -36,7 +36,7 @@ The page is the skeleton most sites share: a skip link, a sticky nav that folds 
 
 It links `../yeti.css`, so it opens straight from the package; moved anywhere else, point the link at the CDN copy its comment gives. Edit the values in `theme.css` before you write any CSS of your own: the hues, the scale, the fonts and the corners are most of what makes a site look like itself, and the [theming guide](theming.md) explains each.
 
-Its head carries one short script, which applies a visitor's stored choice of light or dark before the page paints. It does nothing until the page has a [scheme button](../button.md#a-button-that-switches-light-and-dark), which the nav holds commented out. The module it needs is commented out with the others in the head.
+Its head carries one short script, which applies a visitor's stored choice of light or dark before the page paints. It does nothing until the page has a [scheme button](../button.md#switch-light-and-dark-mode), which the nav holds commented out. The module it needs is commented out with the others in the head.
 
 ## Getting the files
 
