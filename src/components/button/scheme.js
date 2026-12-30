@@ -37,99 +37,114 @@ function flipScheme(showing, system) {
 	return { scheme, auto: scheme === system };
 }
 
-const KEY = 'yeti-scheme';
-const buttons = 'button[data-action="scheme"]';
-const root = document.documentElement;
-const dark = matchMedia('(prefers-color-scheme: dark)');
+// A page that loads yeti.js and this file as well has the module twice, at
+// two addresses, and each copy would add its own listeners: one click would
+// flip the page and flip it straight back, which looks like a button that
+// does nothing. The mark is on the document, under a name both copies know,
+// so the first one wires the page and the second finds it done.
+const WIRED = Symbol.for('yeti.scheme');
+if (!document[WIRED]) {
+	document[WIRED] = true;
 
-// A browser that blocks storage throws on every call, a read included. Such
-// a visitor still gets a button that works: the choice lasts for the page
-// and is not remembered.
-const read = () => {
-	try {
-		return localStorage.getItem(KEY);
-	} catch {
-		return null;
+	const KEY = 'yeti-scheme';
+	const buttons = 'button[data-action="scheme"]';
+	const root = document.documentElement;
+	const dark = matchMedia('(prefers-color-scheme: dark)');
+
+	// A browser that blocks storage throws on every call, a read included. Such
+	// a visitor still gets a button that works: the choice lasts for the page
+	// and is not remembered.
+	const read = () => {
+		try {
+			return localStorage.getItem(KEY);
+		} catch {
+			return null;
+		}
+	};
+	const write = (scheme) => {
+		try {
+			if (scheme) localStorage.setItem(KEY, scheme);
+			else localStorage.removeItem(KEY);
+		} catch {}
+	};
+
+	const system = () => (dark.matches ? 'dark' : 'light');
+	// The choice in force is the one on the root, not the one in storage, so a
+	// page whose storage is blocked still knows what it shows.
+	const override = () => validScheme(root.dataset.scheme);
+	const showing = () => showingScheme(override(), system());
+
+	const pin = (scheme) => {
+		if (scheme) root.dataset.scheme = scheme;
+		else root.removeAttribute('data-scheme');
+	};
+
+	const sync = () => {
+		const pressed = String(showing() === 'dark');
+		for (const button of document.querySelectorAll(buttons)) button.setAttribute('aria-pressed', pressed);
+	};
+
+	// Dispatched on the root, the element whose scheme changed: a change that
+	// comes from another tab or from the system has no button to speak for it.
+	const report = () => {
+		root.dispatchEvent(new CustomEvent('yeti:scheme', { bubbles: true, composed: true, detail: { scheme: showing(), auto: override() === null } }));
+	};
+
+	// A choice from an earlier visit, at once: the root is there before the body
+	// is, and a page without the line in its head has waited long enough. A
+	// stored value that is no scheme is removed, with whatever that line made of
+	// it. With nothing stored the root is left alone, so a scheme the server
+	// wrote there stands.
+	const raw = read();
+	const shown = showing();
+	if (validScheme(raw)) {
+		pin(raw);
+	} else if (raw !== null) {
+		write(null);
+		if (!override()) pin(null);
 	}
-};
-const write = (scheme) => {
-	try {
-		if (scheme) localStorage.setItem(KEY, scheme);
-		else localStorage.removeItem(KEY);
-	} catch {}
-};
+	// With the line in the head this changes nothing, and nothing is reported.
+	// Without it the page has just changed scheme, and a script that drew
+	// something for the old one needs to hear.
+	if (showing() !== shown) report();
 
-const system = () => (dark.matches ? 'dark' : 'light');
-// The choice in force is the one on the root, not the one in storage, so a
-// page whose storage is blocked still knows what it shows.
-const override = () => validScheme(root.dataset.scheme);
-const showing = () => showingScheme(override(), system());
+	// A module runs once the document is parsed, so this is usually at once.
+	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sync);
+	else sync();
 
-const pin = (scheme) => {
-	if (scheme) root.dataset.scheme = scheme;
-	else root.removeAttribute('data-scheme');
-};
+	// A button added later says which scheme shows from the moment it arrives.
+	new MutationObserver((records) => {
+		const arrived = records.some((record) => [...record.addedNodes].some((node) => node.nodeType === 1 && (node.matches(buttons) || node.querySelector(buttons))));
+		if (arrived) sync();
+	}).observe(root, { childList: true, subtree: true });
 
-const sync = () => {
-	const pressed = String(showing() === 'dark');
-	for (const button of document.querySelectorAll(buttons)) button.setAttribute('aria-pressed', pressed);
-};
+	document.addEventListener('click', (event) => {
+		const button = event.target?.closest?.(buttons);
+		// A disabled button never gets the click. One marked aria-disabled does,
+		// and the button's own docs promise that it ignores presses.
+		if (!button || button.getAttribute('aria-disabled') === 'true') return;
+		const { scheme, auto } = flipScheme(showing(), system());
+		pin(auto ? null : scheme);
+		write(auto ? null : scheme);
+		sync();
+		report();
+	});
 
-// Dispatched on the root, the element whose scheme changed: a change that
-// comes from another tab or from the system has no button to speak for it.
-const report = () => {
-	root.dispatchEvent(new CustomEvent('yeti:scheme', { bubbles: true, composed: true, detail: { scheme: showing(), auto: override() === null } }));
-};
+	// While the page follows the system, the CSS has already changed with it;
+	// the buttons have not. A visitor's own choice outlasts the system's.
+	dark.addEventListener('change', () => {
+		if (override()) return;
+		sync();
+		report();
+	});
 
-// A choice from an earlier visit, at once: the root is there before the body
-// is, and a page without the line in its head has waited long enough. A
-// stored value that is no scheme is removed, with whatever that line made of
-// it. With nothing stored the root is left alone, so a scheme the server
-// wrote there stands.
-const raw = read();
-if (validScheme(raw)) {
-	pin(raw);
-} else if (raw !== null) {
-	write(null);
-	if (!override()) pin(null);
+	// Another tab of this site made a choice, or took one back, or cleared the
+	// whole store, which is reported with no key at all.
+	addEventListener('storage', (event) => {
+		if (event.key !== KEY && event.key !== null) return;
+		const before = showing();
+		pin(validScheme(read()));
+		sync();
+		if (showing() !== before) report();
+	});
 }
-
-// A module runs once the document is parsed, so this is usually at once.
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sync);
-else sync();
-
-// A button added later says which scheme shows from the moment it arrives.
-new MutationObserver((records) => {
-	const arrived = records.some((record) => [...record.addedNodes].some((node) => node.nodeType === 1 && (node.matches(buttons) || node.querySelector(buttons))));
-	if (arrived) sync();
-}).observe(root, { childList: true, subtree: true });
-
-document.addEventListener('click', (event) => {
-	const button = event.target?.closest?.(buttons);
-	// A disabled button never gets the click. One marked aria-disabled does,
-	// and the button's own docs promise that it ignores presses.
-	if (!button || button.getAttribute('aria-disabled') === 'true') return;
-	const { scheme, auto } = flipScheme(showing(), system());
-	pin(auto ? null : scheme);
-	write(auto ? null : scheme);
-	sync();
-	report();
-});
-
-// While the page follows the system, the CSS has already changed with it;
-// the buttons have not. A visitor's own choice outlasts the system's.
-dark.addEventListener('change', () => {
-	if (override()) return;
-	sync();
-	report();
-});
-
-// Another tab of this site made a choice, or took one back, or cleared the
-// whole store, which is reported with no key at all.
-addEventListener('storage', (event) => {
-	if (event.key !== KEY && event.key !== null) return;
-	const before = showing();
-	pin(validScheme(read()));
-	sync();
-	if (showing() !== before) report();
-});

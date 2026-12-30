@@ -51,3 +51,12 @@ test('the starter page and the button docs carry the same head line', () => {
 test('the head line reads the key the module stores under', () => {
 	assert.match(source, /const KEY = 'yeti-scheme';/);
 });
+
+// The generated events table and the shipped manifest say what an event
+// carries from this field alone; without it they say "none".
+test('the manifest says what yeti:scheme carries', () => {
+	const manifest = JSON.parse(readFileSync(new URL('../../src/components/button/manifest.json', import.meta.url), 'utf8'));
+	const event = manifest.js.flatMap((module) => module.events).find((e) => e.name === 'yeti:scheme');
+	assert.equal(event.detail, '{ scheme, auto }');
+	assert.match(source, /detail: \{ scheme: showing\(\), auto: override\(\) === null \}/);
+});

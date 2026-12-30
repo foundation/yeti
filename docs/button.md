@@ -146,6 +146,10 @@ There is no third state to pick. When a click lands on the scheme the visitor's 
 
 The choice is kept in the browser's `localStorage` under `yeti-scheme`, so it holds on the next page and on the next visit, and other open tabs of the site change with it. Where the browser blocks storage the button still works, and the choice lasts for that page.
 
+The choice is for the screen. A printed page is what it would be with no choice made, which a browser prints light.
+
+Load the module once. `yeti.js` already holds it, so a page that loads `yeti.js` does not load `scheme.js` as well.
+
 ### The pressed state
 
 The module keeps the button's `aria-pressed`: `true` while the page shows dark, whether the visitor chose dark or their system did. A pressed button is filled, so the button shows which scheme is in use with no CSS of your own. Name the button for the dark scheme, "Dark mode", and leave the name alone. The pressed state is the part that changes, and a screen reader announces it.
@@ -182,7 +186,13 @@ A site pinned to one scheme, with `html { color-scheme: light; }` in its theme o
 
 ### The event
 
-The module dispatches `yeti:scheme` each time the scheme the page shows changes: after a click, when another tab of the site changes the choice, and when the visitor's system changes while the page follows it. It is dispatched on the root element, `<html>`, and not on the button, because a change that comes from another tab has no button. Its detail is `{ scheme, auto }`: `scheme` is `light` or `dark`, and `auto` is `true` while the page follows the system. It bubbles, so a listener on `document` hears it. Use it for what CSS cannot follow, such as a chart drawn on a canvas.
+The module dispatches `yeti:scheme` each time the scheme the page shows changes: after a click, when another tab of the site changes the choice, when the visitor's system changes while the page follows it, and when the module applies a stored choice as it loads on a page without the line in its head. It is dispatched on the root element, `<html>`, and not on the button, because a change that comes from another tab has no button. Its detail is `{ scheme, auto }`: `scheme` is `light` or `dark`, and `auto` is `true` while the page follows the system. It bubbles, so a listener on `document` hears it. Use it for what CSS cannot follow, such as a chart drawn on a canvas.
+
+The event reports a change, so a script that draws on load reads the scheme for itself first. The visitor's choice is on the root when they have made one, and their system decides otherwise:
+
+```js
+const scheme = document.documentElement.dataset.scheme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+```
 
 ## Accessibility
 
@@ -284,7 +294,7 @@ Each event bubbles, crosses a shadow boundary, and cannot be cancelled.
 | --- | --- | --- | --- |
 | `yeti:copy` | `button.js` | none | Dispatched on the button once the browser has put text on the clipboard: after a copy, and after a share in a browser with no share sheet. |
 | `yeti:share` | `button.js` | none | Dispatched on the button once the browser's share sheet reports that the visitor shared. |
-| `yeti:scheme` | `scheme.js` | none | Dispatched on the root element, not on the button, whenever the scheme the page shows changes: after a click, when another tab of the site changes the choice, and when the visitor's system changes while the page follows it. Its detail is { scheme, auto }: the scheme now showing, light or dark, and whether the page is following the system. |
+| `yeti:scheme` | `scheme.js` | `{ scheme, auto }` | Dispatched on the root element, not on the button, whenever the scheme the page shows changes: after a click, when another tab of the site changes the choice, when the visitor's system changes while the page follows it, and when the module applies a stored choice as it loads. scheme is the scheme now showing, light or dark; auto is true while the page follows the system. |
 
 </div>
 

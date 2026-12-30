@@ -117,9 +117,13 @@
 	   puts on the root and takes off again. A value neither rule knows
 	   leaves the page following the visitor's system. A page pinned to one
 	   scheme in a theme's yeti.theme layer, or in its own CSS, stays pinned:
-	   both come after this layer. */
-	:root[data-scheme="light"] { color-scheme: light; }
-	:root[data-scheme="dark"] { color-scheme: dark; }
+	   both come after this layer. The choice is for the screen: on paper
+	   the page is what it would be with no choice made, which a browser
+	   prints light, so nobody's dark choice becomes pale text on white. */
+	@media not print {
+		:root[data-scheme="light"] { color-scheme: light; }
+		:root[data-scheme="dark"] { color-scheme: dark; }
+	}
 
 	/* A visitor who asks for more contrast gets stronger borders. Literal
 	   values, not var() references, so the three do not chain into one color.

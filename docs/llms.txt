@@ -437,7 +437,7 @@ module: button.js (optional)
 - event yeti:share — Dispatched on the button once the browser's share sheet reports that the visitor shared.
 
 module: scheme.js (optional)
-- event yeti:scheme — Dispatched on the root element, not on the button, whenever the scheme the page shows changes: after a click, when another tab of the site changes the choice, and when the visitor's system changes while the page follows it. Its detail is { scheme, auto }: the scheme now showing, light or dark, and whether the page is following the system.
+- event yeti:scheme with detail { scheme, auto } — Dispatched on the root element, not on the button, whenever the scheme the page shows changes: after a click, when another tab of the site changes the choice, when the visitor's system changes while the page follows it, and when the module applies a stored choice as it loads. scheme is the scheme now showing, light or dark; auto is true while the page follows the system.
 
 Children:
 - > svg: at least 0, at most 1. An optional icon, sized to the text.

@@ -12,11 +12,15 @@ const FIXTURE = '/test/browser/fixtures/components/scheme.html';
 const KEY = 'yeti-scheme';
 const BUTTONS = ['#one', '#two', '#inert'];
 
-const visit = async (page, { system = 'light' } = {}) => {
+// The same page with the line in its head that applies a stored choice
+// before the first paint: the setup the docs recommend.
+const WITH_HEAD_LINE = '/test/browser/fixtures/components/scheme-head.html';
+
+const visit = async (page, { system = 'light', fixture = FIXTURE } = {}) => {
 	await page.emulateMedia({ colorScheme: system });
 	const errors = [];
 	page.on('pageerror', (error) => errors.push(error.message));
-	const response = await page.goto(FIXTURE);
+	const response = await page.goto(fixture);
 	expect(response.status()).toBe(200);
 	await page.evaluate(() => {
 		window.__events = [];
@@ -24,9 +28,18 @@ const visit = async (page, { system = 'light' } = {}) => {
 	});
 	return errors;
 };
-const open = async (page, { system = 'light', stored } = {}) => {
+const open = async (page, { system = 'light', stored, fixture } = {}) => {
 	if (stored !== undefined) await page.addInitScript(([key, value]) => localStorage.setItem(key, value), [KEY, stored]);
-	return visit(page, { system });
+	return visit(page, { system, fixture });
+};
+// A listener that is there before the module runs, for what the module
+// reports while it loads.
+const early = async (page) => {
+	await page.addInitScript(() => {
+		window.__early = [];
+		document.addEventListener('yeti:scheme', (event) => window.__early.push({ on: event.target.localName, ...event.detail }));
+	});
+	return () => page.evaluate(() => window.__early);
 };
 
 const root = (page) => page.locator('html');
@@ -168,9 +181,16 @@ test('a button added after load says which scheme shows', async ({ page }) => {
 		document.getElementById('buttons').insertAdjacentHTML('beforeend', '<span><button class="button" type="button" id="late" data-action="scheme">Dark mode</button></span>');
 	});
 	await pressed(page, 'true', ['#late']);
+	// And one that arrives as the added node itself, not inside it.
+	await page.evaluate(() => {
+		const button = Object.assign(document.createElement('button'), { className: 'button', type: 'button', id: 'later', textContent: 'Dark mode' });
+		button.dataset.action = 'scheme';
+		document.getElementById('buttons').append(button);
+	});
+	await pressed(page, 'true', ['#later']);
 	await page.locator('#late').click();
 	await pinned(page, 'light');
-	await pressed(page, 'false', [...BUTTONS, '#late']);
+	await pressed(page, 'false', [...BUTTONS, '#late', '#later']);
 	expect(errors).toEqual([]);
 });
 
@@ -217,4 +237,84 @@ test('the page\'s colors follow the choice', async ({ page }) => {
 	await pinned(page, 'dark');
 	await expect.poll(surface).not.toBe(light);
 	expect(errors).toEqual([]);
+});
+
+test('a choice the module applies on load is reported', async ({ page }) => {
+	const reported = await early(page);
+	const errors = await open(page, { stored: 'dark' });
+	await pinned(page, 'dark');
+	await pressed(page, 'true');
+	expect(await reported()).toEqual([{ on: 'html', scheme: 'dark', auto: false }]);
+	expect(errors).toEqual([]);
+});
+
+test('a stored choice that is what the page shows anyway is not reported on load', async ({ page }) => {
+	const reported = await early(page);
+	const errors = await open(page, { system: 'dark', stored: 'dark' });
+	await pinned(page, 'dark');
+	await pressed(page, 'true');
+	expect(await reported()).toEqual([]);
+	expect(errors).toEqual([]);
+});
+
+// A page that loads yeti.js and scheme.js as well has the module twice, at
+// two addresses. Two sets of listeners would flip the page and flip it back
+// on one click, which looks like a button that does nothing.
+test('a module loaded twice still flips once for one click', async ({ page }) => {
+	const errors = await open(page);
+	await pressed(page, 'false');
+	await page.evaluate(() => import('/src/components/button/scheme.js?again'));
+	await page.locator('#one').click();
+	await pinned(page, 'dark');
+	await pressed(page, 'true');
+	expect(await stored(page)).toBe('dark');
+	expect(await events(page)).toEqual([{ on: 'html', scheme: 'dark', auto: false }]);
+	expect(errors).toEqual([]);
+});
+
+test('a visitor\'s dark choice is for the screen, and print follows the browser', async ({ page }) => {
+	const errors = await open(page);
+	await pressed(page, 'false');
+	await page.locator('#one').click();
+	await pinned(page, 'dark');
+	await page.emulateMedia({ media: 'print', colorScheme: 'light' });
+	await expect(root(page)).toHaveAttribute('data-scheme', 'dark');
+	await expect(root(page)).toHaveCSS('color-scheme', 'light dark');
+	expect(errors).toEqual([]);
+});
+
+test.describe('with the line in the head', () => {
+	test('a choice survives a reload, and so does taking it back', async ({ page }) => {
+		const errors = await visit(page, { fixture: WITH_HEAD_LINE });
+		await pressed(page, 'false');
+		await page.locator('#one').click();
+		await pinned(page, 'dark');
+		await page.reload();
+		await pinned(page, 'dark');
+		await pressed(page, 'true');
+		await page.locator('#one').click();
+		await auto(page);
+		await page.reload();
+		await auto(page);
+		await pressed(page, 'false');
+		expect(await stored(page)).toBe(null);
+		expect(errors).toEqual([]);
+	});
+
+	test('a stored value that is no scheme is taken off the root as well', async ({ page }) => {
+		const errors = await open(page, { stored: 'blue', fixture: WITH_HEAD_LINE });
+		await pressed(page, 'false');
+		await auto(page);
+		expect(await stored(page)).toBe(null);
+		expect(errors).toEqual([]);
+	});
+
+	test('a choice the line has already applied is not reported again on load', async ({ page }) => {
+		const reported = await early(page);
+		const errors = await open(page, { stored: 'dark', fixture: WITH_HEAD_LINE });
+		await pinned(page, 'dark');
+		await pressed(page, 'true');
+		expect(await reported()).toEqual([]);
+		expect(errors).toEqual([]);
+	});
 });
