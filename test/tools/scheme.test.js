@@ -1,0 +1,37 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+
+// scheme.js is a plain script that wires itself to the page as it loads, so
+// it runs here against a page with nothing stored, a light system and no
+// buttons, which ignores every listener; its top-level functions are then
+// globals of the context.
+const source = readFileSync(new URL('../../src/components/button/scheme.js', import.meta.url), 'utf8');
+const context = vm.createContext({
+	document: { addEventListener() {}, readyState: 'loading', querySelectorAll: () => [], documentElement: { dataset: {}, removeAttribute() {}, dispatchEvent() {} } },
+	matchMedia: () => ({ matches: false, addEventListener() {} }),
+	localStorage: { getItem: () => null, setItem() {}, removeItem() {} },
+	addEventListener() {},
+	MutationObserver: class { observe() {} },
+});
+vm.runInContext(source, context);
+const { validScheme, showingScheme, flipScheme } = context;
+
+test('only light and dark are schemes', () => {
+	assert.equal(validScheme('light'), 'light');
+	assert.equal(validScheme('dark'), 'dark');
+	for (const value of [null, undefined, '', 'Dark', 'auto', 'light dark', 1]) assert.equal(validScheme(value), null, `for ${value}`);
+});
+
+test('the page shows the override when there is one, else the system', () => {
+	assert.equal(showingScheme(null, 'dark'), 'dark');
+	assert.equal(showingScheme('light', 'dark'), 'light');
+});
+
+test('a flip lands on the other scheme, and is auto when that is what the system shows', () => {
+	assert.deepEqual({ ...flipScheme('light', 'light') }, { scheme: 'dark', auto: false });
+	assert.deepEqual({ ...flipScheme('dark', 'light') }, { scheme: 'light', auto: true });
+	assert.deepEqual({ ...flipScheme('dark', 'dark') }, { scheme: 'light', auto: false });
+	assert.deepEqual({ ...flipScheme('light', 'dark') }, { scheme: 'dark', auto: true });
+});
