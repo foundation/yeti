@@ -27,7 +27,7 @@ Those three are the ones that repeat. Here is the whole list, every attribute th
 
 | Attribute | Values | Read by |
 | --- | --- | --- |
-| `data-action` | `copy`, `notify`, `share` | button |
+| `data-action` | `copy`, `notify`, `scheme`, `share` | button |
 | `data-actions` | boolean | nav (> *) |
 | `data-affix` | boolean | buttons |
 | `data-align` | `start`, `center`, `end` | table (th, td, tr) |

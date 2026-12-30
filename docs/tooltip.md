@@ -41,6 +41,8 @@ Where anchor positioning exists the bubble is fixed and anchored to the trigger,
 
 A caret bridges the gap between the bubble and the trigger, on whichever side the bubble sits. It is anchored to the trigger rather than to the bubble, because a bubble near the edge of the viewport slides sideways to stay on screen and a caret carried along with it would end up pointing at nothing. It takes the bubble's color and needs no markup of its own.
 
+A bubble with no room on its side, such as one above a trigger at the top of the viewport, flips to the opposite side, and its caret flips with it. That needs anchored container queries, which only Chromium has so far. Elsewhere the bubble stays on its side even with no room there, because moving the bubble without its caret would leave the caret pointing at nothing.
+
 ```html
 <span class="tooltip" data-placement="end">
 	<button class="button" type="button" aria-label="Copy" aria-describedby="copy-tip" data-emphasis="low">⧉</button>
@@ -111,7 +113,7 @@ The bubble also cannot be dismissed while the trigger stays hovered or focused: 
 ## Browser support
 
 - Used without guards: individual transform properties, clip-path: polygon(), :has()
-- Behind `@supports`: anchor positioning (fallback: the bubble and its caret are placed above the trigger with absolute positioning)
+- Behind `@supports`: anchor positioning (fallback: the bubble and its caret are placed above the trigger with absolute positioning), anchored container queries (fallback: a bubble with no room on its side stays there rather than flipping)
 
 ## JavaScript
 
