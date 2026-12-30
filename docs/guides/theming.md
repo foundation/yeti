@@ -58,6 +58,8 @@ The comment beside each color token in `yeti.css` gives its hex equivalent in li
 
 A page pinned to one scheme sets `color-scheme` on the root, and every color in Yeti follows because each is a `light-dark()` pair; `dark` pins it the other way; forcing a scheme on any other element still flips everything below it. A theme that pins the scheme still has its own `@media (prefers-color-scheme: dark)` blocks applied for a visitor who prefers dark, because the query reads the visitor and not the page, so a pinned theme should not carry any.
 
+To let the visitor choose instead, add a [scheme button](../button.md#a-button-that-switches-light-and-dark). Their choice goes on the root as `data-scheme`, and every `light-dark()` value follows it. A `@media (prefers-color-scheme: dark)` block does not, for the same reason: it reads the visitor's system, not their choice. So a theme for a site with a scheme button writes each value that differs by scheme as a `light-dark()` pair.
+
 ## The scale
 
 Type and space share one geometric scale up to `lg`, and space carries on above it on a ratio of its own. Three knobs cover most needs:
