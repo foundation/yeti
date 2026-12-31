@@ -28,6 +28,17 @@ test.describe('toc', () => {
 		await expect.poll(() => current(page)).toBe('link-one');
 	});
 
+	test('a toc added after load follows the reading position', async ({ page }) => {
+		await open(page);
+		await page.evaluate(() => document.getElementById('stage').insertAdjacentHTML('beforeend', `<nav class="toc" aria-label="Added later" id="late-toc">
+			<ul role="list"><li><a href="#one" id="late-one">One</a></li><li><a href="#two" id="late-two">Two</a></li></ul>
+		</nav>`));
+		const late = () => page.evaluate(() => document.querySelector('#late-toc a[aria-current]')?.id ?? null);
+		await expect.poll(late).toBe('late-one');
+		await page.evaluate(() => document.getElementById('two').scrollIntoView());
+		await expect.poll(late).toBe('late-two');
+	});
+
 	test('scrolling to the next heading moves the mark and announces it', async ({ page }) => {
 		await open(page);
 		await expect.poll(() => current(page)).toBe('link-one');

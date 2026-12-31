@@ -6,9 +6,13 @@
 // every scroll to answer the same question.
 //
 // Without this module the list is a list of links and every one of them still
-// works; what is lost is the mark following the reading position. Tocs added
-// after load are not picked up, as with tabs.js: the observer is wired once.
-for (const toc of document.querySelectorAll('.toc')) {
+// works; what is lost is the mark following the reading position. A toc that
+// arrives after load, in a fragment or a whole body swapped in without a
+// reload, is wired as it arrives, once.
+const wired = new WeakSet();
+
+function wire(toc) {
+	if (wired.has(toc)) return;
 	const links = [...toc.querySelectorAll('a[href^="#"]')];
 	const byHeading = new Map();
 	for (const link of links) {
@@ -17,7 +21,8 @@ for (const toc of document.querySelectorAll('.toc')) {
 		const heading = document.getElementById(decodeURIComponent(link.getAttribute('href').slice(1)));
 		if (heading) byHeading.set(heading, link);
 	}
-	if (!byHeading.size) continue;
+	if (!byHeading.size) return;
+	wired.add(toc);
 
 	// Document order, not the order the links happen to be written in: a toc
 	// that lists its links out of order should still mark the topmost heading.
@@ -49,3 +54,15 @@ for (const toc of document.querySelectorAll('.toc')) {
 	});
 	for (const heading of headings) observer.observe(heading);
 }
+
+for (const toc of document.querySelectorAll('.toc')) wire(toc);
+
+// The callback runs once everything added in one go is in the page, so a toc
+// that arrives with its headings finds them whichever came first.
+new MutationObserver((records) => {
+	for (const record of records) for (const node of record.addedNodes) {
+		if (node.nodeType !== Node.ELEMENT_NODE) continue;
+		if (node.matches('.toc')) wire(node);
+		for (const toc of node.querySelectorAll('.toc')) wire(toc);
+	}
+}).observe(document.documentElement, { childList: true, subtree: true });

@@ -21,6 +21,9 @@ What changed in each release of Yeti, and why. Until `7.0.0-beta.0` a name may s
 
 ### Fixed
 
+- **Every module sets up markup that arrives after load.** Tabs, a toc, a `data-once` entrance, a nav's More menu and a notices region were set up only if they were in the page when their module ran, so a site that swaps pages without a reload (Turbo, htmx, a router of its own) got tabs with every panel showing, a toc that marked nothing, an entrance that never ran, a nav that wrapped, and notices that stayed closed. Each is now set up as it arrives, with nothing to call, as the other modules already were.
+  - Tabs that arrive holding the address's `#target` in a hidden panel open that panel, as they do at load.
+  - A nav that leaves the page is no longer watched, so Firefox can let it go.
 - **A `shell` page with a notices region passes the HTML check.** The shell allowed one `div` child, its body row, so a `<div class="notices">` at the end of `body`, where the notices docs put it, was reported as a second. Only the `div` that holds `nav`, `main` or `aside` counts now, which is what the stylesheet has always styled.
 
 ## 7.0.0-alpha.4 (2026-12-01)

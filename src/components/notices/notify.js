@@ -159,6 +159,16 @@ const watch = (region) => {
 
 const start = () => {
 	for (const region of document.querySelectorAll(regions)) watch(region);
+	// A region that arrives after load, in a fragment or a whole body swapped
+	// in without a reload, opens and has its notices timed as one does at load.
+	// A notice raised into a region is an added node too, and is not a region.
+	new MutationObserver((records) => {
+		for (const record of records) for (const node of record.addedNodes) {
+			if (node.nodeType !== Node.ELEMENT_NODE) continue;
+			if (node.matches(regions)) watch(node);
+			for (const region of node.querySelectorAll(regions)) watch(region);
+		}
+	}).observe(document.documentElement, { childList: true, subtree: true });
 };
 
 // A module runs once the document is parsed, so this is usually at once.

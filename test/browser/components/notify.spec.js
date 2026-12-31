@@ -58,6 +58,20 @@ test.describe('notify.js', () => {
 		await expect(page.locator('#top-first')).toBeVisible();
 	});
 
+	test('a region added after load opens and announces the notices it holds', async ({ page }) => {
+		await open(page);
+		await page.evaluate(() => {
+			window.__events.length = 0;
+			// As a body swapped in without a reload brings it: the region and the
+			// notice the server rendered into it, inside what was added.
+			document.querySelector('main').insertAdjacentHTML('beforeend', `<div><div class="notices" id="late" popover="manual" aria-live="polite" aria-label="Added later">
+				<div class="alert" id="late-notice"><div>Signed in.</div> <button type="button" data-close aria-label="Dismiss">×</button></div>
+			</div></div>`);
+		});
+		await expect.poll(() => page.evaluate(() => document.getElementById('late').matches(':popover-open'))).toBe(true);
+		expect(await page.evaluate(() => window.__events.filter((e) => e.type === 'yeti:notify').map((e) => e.text))).toEqual(['Signed in.']);
+	});
+
 	test('a notify button clones its template', async ({ page }) => {
 		await open(page);
 		await page.click('#raise');

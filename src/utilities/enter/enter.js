@@ -17,9 +17,8 @@
 // the arrival is already under way by the time the reader's eye reaches it,
 // rather than starting only once it has fully crossed the fold.
 //
-// Elements added after load are not picked up, as with toc.js and tabs.js:
-// the observer is wired once, over what is on the page when this module
-// runs.
+// An element that arrives after load, in a fragment or a whole body swapped
+// in without a reload, is watched from the moment it arrives.
 const once = new IntersectionObserver((entries) => {
 	for (const entry of entries) {
 		if (!entry.isIntersecting) continue;
@@ -28,4 +27,13 @@ const once = new IntersectionObserver((entries) => {
 	}
 }, { rootMargin: '0px 0px 10% 0px' });
 
-for (const el of document.querySelectorAll('.enter[data-once]')) once.observe(el);
+const waiting = '.enter[data-once]';
+for (const el of document.querySelectorAll(waiting)) once.observe(el);
+
+new MutationObserver((records) => {
+	for (const record of records) for (const node of record.addedNodes) {
+		if (node.nodeType !== Node.ELEMENT_NODE) continue;
+		if (node.matches(waiting)) once.observe(node);
+		for (const el of node.querySelectorAll(waiting)) once.observe(el);
+	}
+}).observe(document.documentElement, { childList: true, subtree: true });

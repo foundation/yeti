@@ -81,7 +81,7 @@ A button that lets the visitor choose is `<button class="button" data-action="sc
 
 Every component works with no script. A module adds to one: roving focus for tabs, a table of contents that follows the reader, a form's validation messages. `dist/yeti.js` holds them all, and each is also a file of its own in the package's `js` folder.
 
-Do not write a script for what a module or the browser already does. When a page needs to know that something happened, listen for the module's event, such as `yeti:open` or `yeti:scheme`. [Installing Yeti](install.md#events) lists them.
+Do not write a script for what a module or the browser already does, and do not call a module after adding markup: it sets up what arrives later itself, a fragment or a whole body swapped in without a reload. When a page needs to know that something happened, listen for the module's event, such as `yeti:open` or `yeti:scheme`. [Installing Yeti](install.md#events) lists them.
 
 ## Start a page
 

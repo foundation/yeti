@@ -190,7 +190,7 @@ Every component works with no script. Some do more with one: the alert's close b
 <script type="module" src="node_modules/@foundation/yeti/dist/js/dialog.js"></script>
 ```
 
-A module finds its own elements and is safe on a page that has none of them. Leave it out and the component is still there, minus what the module adds; the [components guide](components.md) says what that is for each. A page that would rather not pick loads them all at once, about 6.5 kB gzipped in `yeti.min.js`. The demo's module is the one left out, as its stylesheet is left out of `yeti.css`:
+A module finds its own elements and is safe on a page that has none of them. It finds the ones that arrive later too: a fragment added by a script, or a whole body swapped in without a reload by Turbo, htmx or a router of your own, is set up as it arrives, with nothing to call. Leave it out and the component is still there, minus what the module adds; the [components guide](components.md) says what that is for each. A page that would rather not pick loads them all at once, about 6.5 kB gzipped in `yeti.min.js`. The demo's module is the one left out, as its stylesheet is left out of `yeti.css`:
 
 ```html
 <script type="module" src="node_modules/@foundation/yeti/dist/yeti.js"></script>

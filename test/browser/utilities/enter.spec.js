@@ -163,6 +163,16 @@ test.describe('enter', () => {
 		expect(await style(page, '#once', 'opacity')).toBe('1');
 	});
 
+	test('a data-once element added after load arrives when it is near the viewport', async ({ page }) => {
+		await open(page);
+		// At the top of the page, so it is in view the moment it exists.
+		await page.evaluate(() => document.querySelector('main').insertAdjacentHTML('afterbegin', '<p class="enter" id="late" data-once>Added later.</p>'));
+		await expect.poll(() => page.evaluate(() => document.getElementById('late').hasAttribute('data-once'))).toBe(false);
+		// Inside something added, as a swapped-in fragment brings it.
+		await page.evaluate(() => document.querySelector('main').insertAdjacentHTML('afterbegin', '<div><p class="enter" id="late-inside" data-once>Added later, inside.</p></div>'));
+		await expect.poll(() => page.evaluate(() => document.getElementById('late-inside').hasAttribute('data-once'))).toBe(false);
+	});
+
 	test('a staggered data-once list arrives in full once it is first near the viewport', async ({ page }) => {
 		await open(page);
 		expect((await rect(page, '#once-stagger')).top).toBeGreaterThan(page.viewportSize().height);

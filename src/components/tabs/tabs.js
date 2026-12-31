@@ -1,7 +1,8 @@
 // Tabs: pairs every tab with the panel its aria-controls names, shows one of
 // them, and moves selection with the arrow keys. Without this module the CSS
 // hides nothing, so every panel is readable; loading it is an enhancement.
-// Tabs added after load are not picked up.
+// Tabs that arrive after load, in a fragment or a whole body swapped in
+// without a reload, are set up as they arrive.
 // A panel may hold tabs of its own, so a root's tabs are only those in its
 // own tablist: the first one whose nearest .tabs is this root, never one
 // inside a nested .tabs.
@@ -35,10 +36,13 @@ function choose(root, tab) {
 	}));
 }
 
-for (const root of document.querySelectorAll('.tabs')) {
+// The markup says which tab starts selected; with none marked it is the first.
+function setUp(root) {
 	const tabs = tabsOf(root);
 	if (tabs.length) select(root, tabs.find((tab) => tab.getAttribute('aria-selected') === 'true') ?? tabs[0]);
 }
+
+for (const root of document.querySelectorAll('.tabs')) setUp(root);
 
 // A link elsewhere on the page, or the URL itself, can point at something
 // inside a hidden panel. Opening that panel's tab is what makes the target
@@ -51,8 +55,10 @@ for (const root of document.querySelectorAll('.tabs')) {
 // been seen yet, so landing on the target should be immediate, not a glide
 // the reader watches happen to a page they have not looked at; a later
 // hashchange, from a link they just clicked, keeps the page's own scroll
-// behavior.
-function reveal(instant) {
+// behavior. `within` narrows the pass to a target inside tabs that have just
+// arrived, so a fragment added to a page being read cannot move it for a
+// target that was there all along.
+function reveal(instant, within) {
 	const hash = location.hash;
 	if (!hash) return;
 	let id;
@@ -64,6 +70,7 @@ function reveal(instant) {
 	if (!id) return;
 	const target = document.getElementById(id);
 	if (!target) return;
+	if (within && !within.some((root) => root.contains(target))) return;
 	let changed = false;
 	let panel = target.closest('[role="tabpanel"]');
 	while (panel) {
@@ -86,6 +93,20 @@ function reveal(instant) {
 
 reveal(true);
 window.addEventListener('hashchange', () => reveal(false));
+
+// Tabs that arrive later are new to the reader as a page is at load, so they
+// get both passes a page gets: the markup's selection, then the address's
+// target, shown at once.
+new MutationObserver((records) => {
+	const arrived = [];
+	for (const record of records) for (const node of record.addedNodes) {
+		if (node.nodeType !== Node.ELEMENT_NODE) continue;
+		if (node.matches('.tabs')) arrived.push(node);
+		arrived.push(...node.querySelectorAll('.tabs'));
+	}
+	for (const root of arrived) setUp(root);
+	if (arrived.length) reveal(true, arrived);
+}).observe(document.documentElement, { childList: true, subtree: true });
 
 document.addEventListener('click', (event) => {
 	// The page's own listener ran first and asked for nothing to happen.

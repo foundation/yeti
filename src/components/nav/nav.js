@@ -218,15 +218,39 @@ if (typeof ResizeObserver === 'function') {
 	const watch = (nav) => {
 		for (const part of parts(nav)) observer.observe(part, part === nav ? {} : { box: 'border-box' });
 	};
+	const unwatch = (nav) => {
+		for (const part of parts(nav)) observer.unobserve(part);
+	};
 	const observer = new ResizeObserver((entries) => {
 		const navs = new Set(entries.map(({ target }) => target.closest('.nav')));
 		for (const nav of navs) {
 			if (!update(nav)) continue;
-			for (const part of parts(nav)) observer.unobserve(part);
-			requestAnimationFrame(() => watch(nav));
+			unwatch(nav);
+			requestAnimationFrame(() => {
+				if (nav.isConnected) watch(nav);
+			});
 		}
 	});
 	for (const nav of document.querySelectorAll('.nav')) watch(nav);
+	// A nav that arrives after load, in a fragment or a whole body swapped in
+	// without a reload, is watched from then on; its size is reported at once,
+	// which is its first decision. The links this module moves are added
+	// nodes too, and none of them is a nav.
+	// A nav that leaves the page is let go. This observer lives as long as the
+	// document, and Firefox keeps an element alive for as long as one observes
+	// it, so a site that swaps pages would keep every nav it had ever shown.
+	// One that was only moved is still in the page and stays watched.
+	const navsIn = (node) => (node.matches('.nav') ? [node] : []).concat(...node.querySelectorAll('.nav'));
+	new MutationObserver((records) => {
+		for (const record of records) {
+			for (const node of record.addedNodes) {
+				if (node.nodeType === Node.ELEMENT_NODE && node.isConnected) navsIn(node).forEach(watch);
+			}
+			for (const node of record.removedNodes) {
+				if (node.nodeType === Node.ELEMENT_NODE && !node.isConnected) navsIn(node).forEach(unwatch);
+			}
+		}
+	}).observe(document.documentElement, { childList: true, subtree: true });
 	// A web font that arrives late changes every width, narrower as well as
 	// wider, so every link is measured again where it would stand.
 	document.fonts?.ready.then(() => {

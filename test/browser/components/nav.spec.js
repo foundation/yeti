@@ -1422,6 +1422,49 @@ test.describe('nav', () => {
 			expect((await rect(page, '#more-actions')).right).toBeLessThanOrEqual(nav.right + 0.5);
 		});
 
+		test('a nav added after load moves the links that do not fit into More', async ({ page }) => {
+			await openMore(page, WIDE);
+			await frames(page);
+			expect(await where(page)).toEqual(wide);
+			// The same markup as a new element, which the module has never seen,
+			// in a stage too narrow for all eight links.
+			await page.evaluate(() => {
+				const nav = document.getElementById('more-nav');
+				window.__nav = { html: nav.outerHTML, parent: nav.parentElement, next: nav.nextSibling };
+				nav.remove();
+			});
+			await stage(page, 700);
+			await page.evaluate(() => {
+				const holder = document.createElement('div');
+				holder.innerHTML = window.__nav.html;
+				window.__nav.parent.insertBefore(holder.firstElementChild, window.__nav.next);
+			});
+			await settles(page, { hidden: false, box: true });
+			const { bar, more } = await where(page);
+			expect(more.length).toBeGreaterThan(0);
+			expect([...bar, ...more]).toEqual(ids);
+		});
+
+		// A site that swaps its body without a reload shows a new nav on every
+		// visit. Measured on 2026-12-31: Firefox kept each old one for as long as
+		// the module's ResizeObserver still observed it; Chromium and WebKit let
+		// it go either way, so in the Chromium run this passes with or without
+		// the fix; it is `npm run test:browser:all` that makes it earn its place.
+		test('a nav swapped out of the page is let go', async ({ page }) => {
+			await openMore(page, 700);
+			await settles(page, { hidden: false });
+			await page.evaluate(() => {
+				window.__gone = new WeakRef(document.getElementById('more-nav'));
+				const body = document.createElement('body');
+				body.innerHTML = '<main><p>The next page.</p></main>';
+				document.body.replaceWith(body);
+			});
+			await expect.poll(async () => {
+				await page.requestGC();
+				return page.evaluate(() => window.__gone.deref() === undefined);
+			}).toBe(true);
+		});
+
 		test('widened again, every link is back in the bar in order and More is hidden and empty', async ({ page }) => {
 			await openMore(page, 700);
 			await settles(page, { hidden: false });

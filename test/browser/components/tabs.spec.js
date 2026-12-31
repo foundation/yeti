@@ -27,6 +27,42 @@ const colorOf = (page, name) => page.evaluate((n) => {
 const rgbOf = (page, selector, prop) => page.evaluate(([s, p]) => window.__yeti.rgb(getComputedStyle(document.querySelector(s))[p]), [selector, prop]);
 
 test.describe('tabs', () => {
+	// A page that swaps content without a reload (Turbo, htmx, a view-transition
+	// router) hands the module markup it never saw at load.
+	const LATE = `<div class="tabs" id="late">
+		<div role="tablist" aria-label="Later">
+			<button type="button" role="tab" id="l1" aria-controls="lp1">One</button>
+			<button type="button" role="tab" id="l2" aria-controls="lp2" aria-selected="true">Two</button>
+		</div>
+		<section role="tabpanel" id="lp1" aria-labelledby="l1"><p>One.</p></section>
+		<section role="tabpanel" id="lp2" aria-labelledby="l2"><p id="late-deep">Two.</p></section>
+	</div>`;
+
+	test('tabs added after load show the one panel their markup selects', async ({ page }) => {
+		await open(page);
+		await page.evaluate((html) => document.getElementById('stage').insertAdjacentHTML('beforeend', html), LATE);
+		await expect.poll(() => hidden(page, 'lp1')).toBe(true);
+		expect(await hidden(page, 'lp2')).toBe(false);
+		expect(await selected(page, 'l1')).toBe('false');
+		expect(await page.evaluate(() => [document.getElementById('l1').tabIndex, document.getElementById('l2').tabIndex])).toEqual([-1, 0]);
+	});
+
+	test('a body swapped in without a reload has its tabs set up, and the address\'s target is shown', async ({ page }) => {
+		await open(page);
+		// What Turbo Drive does on a visit: the address changes, then a new body
+		// replaces the old one. The module in the head does not run again.
+		await page.evaluate((html) => {
+			history.replaceState(null, '', '#late-deep');
+			const body = document.createElement('body');
+			body.innerHTML = `<main>${html.replace(' aria-selected="true"', '')}</main>`;
+			document.body.replaceWith(body);
+		}, LATE);
+		// Without the address the first tab would be the one selected.
+		await expect.poll(() => hidden(page, 'lp1')).toBe(true);
+		expect(await hidden(page, 'lp2')).toBe(false);
+		expect(await selected(page, 'l2')).toBe('true');
+	});
+
 	test('without the module every panel is readable', async ({ page }) => {
 		await withoutModule(page, 'tabs');
 		await open(page);
