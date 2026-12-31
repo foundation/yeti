@@ -262,6 +262,8 @@ It exits non-zero on any problem and names the file and line of each, so it belo
 
 `llms.txt` and `llms-full.txt` are in the package and on the docs site at [`/yeti/llms.txt`](https://foundationcss.com/yeti/llms.txt) and [`/yeti/llms-full.txt`](https://foundationcss.com/yeti/llms-full.txt). The first lists every component with its class, attributes, legal values and defaults; the second adds each component's guidance, accessibility notes and the token catalogue. They are generated from the manifest, so they describe exactly the surface the validator enforces, and nothing else. Point an assistant at the first and it can write valid Yeti; give it the second and it can explain why.
 
+The package also holds `AGENTS.md`, beside those two: the short list of rules an assistant should have before it writes a page, such as what a value outside its list does and why a state is never a class. It is the [Guide for AI agents](agents.md) as a file, and it points at the lists above.
+
 Every built stylesheet and bundle names `llms.txt` on its first line, at its own version on the CDN, so an assistant that opens a copied file can find the docs for exactly what it has. A project should say so outright, and point at its own copy, because that one always matches the installed version. Add this to its `AGENTS.md` or `CLAUDE.md`. The paths are for a copied folder; with npm, use `node_modules/@foundation/yeti/dist/` instead of `public/assets/yeti/`:
 
 ```md
@@ -270,7 +272,8 @@ Every built stylesheet and bundle names `llms.txt` on its first line, at its own
 This site is built on Yeti, a plain-CSS framework, in `public/assets/yeti/`.
 The first line of `yeti.min.css` gives the version.
 
-- Read `public/assets/yeti/llms.txt` before writing markup or CSS. Search
+- Read `public/assets/yeti/AGENTS.md`, then `public/assets/yeti/llms.txt`,
+  before writing markup or CSS. Search
   `https://foundationcss.com/yeti/llms-full.txt` for anything it leaves out.
 - Use what Yeti provides before writing CSS: most layouts, entrances and
   color changes are an attribute or a token.

@@ -11,12 +11,13 @@ What changed in each release of Yeti, and why. Until `7.0.0-beta.0` a name may s
   - One line in the `head` applies a stored choice before the first paint. The starter page carries it.
   - A visitor's light choice is written as `color-scheme: light only`, so a browser that darkens light pages itself (Safari's Adaptive Dark Mode, Chrome's Auto Dark Theme) leaves the page they asked for light.
 - **A tooltip flips to the other side when there is no room** on the side it was asked for.
+- **`AGENTS.md` in the package**, at `dist/AGENTS.md`: the rules an AI assistant should have before it writes a page on Yeti, with pointers to the lists in the package. The same text is the new [Guide for AI agents](https://foundationcss.com/yeti/guides/agents/) on the site.
 - **This changelog**, which the npm package now ships.
 
 ### Changed
 
 - **`llms.txt` is a tenth smaller.** A value list of nine or more values that several attributes take (`gap`, `variant`, `span`, `width-or-none`) is written once under "Value lists" and named at each use as `<gap>`. The gap values were written out 27 times before.
-- **`llms.txt` no longer tells an agent to run `bin/validate-html.js`.** That file is in the repository and not in the package. The text now points at `dist/yeti.manifest.json`, which the package holds.
+- **`llms.txt` no longer tells an agent to run `bin/validate-html.js`.** That file is in the repository and not in the package. The text now points at `dist/yeti.manifest.json`, which the package holds, and says what a value outside its list really does: no rule matches and the default is lost too.
 
 ### Fixed
 

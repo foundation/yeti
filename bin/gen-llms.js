@@ -155,6 +155,22 @@ export function renderFull(merged, tokens, docsByName, pkg, guides = []) {
 	return `${lines.join('\n').trimEnd()}\n`;
 }
 
+// AGENTS.md is the agents guide as the package ships it. An agent reads it as
+// a file in node_modules with no site around it, so the front matter and the
+// lede's markup go, and a link to another docs page becomes that page's address
+// on the site. It is rendered from the source in src/guides, where an example
+// is still a plain fence, and a fence is left exactly as written.
+export function renderAgents(guide, pkg) {
+	const guidesUrl = new URL('guides/', pkg.homepage);
+	const onSite = (href) => {
+		const [file, hash] = href.split('#');
+		return `${new URL(`${file.replace(/\.md$/, '')}/`, guidesUrl)}${hash ? `#${hash}` : ''}`;
+	};
+	const body = stripFrontMatter(guide).replace(/<p class="lede">([\s\S]*?)<\/p>/g, '$1');
+	const parts = body.split(/(^```[\s\S]*?^```$)/m);
+	return `${parts.map((part, i) => (i % 2 ? part : part.replace(/\]\((?!https?:|mailto:|#)([^)\s]+)\)/g, (_, href) => `](${onSite(href)})`))).join('')}\n`;
+}
+
 export function writeLlms({ root, merged, entries, pkg }) {
 	const distDir = path.join(root, 'dist');
 	const docsDir = path.join(root, 'docs');
@@ -174,7 +190,13 @@ export function writeLlms({ root, merged, entries, pkg }) {
 		fs.writeFileSync(path.join(distDir, name), content);
 		fs.writeFileSync(path.join(docsDir, name), content);
 	}
-	return Object.keys(files);
+	const written = Object.keys(files);
+	// The agents guide goes into the package only: docs/ gets it as a guide page.
+	if (fs.existsSync(guideFile('agents'))) {
+		fs.writeFileSync(path.join(distDir, 'AGENTS.md'), renderAgents(fs.readFileSync(guideFile('agents'), 'utf8'), pkg));
+		written.push('AGENTS.md');
+	}
+	return written;
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);

@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { renderCompact, renderFull, GUIDES } from '../../bin/gen-llms.js';
+import { renderCompact, renderFull, renderAgents, GUIDES } from '../../bin/gen-llms.js';
 import { REPO_ROOT } from './helpers.js';
 
 const pkg = { name: '@foundation/yeti', version: '7.0.0-beta.0', homepage: 'https://foundationcss.com/yeti/' };
@@ -173,4 +173,38 @@ test('the compact file gives the address of the full file at its own version', (
 test('every guide the llms files carry has a source, and the navigation guide is one of them', () => {
 	for (const [name] of GUIDES) assert.ok(fs.existsSync(path.join(REPO_ROOT, 'src/guides', `${name}.md`)), `src/guides/${name}.md is listed in GUIDES but does not exist`);
 	assert.deepEqual(GUIDES.find(([name]) => name === 'navigation'), ['navigation', 'Navigation']);
+});
+
+// AGENTS.md: the agents guide as the package ships it. It is read as a file in
+// node_modules, with no site around it, so the front matter goes and a link to
+// another page becomes that page's address on the site.
+const agentsGuide = '---\nraw: true\ntitle: "Guide for AI agents"\nnav_order: 14\n---\n\n# Yeti for AI agents\n\n<p class="lede">Read this first.</p>\n\nSee [theming](theming.md), [the scheme button](../button.md#switch-light-and-dark-mode), [the site](https://foundationcss.com/yeti/) and [below](#more).\n\n```html\n<a href="page.md">kept</a>\n```\n';
+
+test('renderAgents drops the front matter and the lede markup', () => {
+	const out = renderAgents(agentsGuide, pkg);
+	assert.ok(out.startsWith('# Yeti for AI agents\n\nRead this first.\n'));
+	assert.ok(!out.includes('nav_order'));
+	assert.ok(!out.includes('<p'));
+	assert.ok(out.endsWith('```\n'));
+});
+
+test('renderAgents turns a link to another page into its address on the site', () => {
+	const out = renderAgents(agentsGuide, pkg);
+	assert.ok(out.includes('[theming](https://foundationcss.com/yeti/guides/theming/)'));
+	assert.ok(out.includes('[the scheme button](https://foundationcss.com/yeti/button/#switch-light-and-dark-mode)'));
+	assert.ok(out.includes('[the site](https://foundationcss.com/yeti/)'));
+	assert.ok(out.includes('[below](#more)'));
+	assert.ok(out.includes('<a href="page.md">kept</a>'), 'markup inside a code block is left alone');
+});
+
+test('the agents guide names only files the package holds, and no relative link survives in AGENTS.md', () => {
+	const guide = fs.readFileSync(path.join(REPO_ROOT, 'src/guides/agents.md'), 'utf8');
+	const real = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'package.json'), 'utf8'));
+	const out = renderAgents(guide, real);
+	assert.deepEqual([...out.matchAll(/\]\((?!https:\/\/|#)([^)]*)\)/g)].map((m) => m[1]), []);
+	// What the build writes into dist/, by the names build.js and its generators give them.
+	const held = new Set(['llms.txt', 'llms-full.txt', 'AGENTS.md', 'yeti.css', 'yeti.min.css', 'yeti.js', 'yeti.min.js', 'yeti.manifest.json', 'yeti.tokens.json', 'starter/index.html', 'starter/theme.css']);
+	const named = [...out.matchAll(/`dist\/([A-Za-z0-9_./-]+)`/g)].map((m) => m[1]);
+	assert.ok(named.length >= 4, 'the guide points at the lists in the package');
+	for (const name of named) assert.ok(held.has(name), `dist/${name} is not a file the package holds`);
 });

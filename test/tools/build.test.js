@@ -194,6 +194,21 @@ test('build copies themes to dist/themes', () => {
 	assert.ok(!fs.existsSync(path.join(root, 'dist/css/themes')));
 });
 
+test('build writes the agents guide to dist/AGENTS.md, without its front matter', () => {
+	const root = makeTree(treeWithPkg({ 'src/guides/agents.md': '---\nraw: true\ntitle: "Guide for AI agents"\n---\n\n# Yeti for AI agents\n\nSee [theming](theming.md).\n' }));
+	const r = build({ root });
+	assert.deepEqual(r.errors, []);
+	assert.ok(r.outputs.includes('AGENTS.md'));
+	assert.equal(fs.readFileSync(path.join(root, 'dist/AGENTS.md'), 'utf8'), '# Yeti for AI agents\n\nSee [theming](https://foundationcss.com/yeti/guides/theming/).\n');
+});
+
+test('a tree with no agents guide builds with no AGENTS.md', () => {
+	const root = makeTree(treeWithPkg());
+	const r = build({ root });
+	assert.ok(!r.outputs.includes('AGENTS.md'));
+	assert.equal(fs.existsSync(path.join(root, 'dist/AGENTS.md')), false);
+});
+
 test('build copies the starter to dist/starter and not into dist/css', () => {
 	const root = makeTree(treeWithPkg({ 'src/starter/index.html': '<!doctype html>\n<title>x</title>\n', 'src/starter/theme.css': '/* :root { } */\n' }));
 	const r = build({ root });
