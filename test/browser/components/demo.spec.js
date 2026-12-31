@@ -162,11 +162,66 @@ test.describe('demo', () => {
 		expect(rendered).toEqual({ card: true, styled: true });
 	});
 
+	// The fixture as another site would serve it: the page's stylesheet link
+	// rewritten on its way to the browser.
+	const openLinking = async (page, href) => {
+		await page.route('**/fixtures/components/demo.html', async (route) => {
+			const response = await route.fetch();
+			const html = await response.text();
+			expect(html).toContain('href="../../../../src/yeti.css"');
+			await route.fulfill({ response, body: html.replace('href="../../../../src/yeti.css"', `href="${href}"`) });
+		});
+		await open(page);
+	};
+
+	test('a stylesheet link that carries a cache key is still the page\'s own, and the frame keeps the key', async ({ page }) => {
+		await openLinking(page, '../../../../src/yeti.css?v=75f0c978');
+		await page.waitForFunction(() => document.getElementById('scripted-frame').hasAttribute('srcdoc'));
+		const srcdoc = await page.getAttribute('#scripted-frame', 'srcdoc');
+		expect(srcdoc).toContain('<link rel="stylesheet" href="http://localhost:4173/src/yeti.css?v=75f0c978">');
+		expect(srcdoc).toContain('<base href="http://localhost:4173/src/">');
+		expect(srcdoc).toContain('<script type="module" src="http://localhost:4173/src/yeti.js"></script>');
+		// The framed example is styled: the body's padding is a Yeti token.
+		await page.waitForFunction(() => document.getElementById('scripted-frame').contentDocument?.querySelector('.card'));
+		await expect.poll(() => page.evaluate(() => {
+			const doc = document.getElementById('scripted-frame').contentDocument;
+			return parseFloat(doc.defaultView.getComputedStyle(doc.body).paddingTop);
+		})).toBeGreaterThan(0);
+	});
+
+	test('beside the minified stylesheet the frame loads the minified modules', async ({ page }) => {
+		// There is no minified file among the sources; the unminified one answers for it.
+		await page.route('**/src/yeti.min.css', (route) => route.continue({ url: 'http://localhost:4173/src/yeti.css' }));
+		await openLinking(page, '../../../../src/yeti.min.css');
+		await page.waitForFunction(() => document.getElementById('scripted-frame').hasAttribute('srcdoc'));
+		const srcdoc = await page.getAttribute('#scripted-frame', 'srcdoc');
+		expect(srcdoc).toContain('<link rel="stylesheet" href="http://localhost:4173/src/yeti.min.css">');
+		expect(srcdoc).toContain('<script type="module" src="http://localhost:4173/src/yeti.min.js"></script>');
+		// A figure that names its own stylesheet is still given yeti.js beside it.
+		expect(await page.getAttribute('#created-box > iframe', 'srcdoc')).toContain('src="http://localhost:4173/src/yeti.js"');
+	});
+
 	test('the module makes the frame for an empty box, titled from the marker, honouring data-stylesheet', async ({ page }) => {
 		await open(page);
 		await page.waitForFunction(() => document.querySelector('#created-box > iframe[srcdoc]'));
 		expect(await page.getAttribute('#created-box > iframe', 'title')).toBe('Created, live');
 		expect(await page.getAttribute('#created-box > iframe', 'srcdoc')).toContain('<link rel="stylesheet" href="/src/yeti.css">');
+	});
+
+	test('a frame the author pointed at a page keeps that page, with the code under it or not', async ({ page }) => {
+		await open(page);
+		await page.evaluate(() => {
+			const wrap = document.createElement('div');
+			wrap.innerHTML = `<figure class="demo" id="pointed" data-height="sm">
+				<div data-preview="Pointed" id="pointed-box"><iframe id="pointed-frame" title="Pointed, live" src="/test/browser/smoke.html"></iframe></div>
+				<details><summary>View Code</summary><pre><code>&lt;p&gt;The source the page was built from, not the page.&lt;/p&gt;</code></pre></details>
+			</figure>`;
+			document.getElementById('stage').append(wrap);
+		});
+		// The grip is put on after the frame is seen to, so once it is there the module is done.
+		await expect(page.locator('#pointed-box ~ [role="separator"]')).toHaveCount(1);
+		expect(await page.getAttribute('#pointed-frame', 'srcdoc')).toBeNull();
+		expect(await page.getAttribute('#pointed-frame', 'src')).toBe('/test/browser/smoke.html');
 	});
 
 	test('the module leaves a filled frame and direct markup alone', async ({ page }) => {

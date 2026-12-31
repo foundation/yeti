@@ -12,11 +12,12 @@ const context = vm.createContext({
 	MutationObserver: class { observe() {} },
 	ResizeObserver: class { observe() {} },
 	matchMedia: () => ({ matches: false, addEventListener() {} }),
+	URL,
 	Node: { ELEMENT_NODE: 1 },
 	getComputedStyle: () => ({ fontSize: '16px' }),
 });
 vm.runInContext(source, context);
-const { widthFromDrag, stepWidth, stopName, demoScheme, flipDemoScheme, forceMediaText } = context;
+const { widthFromDrag, stepWidth, stopName, demoScheme, flipDemoScheme, forceMediaText, isYetiStylesheet, modulesBeside } = context;
 
 const rem = 16;
 const stops = [['3xs', 8], ['2xs', 12], ['xs', 16], ['sm', 24], ['md', 32], ['lg', 48], ['xl', 64], ['2xl', 80]].map(([name, r]) => ({ name, px: r * rem }));
@@ -97,4 +98,29 @@ test('forcing a scheme rewrites only the scheme part of a media query', () => {
 	assert.equal(forceMediaText('(prefers-color-scheme:dark) and (min-width: 40em)', 'light'), `${off} and (min-width: 40em)`);
 	assert.equal(forceMediaText('(prefers-color-scheme: light), print and (prefers-color-scheme: dark)', 'light'), `${on}, print and ${off}`);
 	assert.equal(forceMediaText('(min-width: 40em)', 'dark'), '(min-width: 40em)');
+});
+
+test('the Yeti stylesheet is known by its file name, whatever follows it', () => {
+	for (const href of [
+		'https://example.com/css/yeti.css',
+		'https://example.com/yeti/yeti.css?v=75f0c978',
+		'https://example.com/yeti.css#top',
+		'https://cdn.jsdelivr.net/npm/@foundation/yeti@next/dist/yeti.min.css',
+		'https://example.com/yeti.min.css?v=2',
+	]) assert.equal(isYetiStylesheet(href), true, href);
+	for (const href of [
+		'https://example.com/css/site.css',
+		'https://example.com/not-yeti.css',
+		'https://example.com/yeti.css/print.css',
+		'https://example.com/site.css?file=yeti.css',
+		'https://example.com/yeti/',
+		'not an address',
+	]) assert.equal(isYetiStylesheet(href), false, href);
+});
+
+test('the modules beside a stylesheet are minified when it is', () => {
+	assert.equal(modulesBeside('https://example.com/dist/yeti.min.css'), 'yeti.min.js');
+	assert.equal(modulesBeside('https://example.com/dist/yeti.min.css?v=2'), 'yeti.min.js');
+	assert.equal(modulesBeside('https://example.com/dist/yeti.css?v=2'), 'yeti.js');
+	assert.equal(modulesBeside('https://example.com/theme/brand.css'), 'yeti.js');
 });

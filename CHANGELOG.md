@@ -8,6 +8,11 @@ What changed in each release of Yeti, and why. Until `7.0.0-beta.0` a name may s
 
 - **A demo can show its framed page light and dark.** `data-scheme="auto"` on a `figure.demo` makes `demo.js` add a button to the box's bar that shows that one frame in the other scheme; `light` and `dark` start it there. It is off unless the attribute is present. A frame with the attribute also follows the host page's own scheme button, in every browser: before, Chrome and Firefox did and Safari kept the frame on the system setting. It works for a Yeti page and for a page that keeps its dark version in `prefers-color-scheme` media rules, such as an email, and needs a frame the host can reach (same origin or `srcdoc`).
 
+### Fixed
+
+- **`demo.js` fills its frame on a page that links `yeti.min.css`, or `yeti.css` with a cache key.** The module looked for a stylesheet link ending in `yeti.css`, so a page on the minified stylesheet, which is what the install guide's CDN line loads, or one whose link reads `yeti.css?v=3`, got an empty frame unless every figure named a stylesheet with `data-stylesheet`. The stylesheet is now found by its file name, the cache key is kept in the frame's link, and a frame built beside `yeti.min.css` loads `yeti.min.js`.
+- **`demo.js` leaves a frame that has a `src` alone.** It treated only `srcdoc` as filled, so a frame pointed at a page, with code under the box, was overwritten by a frame built from that code.
+
 ## 7.0.0-alpha.5 (2026-12-31)
 
 ### Added

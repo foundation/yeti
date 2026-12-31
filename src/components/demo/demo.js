@@ -6,9 +6,10 @@
 // code still shows and the box stays empty, so nothing depends on it.
 //
 // The framed document is a whole Yeti page: the host page's own Yeti
-// stylesheet, found by its file name, unless the figure names another with
-// data-stylesheet, and yeti.js from the folder beside it, so an example that
-// needs a module has it. A host page in someone else's colors points at a
+// stylesheet, found by its file name, yeti.css or yeti.min.css, with or
+// without a cache key after it, unless the figure names another with
+// data-stylesheet, and yeti.js from the folder beside it, yeti.min.js beside
+// the minified stylesheet, so an example that needs a module has it. A host page in someone else's colors points at a
 // plain yeti.css that way; host yeti.js next to it.
 //
 // It also gives each box a grip on its end edge, a separator a mouse, a
@@ -74,8 +75,28 @@ function forceMediaText(text, want) {
 	return text.replace(/\(\s*prefers-color-scheme\s*:\s*(light|dark)\s*\)/gi, (test, scheme) => (scheme.toLowerCase() === want ? '(min-width: 0px)' : '(not (min-width: 0px))'));
 }
 
+// Finding the host's stylesheet, apart from the page for the same reason.
+
+// The file an address names, whatever follows the name: a site that busts
+// its cache writes yeti.css?v=75f0c978.
+function fileOf(href) {
+	return URL.canParse(href) ? new URL(href).pathname.split('/').pop() : '';
+}
+
+// Yeti's stylesheet, as the package ships it: bundled, or minified.
+function isYetiStylesheet(href) {
+	const file = fileOf(href);
+	return file === 'yeti.css' || file === 'yeti.min.css';
+}
+
+// The module bundle to load beside a stylesheet: a page on the minified
+// stylesheet has the minified modules next to it, and may have no others.
+function modulesBeside(href) {
+	return fileOf(href) === 'yeti.min.css' ? 'yeti.min.js' : 'yeti.js';
+}
+
 const stylesheetFor = (figure) => figure.dataset.stylesheet
-	|| document.querySelector('link[rel="stylesheet"][href$="yeti.css"]')?.href
+	|| [...document.querySelectorAll('link[rel="stylesheet"][href]')].find((link) => isYetiStylesheet(link.href))?.href
 	|| '';
 
 function fill(figure) {
@@ -89,15 +110,19 @@ function fill(figure) {
 		frame.title = `${box.dataset.preview || 'Example'}, live`;
 		box.append(frame);
 	}
-	// A frame the author already filled, or a box holding direct markup, is left alone.
-	if (!frame || frame.hasAttribute('srcdoc')) return;
+	// A frame the author already filled, with srcdoc or by pointing it at a
+	// page with src, is left alone: the code under such a frame may be the
+	// source its page was built from, not markup to show. So is a box
+	// holding direct markup.
+	if (!frame || frame.hasAttribute('srcdoc') || frame.hasAttribute('src')) return;
 	const href = stylesheetFor(figure);
 	if (!href) return;
 	// Relative paths in the example resolve beside the stylesheet, as the
 	// generator arranges, so a picture the docs host is found from any page.
 	// The stylesheet may itself be a relative path, so it is resolved first.
-	const base = new URL('.', new URL(href, document.baseURI)).href;
-	frame.srcdoc = `<base href="${base}"><link rel="stylesheet" href="${href}"><script type="module" src="${base}yeti.js"></script><body style="margin:0;padding:var(--yeti-space-md)">${code.textContent.trim()}`;
+	const address = new URL(href, document.baseURI).href;
+	const base = new URL('.', address).href;
+	frame.srcdoc = `<base href="${base}"><link rel="stylesheet" href="${href}"><script type="module" src="${base}${modulesBeside(address)}"></script><body style="margin:0;padding:var(--yeti-space-md)">${code.textContent.trim()}`;
 }
 
 // The width stops, in rem: the width tokens' defaults, the same thresholds
