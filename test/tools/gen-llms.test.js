@@ -123,6 +123,16 @@ test('the real file names the gap list once', () => {
 	assert.ok(out.length < 72000, `llms.txt is ${out.length} characters`);
 });
 
+// Measured in Chromium against dist/yeti.css: a stack's rows are 18px apart
+// with no data-gap, 24px with "lg" and 0 with "medium"; a button's fill is
+// transparent with data-variant="blue". The default is written for an element
+// with no attribute, so a wrong value loses it too.
+test('the preamble says what a value outside its list does: no rule matches and the default is lost too', () => {
+	const out = renderCompact(merged, pkg);
+	assert.ok(out.includes('the default does not apply either'));
+	assert.ok(!out.includes('so the default shows'));
+});
+
 test('the preamble does not send an agent to a file the package does not hold', () => {
 	const out = renderCompact(merged, pkg);
 	assert.ok(!out.includes('node bin/validate-html.js'));
