@@ -248,6 +248,67 @@ test('another open tab follows the choice, and a cleared store', async ({ contex
 	expect(otherErrors).toEqual([]);
 });
 
+// A page kept in the back-forward cache is frozen: it hears no storage event
+// while another page of the site changes the choice, and it is shown again as
+// it was. The browser says so with a pageshow whose persisted is true, which
+// is dispatched here by hand, with the store changed as that other page
+// would have left it.
+const comeBack = (page) => page.evaluate(() => { dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })); });
+
+test('a page brought back by the back button picks up a choice made while it was away', async ({ page }) => {
+	const errors = await visit(page);
+	await pressed(page, 'false');
+	await page.evaluate((key) => localStorage.setItem(key, 'dark'), KEY);
+	await comeBack(page);
+	await pinned(page, 'dark');
+	await pressed(page, 'true');
+	expect(await events(page)).toEqual([{ on: 'html', scheme: 'dark', auto: false }]);
+	// And one taken back while it was away.
+	await page.evaluate((key) => localStorage.removeItem(key), KEY);
+	await comeBack(page);
+	await auto(page);
+	await pressed(page, 'false');
+	expect(errors).toEqual([]);
+});
+
+test('a page shown for the first time is left as the module made it', async ({ page }) => {
+	const errors = await visit(page);
+	await pressed(page, 'false');
+	await page.evaluate((key) => {
+		localStorage.setItem(key, 'dark');
+		dispatchEvent(new PageTransitionEvent('pageshow', { persisted: false }));
+	}, KEY);
+	await auto(page);
+	expect(await events(page)).toEqual([]);
+	expect(errors).toEqual([]);
+});
+
+test('where storage is blocked a page brought back keeps the choice made on it', async ({ page }) => {
+	await page.addInitScript(() => {
+		const blocked = () => { throw new DOMException('The operation is insecure.', 'SecurityError'); };
+		for (const method of ['getItem', 'setItem', 'removeItem']) Storage.prototype[method] = blocked;
+	});
+	const errors = await visit(page);
+	await page.locator('#one').click();
+	await pinned(page, 'dark');
+	await comeBack(page);
+	await pinned(page, 'dark');
+	await pressed(page, 'true');
+	expect(errors).toEqual([]);
+});
+
+test('going back to the system on the scheme that already shows is still reported', async ({ context, page }) => {
+	const errors = await open(page, { system: 'dark', stored: 'dark' });
+	await pinned(page, 'dark');
+	const other = await context.newPage();
+	await visit(other, { system: 'dark' });
+	await other.evaluate((key) => localStorage.removeItem(key), KEY);
+	await auto(page);
+	await pressed(page, 'true');
+	expect(await events(page)).toEqual([{ on: 'html', scheme: 'dark', auto: true }]);
+	expect(errors).toEqual([]);
+});
+
 test('the page\'s colors follow the choice', async ({ page }) => {
 	const errors = await open(page);
 	await pressed(page, 'false');

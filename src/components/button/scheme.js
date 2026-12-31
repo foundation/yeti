@@ -145,13 +145,35 @@ if (!document[WIRED]) {
 		report();
 	});
 
-	// Another tab of this site made a choice, or took one back, or cleared the
-	// whole store, which is reported with no key at all.
-	addEventListener('storage', (event) => {
-		if (event.key !== KEY && event.key !== null) return;
-		const before = showing();
-		pin(validScheme(read()));
+	// What the store holds, put on the page: another page of this site made a
+	// choice or took one back. Whether the page follows the system is part of
+	// what is reported, so a choice taken back on the scheme that already
+	// shows is heard too.
+	const state = () => `${showing()} ${override() === null}`;
+	const follow = () => {
+		let raw;
+		try {
+			raw = localStorage.getItem(KEY);
+		} catch {
+			// A store that cannot be read says nothing, and the choice made on
+			// this page stands.
+			return;
+		}
+		const before = state();
+		pin(validScheme(raw));
 		sync();
-		if (showing() !== before) report();
+		if (state() !== before) report();
+	};
+
+	// Another tab did it, or cleared the whole store, which is reported with
+	// no key at all.
+	addEventListener('storage', (event) => {
+		if (event.key === KEY || event.key === null) follow();
+	});
+
+	// A page the back button brings back was frozen while that happened, and
+	// heard nothing. persisted is false the first time a page is shown.
+	addEventListener('pageshow', (event) => {
+		if (event.persisted) follow();
 	});
 }
