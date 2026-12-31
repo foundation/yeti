@@ -4,7 +4,7 @@ about: Something in Yeti is broken or behaves unexpectedly
 labels: bug
 ---
 
-<!-- Questions and help requests go to Discussions: https://github.com/foundation/yeti/discussions -->
+<!-- Questions and help requests go to Discord: https://static.foundationcss.com/discord -->
 
 **Yeti version**
 <!-- e.g. 7.0.0-alpha.3, or the commit hash -->

@@ -56,7 +56,7 @@ npm run fixtures          # then open http://localhost:4173/ to browse every fix
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Questions go to [Discussions](https://github.com/foundation/yeti/discussions); bugs and proposals go to Issues using the templates.
+See [CONTRIBUTING.md](CONTRIBUTING.md). Questions go to [Discord](https://static.foundationcss.com/discord); bugs and proposals go to Issues using the templates.
 
 ## License
 

@@ -4,7 +4,7 @@ about: Propose a layout, component, attribute, or token
 labels: enhancement
 ---
 
-<!-- Questions and help requests go to Discussions: https://github.com/foundation/yeti/discussions -->
+<!-- Questions and help requests go to Discord: https://static.foundationcss.com/discord -->
 
 **The problem**
 <!-- What can you not do today, or what is harder than it should be? -->
