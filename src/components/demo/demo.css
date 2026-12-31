@@ -6,7 +6,9 @@
    it, a grip on the box's end edge takes over the width for mouse, touch and
    keyboard, and is drawn at the end of this file. A bar across the top of
    the box names the example and, at its end, the width stop the box is at;
-   that label is in this file's second half. */
+   that label is in this file's second half. With data-scheme on the figure
+   the module adds a button to the bar, before that label, that shows the
+   framed page light or dark; its rules follow the label's. */
 @layer yeti.components {
 	.demo > * { margin: 0; }
 	.demo > figcaption {
@@ -178,6 +180,60 @@
 	/* --yeti-width-2xl (80rem) */
 	@container (inline-size >= 80rem) { .demo > [data-preview]::after { content: "2xl"; } }
 
+	/* The scheme button, which demo.js puts in a framed box when the figure
+	   carries data-scheme. It sits in the bar just before the stop label,
+	   which keeps the end of the bar as it has it on every other demo. The
+	   label's width changes with the stop it names, so the two are not
+	   placed by arithmetic: a box with the button gets two more columns,
+	   one for each, sized by what is in them, and the bar and the frame
+	   span all three. The button is as tall as the label, one line of the
+	   bar's text, and its ::after spreads the place a pointer can press to
+	   the bar's full height. A box with a frame holds nothing else, so a
+	   button beside the frame is this one; a button in direct markup is the
+	   example's own and is not touched. The drawing is the page scheme
+	   button's, a mask over the text color from the same two tokens, picked
+	   by aria-pressed, which the module sets true while the frame is dark:
+	   the frame's scheme, not the page's, so the page's own switch is not
+	   asked. */
+	.demo > [data-preview]:has(> iframe):has(> button) { grid-template-columns: 1fr auto auto; }
+	.demo > [data-preview]:has(> iframe):has(> button)::before { grid-area: 1 / 1 / 2 / -1; }
+	.demo > [data-preview]:has(> iframe):has(> button)::after { grid-area: 1 / 3; }
+	.demo > [data-preview]:has(> button) > iframe { grid-area: 2 / 1 / 3 / -1; }
+	.demo > [data-preview]:has(> iframe) > button {
+		grid-area: 1 / 2;
+		position: relative;
+		z-index: 1;
+		align-self: start;
+		display: grid;
+		place-items: center;
+		inline-size: 1lh;
+		block-size: 1lh;
+		margin-block-start: var(--yeti-space-xs);
+		margin-inline-end: var(--yeti-space-xs);
+		padding: 0;
+		border: 0;
+		border-radius: var(--yeti-demo-radius);
+		background: none;
+		color: var(--yeti-color-text-muted);
+		font-size: var(--yeti-text-sm);
+		line-height: var(--yeti-leading-md);
+		cursor: pointer;
+	}
+	.demo > [data-preview]:has(> iframe) > button:is(:hover, :focus-visible) { color: var(--yeti-color-text); }
+	.demo > [data-preview]:has(> iframe) > button::before {
+		content: "";
+		inline-size: 1em;
+		block-size: 1em;
+		background-color: currentColor;
+		mask: var(--yeti-scheme-icon-light) center / contain no-repeat;
+	}
+	.demo > [data-preview]:has(> iframe) > button[aria-pressed="true"]::before { mask-image: var(--yeti-scheme-icon-dark); }
+	.demo > [data-preview]:has(> iframe) > button::after {
+		content: "";
+		position: absolute;
+		inset: calc(-1 * var(--yeti-space-xs));
+	}
+
 	/* The grip, which demo.js inserts right after the box as a separator.
 	   Where it sits: the box scrolls, so anything inside it is clipped at the
 	   padding edge and could never straddle the border, and would scroll away
@@ -249,5 +305,10 @@
 			outline-color: CanvasText;
 		}
 		.demo > [data-preview] ~ [role="separator"]:is(:hover, :focus-visible, :active) { --_yeti-demo-grip: Highlight; }
+		/* The scheme button's drawing is a masked background too. */
+		.demo > [data-preview]:has(> iframe) > button::before {
+			forced-color-adjust: none;
+			background-color: ButtonText;
+		}
 	}
 }

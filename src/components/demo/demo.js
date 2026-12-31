@@ -15,6 +15,10 @@
 // finger or the keyboard can move, because the browser's own resize corner
 // is invisible in Safari and does nothing for touch or keys. Without the
 // module the box keeps that native corner.
+//
+// A figure that carries data-scheme also gets a button in its bar that shows
+// the framed page light or dark, that frame alone. Without the attribute
+// there is no button and the frame is left to the browser.
 // Safe on pages with no demo, and demos added later are filled as they land.
 
 // The resize logic, kept apart from the page so a Node test can call it.
@@ -46,6 +50,28 @@ function stopName(px, stops) {
 	let name = 'xs';
 	for (const stop of stops) if (stop.px >= floor && px >= stop.px) name = stop.name;
 	return name;
+}
+
+// The scheme logic, apart from the page for the same reason.
+
+// What a figure's data-scheme may say: follow the host page, or show the
+// frame light or dark. Anything else, absent included, is no switch at all.
+function demoScheme(value) {
+	return value === 'auto' || value === 'light' || value === 'dark' ? value : null;
+}
+
+// A press takes the other scheme. When that is what the host page shows
+// anyway there is nothing left to override, and the frame follows again.
+function flipDemoScheme(showing, host) {
+	const scheme = showing === 'dark' ? 'light' : 'dark';
+	return scheme === host ? 'auto' : scheme;
+}
+
+// A media query with its color-scheme test answered: the test for the wanted
+// scheme becomes one that always holds and the other one that never does,
+// and the rest of the query, a width or a media type, is left as written.
+function forceMediaText(text, want) {
+	return text.replace(/\(\s*prefers-color-scheme\s*:\s*(light|dark)\s*\)/gi, (test, scheme) => (scheme.toLowerCase() === want ? '(min-width: 0px)' : '(not (min-width: 0px))'));
 }
 
 const stylesheetFor = (figure) => figure.dataset.stylesheet
@@ -160,9 +186,145 @@ function grip(figure) {
 	});
 }
 
+// The scheme switch. A frame takes its scheme from the browser, and browsers
+// disagree: Chromium and Firefox hand a frame the scheme of the page around
+// it, Safari hands it the system's. So the switch does not ask the browser.
+// It writes the scheme into the framed page: data-scheme on its root, which
+// is all a Yeti page needs, and, for a page that keeps its dark version in
+// media rules, an email for one, each prefers-color-scheme test answered in
+// place. The page's source is not touched, and a frame that follows a host
+// page that has made no choice is not touched at all.
+const systemDark = matchMedia('(prefers-color-scheme: dark)');
+const hostChoice = () => {
+	const scheme = document.documentElement.dataset.scheme;
+	return scheme === 'light' || scheme === 'dark' ? scheme : null;
+};
+const hostShowing = () => hostChoice() ?? (systemDark.matches ? 'dark' : 'light');
+const asksScheme = (text) => /prefers-color-scheme/i.test(text);
+// Per figure: its button and frame, the framed document last seen, and what
+// that document said before anything in it was changed.
+const switches = new WeakMap();
+
+function forceScheme(state, doc, want) {
+	// Nothing asked and nothing to give back: the framed page is not read.
+	if (!want && !state.forced) return;
+	state.forced = want;
+	const root = doc.documentElement;
+	// Each query is kept as written, so a second press starts from the
+	// author's words and the frame can be given back exactly as it was.
+	const answer = (holder, read, write) => {
+		const was = state.was.get(holder) ?? read();
+		if (!asksScheme(was)) return;
+		state.was.set(holder, was);
+		write(want ? forceMediaText(was, want) : was);
+	};
+	const walk = (holder) => {
+		const list = holder.media;
+		if (list) answer(list, () => list.mediaText, (text) => { list.mediaText = text; });
+		let rules;
+		try {
+			rules = holder.cssRules;
+		} catch {
+			// A stylesheet from another origin cannot be read; it keeps
+			// following the browser.
+			return;
+		}
+		for (const rule of rules ?? []) {
+			walk(rule);
+			// An @import brings a stylesheet of its own.
+			if (rule.styleSheet) walk(rule.styleSheet);
+		}
+	};
+	for (const sheet of doc.styleSheets) walk(sheet);
+	// A picture that swaps its file by scheme, a logo for the dark version.
+	for (const source of doc.querySelectorAll('source[media]')) answer(source, () => source.media, (text) => { source.media = text; });
+
+	if (want) {
+		if (root.dataset.scheme !== want) {
+			root.dataset.scheme = want;
+			state.marked = true;
+		}
+	} else if (state.marked) {
+		root.removeAttribute('data-scheme');
+		state.marked = false;
+	}
+	// The canvas and the browser's own controls follow color-scheme. Only a
+	// page that says it has both schemes is pinned to one: a Yeti page has
+	// settled it from data-scheme already, and a page that never offered a
+	// dark version keeps its light canvas, as it does on a dark system.
+	if (state.pinned) root.style.removeProperty('color-scheme');
+	state.pinned = false;
+	if (want) {
+		const offers = `${doc.defaultView.getComputedStyle(root).colorScheme} ${doc.querySelector('meta[name="color-scheme" i]')?.content ?? ''}`;
+		if (/\blight\b/i.test(offers) && /\bdark\b/i.test(offers)) {
+			root.style.colorScheme = want;
+			state.pinned = true;
+		}
+	}
+}
+
+function applyScheme(figure) {
+	const state = switches.get(figure);
+	if (!state) return;
+	const { button, frame, box } = state;
+	const scheme = demoScheme(figure.dataset.scheme);
+	// Null for a frame from another origin, a sandboxed one included: there
+	// is nothing the page can do for it, so it gets no button to press.
+	const doc = frame.contentDocument;
+	// A document that is still arriving has no root element yet. It is left
+	// alone, button and all, and the frame's load brings this back.
+	const arrived = Boolean(doc?.documentElement);
+	if (!scheme || !doc) button.remove();
+	else if (arrived && !button.isConnected) box.prepend(button);
+	if (!arrived) return;
+	if (doc !== state.doc) {
+		Object.assign(state, { doc, was: new Map(), forced: null, marked: false, pinned: false });
+		// A framed Yeti page that loads the scheme module follows the host's
+		// stored choice by itself, and takes its own data-scheme away when
+		// that choice is taken back; the frame's scheme is put back on.
+		state.watch?.disconnect();
+		state.watch = new MutationObserver(() => applyScheme(figure));
+		state.watch.observe(doc.documentElement, { attributes: true, attributeFilter: ['data-scheme'] });
+	}
+	const host = hostShowing();
+	const showing = !scheme || scheme === 'auto' ? host : scheme;
+	forceScheme(state, doc, scheme && (scheme !== 'auto' || hostChoice()) ? showing : null);
+	// Pressed while the frame is dark, as the page's own scheme button is.
+	button.setAttribute('aria-pressed', String(showing === 'dark'));
+}
+
+function schemeSwitch(figure) {
+	if (switches.has(figure) || !demoScheme(figure.dataset.scheme)) return applyScheme(figure);
+	const box = figure.querySelector(':scope > [data-preview]');
+	const frame = box?.querySelector(':scope > iframe');
+	// Direct markup is the host page's own and follows the host's scheme.
+	if (!frame) return;
+	const button = document.createElement('button');
+	button.type = 'button';
+	button.title = `${box.dataset.preview || 'Example'} in dark mode`;
+	button.setAttribute('aria-label', button.title);
+	button.addEventListener('click', () => {
+		const host = hostShowing();
+		const scheme = demoScheme(figure.dataset.scheme) ?? 'auto';
+		figure.dataset.scheme = flipDemoScheme(scheme === 'auto' ? host : scheme, host);
+		applyScheme(figure);
+	});
+	switches.set(figure, { button, frame, box });
+	// The framed page arrives later than the frame, and may be replaced.
+	frame.addEventListener('load', () => applyScheme(figure));
+	applyScheme(figure);
+}
+
+const applySchemes = () => document.querySelectorAll('.demo[data-scheme]').forEach(applyScheme);
+// A frame that follows the host hears the host's own choice, and the
+// system's when the host has made none.
+new MutationObserver(applySchemes).observe(document.documentElement, { attributes: true, attributeFilter: ['data-scheme'] });
+systemDark.addEventListener('change', applySchemes);
+
 const enhance = (figure) => {
 	fill(figure);
 	grip(figure);
+	schemeSwitch(figure);
 };
 const enhanceAll = (root) => root.querySelectorAll?.('.demo').forEach(enhance);
 enhanceAll(document);
@@ -173,3 +335,7 @@ new MutationObserver((records) => {
 		enhanceAll(node);
 	}
 }).observe(document.body, { childList: true, subtree: true });
+// A figure given data-scheme later, or one whose value a script changes.
+new MutationObserver((records) => {
+	for (const { target } of records) if (target.matches('.demo')) schemeSwitch(target);
+}).observe(document.body, { attributes: true, attributeFilter: ['data-scheme'], subtree: true });

@@ -87,9 +87,31 @@ The module also puts a grip on each box's end edge, a small pill halfway down it
 </figure>
 ```
 
+### Light and dark
+
+A frame takes its scheme from the browser, and browsers do not agree: Chrome and Firefox hand a frame the scheme of the page around it, Safari hands it the visitor's system setting. So a framed page with a dark version, an email, say, could not be shown both ways, and on a site with a [scheme button](button.md#switch-light-and-dark-mode) it followed that button in some browsers only. Put `data-scheme="auto"` on the figure and the module adds a button to the bar, just before the width label: a sun while the frame is light, a moon while it is dark. A press shows that one frame in the other scheme and leaves the page and every other demo alone. A press that lands on what the host page shows takes the override away, and the frame follows the host again. Nothing is stored; a reload starts from the attribute.
+
+```html
+<figure class="demo" data-scheme="auto" data-height="xl">
+	<div data-preview="Newsletter"><iframe title="Newsletter, live" src="newsletter.html"></iframe></div>
+</figure>
+```
+
+| `data-scheme` | The frame |
+| --- | --- |
+| absent | No button. The frame is left to the browser, as before. |
+| `auto` | Follows the host page: its scheme button when the visitor has pressed it, else the system. The same in every browser. |
+| `light`, `dark` | Starts in that scheme, whatever the host shows. |
+
+The module writes the attribute as the reader presses, so `data-scheme` on the figure always says what the frame shows, and a script that sets it changes the frame. The button is off unless the attribute is there.
+
+The scheme is written into the framed page, not asked of the browser. A Yeti page needs only `data-scheme` on its root, which the module sets. A page that keeps its dark version in `@media (prefers-color-scheme: dark)` rules, which is how an email does it, has each of those tests answered in place, in a rule, an `@import`, a `<link media>` or a `<source media>` inside a `picture`, and the rest of the query is left as written. The page's source is not changed, and a frame that follows a host with no choice made is not touched at all.
+
+Three limits. The page must be one the host can reach: its own origin, or `srcdoc`. A frame from another origin, a sandboxed one included, gets no button. A stylesheet the framed page loads from another origin cannot be read and keeps following the browser. And a script inside the frame that asks `matchMedia` still hears the browser's answer.
+
 ## Accessibility
 
-Give the frame a `title`. Give a box holding direct markup `tabindex="0"`: markup taller than the box scrolls, and a scrollable region must be reachable from the keyboard. A framed box does not need one, because the iframe fills it exactly and it never scrolls. With the module, the grip is a separator in the tab order, named "Resize" and the example's name, that the arrow keys, Home and End move, and it announces the width stop and the width in pixels. Without it the handle is the browser's, which means a mouse or a trackpad; a keyboard or touch reader sees the demo at its starting size. Either way the code is there, and a demo must never be the only place the markup lives. The bar and the stop label are generated content and are not announced: the name in `data-preview` is a visual heading for the box, and the iframe's `title` carries the same name to assistive tech. The bar stays put while direct markup scrolls beneath it.
+Give the frame a `title`. Give a box holding direct markup `tabindex="0"`: markup taller than the box scrolls, and a scrollable region must be reachable from the keyboard. A framed box does not need one, because the iframe fills it exactly and it never scrolls. With the module, the grip is a separator in the tab order, named "Resize" and the example's name, that the arrow keys, Home and End move, and it announces the width stop and the width in pixels. Without it the handle is the browser's, which means a mouse or a trackpad; a keyboard or touch reader sees the demo at its starting size. The scheme button is a real button in the tab order, ahead of the frame, named with the example's name and "in dark mode"; `aria-pressed` is true while the frame is dark, so it is announced as a toggle. Either way the code is there, and a demo must never be the only place the markup lives. The bar and the stop label are generated content and are not announced: the name in `data-preview` is a visual heading for the box, and the iframe's `title` carries the same name to assistive tech. The bar stays put while direct markup scrolls beneath it.
 
 ## Attributes
 
@@ -101,6 +123,7 @@ Give the frame a `title`. Give a box holding direct markup `tabindex="0"`: marku
 | `data-width` | enum | `3xs`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl` |  | The preview box's starting width, before the reader drags it. Full width when absent. |
 | `data-resize` | enum | `width`, `both` | `width` | Which way the reader can drag the box: its width only, or both width and height. |
 | `data-stylesheet` | string |  |  | Read by the module: the stylesheet the frame it builds should load, when it is not the host page's own yeti.css; yeti.js is expected beside it. |
+| `data-scheme` | enum | `auto`, `light`, `dark` |  | Read by the module, on a framed demo: adds a button to the bar that shows the framed page light or dark, that frame alone. auto follows the host page until the button is pressed; light and dark start the frame in that scheme. The module writes the value as the reader presses. Absent, there is no button and the frame is left to the browser. |
 
 </div>
 
@@ -121,6 +144,7 @@ Attributes that descendants carry, not the root.
 - `> figcaption`: 0 to 1. A title for the demo, above the box.
 - `> [data-preview]`: exactly 1. The resizable box: a bar naming the example across the top, then the example. Holds an iframe with the example in srcdoc, or the example's markup directly on a page that already loads Yeti. A box holding direct markup carries tabindex="0" because it scrolls; a framed box does not need one, because the iframe fills it exactly.
 - `> [data-preview] > iframe`: 0 to 1. The framed example, loading yeti.css and yeti.js alone so the host page's styles never reach it and every module is present. Needs a title. With the module, an iframe without srcdoc, or an empty box, is filled from the code under the box.
+- `> [data-preview] > button`: 0 to 1. Added by the module beside the frame when the figure carries data-scheme: the button that shows the framed page light or dark. Not written by hand.
 - `> details`: 0 to 1. The code, collapsed: a summary reading View Code, plain text that underlines under the pointer, and a pre.
 
 ## Tokens
@@ -133,24 +157,26 @@ Attributes that descendants carry, not the root.
 | `--yeti-height-md` | Box height at data-height="md" and by default. The sm, lg, and xl stops of the same family are read through the shared height mapping in layouts/attributes.css, not by this file. |
 | `--yeti-height-sm` | The shortest the box can be dragged when data-resize allows height. |
 | `--yeti-demo-border` | The box's edge, and the rule under the bar. |
-| `--yeti-demo-radius` | The box's corner, and the stop label's. |
+| `--yeti-demo-radius` | The box's corner, the stop label's, and the scheme button's focus ring. |
 | `--yeti-demo-label` | Surface of the bar. |
-| `--yeti-color-text` | The bar's text, the summary's under the pointer, and the tint mixed into the stop label's surface. |
+| `--yeti-color-text` | The bar's text, the summary's and the scheme button's under the pointer, and the tint mixed into the stop label's surface. |
 | `--yeti-weight-strong` | Weight of the example's name in the bar. |
 | `--yeti-control-border` | The rule under the summary when the pointer reaches it. |
 | `--yeti-width-xs` | The narrowest the box can be dragged. |
 | `--yeti-border-width` | Width of the box's edge, the bar's rule, and the summary's underline. |
-| `--yeti-space-xs` | Clearance direct markup keeps from the box's resize grip; the bar's block padding; the stop label's offset and inline padding. |
+| `--yeti-space-xs` | Clearance direct markup keeps from the box's resize grip; the bar's block padding; the stop label's offset and inline padding; the scheme button's offset, and the gap between it and the label. |
 | `--yeti-space-sm` | The bar's inline padding, and the stop label's inset from the end. |
-| `--yeti-text-sm` | Text size of the caption, the bar, the stop label, and the summary. |
-| `--yeti-color-text-muted` | The caption's color, the stop label's, and the summary's at rest. |
+| `--yeti-text-sm` | Text size of the caption, the bar, the stop label, and the summary; the scheme button's drawing is one em of it. |
+| `--yeti-color-text-muted` | The caption's color, the stop label's, and the summary's and the scheme button's at rest. |
 | `--yeti-font-mono` | The stop label's typeface, so it reads as a readout, not prose. |
-| `--yeti-leading-md` | Line height of the bar and the stop label. |
+| `--yeti-leading-md` | Line height of the bar and the stop label, and the scheme button's width and height. |
 | `--yeti-color-border-strong` | The grip at rest. |
 | `--yeti-color-focus` | The grip and the box's end edge while the grip is hovered, focused or dragged. |
 | `--yeti-color-surface` | The two short lines across the grip. |
 | `--yeti-radius-full` | The grip's pill shape. |
 | `--yeti-duration-fast` | The grip's and the edge's color change when engaged. |
+| `--yeti-scheme-icon-light` | What the scheme button in the bar draws while the frame is light: the scheme button's own token. |
+| `--yeti-scheme-icon-dark` | What the scheme button in the bar draws while the frame is dark: the scheme button's own token. |
 
 </div>
 
@@ -168,7 +194,7 @@ Attributes that descendants carry, not the root.
 
 ## Accessibility
 
-- Give the iframe a title. Give a box holding direct markup tabindex="0": markup taller than the box scrolls, and a scrollable region must be reachable from the keyboard. A framed box does not need one, because the iframe fills it exactly and it never scrolls. With the module, the box's width is moved by a grip, a separator named "Resize" and the example's name, valued in pixels with the width stop as its text, that a mouse, a finger or the keyboard can move. Without it the resize handle is the browser's; a keyboard or touch reader then sees the demo at its starting size. Either way the code is there, so a demo must never be the only place the markup appears. The bar and the stop label are generated content and are not announced; the name in data-preview is a visual heading for the box, and the iframe's title carries the same name to assistive tech. A frame the module creates is titled from that name too.
+- Give the iframe a title. Give a box holding direct markup tabindex="0": markup taller than the box scrolls, and a scrollable region must be reachable from the keyboard. A framed box does not need one, because the iframe fills it exactly and it never scrolls. With the module, the box's width is moved by a grip, a separator named "Resize" and the example's name, valued in pixels with the width stop as its text, that a mouse, a finger or the keyboard can move. Without it the resize handle is the browser's; a keyboard or touch reader then sees the demo at its starting size. Either way the code is there, so a demo must never be the only place the markup appears. The bar and the stop label are generated content and are not announced; the name in data-preview is a visual heading for the box, and the iframe's title carries the same name to assistive tech. A frame the module creates is titled from that name too. With data-scheme and the module, the bar holds a real button, named with the example's name and "in dark mode", whose aria-pressed is true while the frame is dark.
 
 <div class="scroller" role="region" aria-label="Demo keyboard shortcuts" tabindex="0" markdown="1">
 
@@ -177,6 +203,7 @@ Attributes that descendants carry, not the root.
 | `Enter / Space` | On the summary, opens or closes the code. |
 | `Arrow Right / Arrow Left` | On the grip (with the module), widens or narrows the box to the next width stop; mirrored in a right-to-left page. |
 | `Home / End` | On the grip (with the module), takes the box to its narrowest or widest. |
+| `Enter / Space` | On the scheme button (with the module and data-scheme), shows the framed page in the other scheme; a press that lands on what the host page shows lets the frame follow the host again. |
 
 </div>
 
