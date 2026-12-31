@@ -4,6 +4,8 @@ What changed in each release of Yeti, and why. Until `7.0.0-beta.0` a name may s
 
 ## Unreleased
 
+## 7.0.0-alpha.5 (2026-12-31)
+
 ### Added
 
 - **A button that switches light and dark.** `<button class="button" data-action="scheme">` flips the page between light and dark and remembers the choice. The page follows the visitor's system until they press it, and a press that lands on what the system shows anyway puts the page back to following it, so there is no third state to learn. The module is `scheme.js`, which `yeti.js` holds. It puts `data-scheme` on the root, stores the choice in `localStorage` as `yeti-scheme`, follows other tabs and a page brought back by the back button, and dispatches `yeti:scheme` with `{ scheme, auto }`.
