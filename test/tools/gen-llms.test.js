@@ -75,6 +75,60 @@ test('every enumerated value appears and the default is marked exactly once per 
 	assert.equal((line.match(/\(default\)/g) || []).length, 1);
 });
 
+// A list that several attributes take is written once and named at each use:
+// the 37 gap values, written out for every layout, were a tenth of the file.
+const steps = ['none', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
+const enumAttr = (name, vocabulary, values, def) => ({ name, type: 'enum', vocabulary, values, default: def, description: `About ${name}.` });
+const part = (name, attributes, markers = []) => ({ ...merged.pill, name, class: name, attributes, markers });
+const sharing = {
+	one: part('one', [enumAttr('data-gap', 'gap', steps, 'c'), enumAttr('data-align', 'align', ['start', 'end'], 'start'), enumAttr('data-paint', 'paint', [...steps, 'i', 'j'], undefined)]),
+	two: part('two', [enumAttr('data-gap', 'gap', steps, undefined), enumAttr('data-align', 'align', ['start', 'end'], undefined)], [{ name: 'data-row-gap', type: 'enum', vocabulary: 'gap', values: steps, on: '> *', description: 'A row.' }]),
+};
+
+test('a long list that several attributes take is written once and named at each use', () => {
+	for (const out of [renderCompact(sharing, pkg), renderFull(sharing, [], {}, pkg)]) {
+		assert.equal(out.split('none | a | b | c | d | e | f | g | h').length - 1, 2, 'once for gap, and once inside the longer paint list');
+		assert.ok(out.includes('- <gap>: none | a | b | c | d | e | f | g | h\n'));
+		assert.ok(out.includes('- data-gap: <gap> (default c) — About data-gap.'));
+		assert.ok(out.includes('- data-gap: <gap> — About data-gap.'));
+		assert.ok(out.includes('- data-row-gap on > *: <gap> — A row.'));
+		assert.ok(out.indexOf('## Value lists') < out.indexOf('## one '), 'the lists come before the first component');
+		assert.ok(out.indexOf('## Value lists') > out.indexOf('## Before you write CSS'));
+	}
+});
+
+test('a short list, and a long one only one attribute takes, stay written out where they are used', () => {
+	const out = renderCompact(sharing, pkg);
+	assert.equal(out.match(/- data-align: start/g).length, 2);
+	assert.ok(out.includes('- data-align: start (default) | end — About data-align.'));
+	assert.ok(out.includes('- data-paint: none | a | b | c | d | e | f | g | h | i | j — About data-paint.'));
+	assert.ok(!out.includes('<align>'));
+	assert.ok(!out.includes('<paint>'));
+});
+
+test('a file with no shared list has no value lists section', () => {
+	assert.ok(!renderCompact(merged, pkg).includes('## Value lists'));
+});
+
+test('two attributes that name one vocabulary but take different values are both written out', () => {
+	const odd = { one: part('one', [enumAttr('data-gap', 'gap', steps, 'c')]), two: part('two', [enumAttr('data-gap', 'gap', [...steps, 'z'], 'c')]) };
+	const out = renderCompact(odd, pkg);
+	assert.ok(!out.includes('<gap>'));
+	assert.ok(out.includes('| h | z — About data-gap.'));
+});
+
+test('the real file names the gap list once', () => {
+	const out = fs.readFileSync(path.join(REPO_ROOT, 'docs', 'llms.txt'), 'utf8');
+	assert.equal(out.split('xs-sm | xs-md | xs-lg').length - 1, 2, 'the gap list, and the fit list that starts the same way');
+	assert.ok(out.length < 72000, `llms.txt is ${out.length} characters`);
+});
+
+test('the preamble does not send an agent to a file the package does not hold', () => {
+	const out = renderCompact(merged, pkg);
+	assert.ok(!out.includes('node bin/validate-html.js'));
+	assert.ok(out.includes('dist/yeti.manifest.json'));
+});
+
 test('the preamble says what an agent gets wrong without it', () => {
 	for (const out of [renderCompact(merged, pkg), renderFull(merged, tokens, docs, pkg)]) {
 		assert.ok(out.includes('Never set or read `--_yeti-*`'), 'private tokens');

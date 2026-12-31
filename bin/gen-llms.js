@@ -21,25 +21,59 @@ export const GUIDES = [['color', 'Color'], ['theming', 'Theming'], ['animations'
 const KIND_ORDER = { layout: 0, recipe: 1, component: 2, utility: 3 };
 const ordered = (merged) => Object.values(merged).sort((a, b) => (KIND_ORDER[a.kind] - KIND_ORDER[b.kind]) || a.name.localeCompare(b.name));
 
-function attributeLine(a) {
+// A list that several attributes take is written once, under "Value lists",
+// and named at each use as <gap>. The 37 gap values written out for every
+// layout were a tenth of the compact file. A short list stays where it is
+// used, because a name saves little there and costs a look elsewhere, and so
+// does a list only one attribute takes.
+const SHARED_LIST_MIN = 9;
+
+/** The vocabularies worth naming: name → values, in the order they are first used. */
+export function sharedLists(merged) {
+	const uses = new Map();
+	for (const c of ordered(merged)) {
+		for (const a of [...c.attributes, ...(c.markers ?? [])]) {
+			if (a.type !== 'enum' || !a.vocabulary) continue;
+			const key = a.values.join(' | ');
+			const seen = uses.get(a.vocabulary) ?? { key, values: a.values, count: 0, same: true };
+			seen.count += 1;
+			// One name for two different lists would be a lie about one of them.
+			if (seen.key !== key) seen.same = false;
+			uses.set(a.vocabulary, seen);
+		}
+	}
+	return new Map([...uses].filter(([, u]) => u.same && u.count > 1 && u.values.length >= SHARED_LIST_MIN).map(([name, u]) => [name, u.values]));
+}
+
+const listed = (a, lists) => a.vocabulary && lists.has(a.vocabulary);
+
+function attributeLine(a, lists) {
 	if (a.type === 'enum') {
+		if (listed(a, lists)) return `- ${a.name}: <${a.vocabulary}>${a.default === undefined ? '' : ` (default ${a.default})`} — ${a.description}`;
 		const values = a.values.map((v) => (v === a.default ? `${v} (default)` : v)).join(' | ');
 		return `- ${a.name}: ${values} — ${a.description}`;
 	}
 	return `- ${a.name} (${a.type}) — ${a.description}`;
 }
 
-function markerLine(m) {
+function markerLine(m, lists) {
 	const on = m.on ?? '> *';
-	if (m.type === 'enum') return `- ${m.name} on ${on}: ${m.values.join(' | ')} — ${m.description}`;
+	if (m.type === 'enum') return `- ${m.name} on ${on}: ${listed(m, lists) ? `<${m.vocabulary}>` : m.values.join(' | ')} — ${m.description}`;
 	return `- ${m.name} on ${on} (${m.type}) — ${m.description}`;
+}
+
+function listLines(lists) {
+	if (!lists.size) return [];
+	const lines = ['## Value lists', '', 'Lists that several attributes take, written once. An attribute below that says `<gap>` takes any one value of the gap list.', ''];
+	for (const [name, values] of lists) lines.push(`- <${name}>: ${values.join(' | ')}`);
+	return [...lines, ''];
 }
 
 function preamble(pkg) {
 	return [
 		`# Yeti ${pkg.version}`,
 		'',
-		`Yeti is a plain-CSS framework. Three rules cover every component: identity is a class (\`class="card"\`), configuration is a \`data-*\` attribute with a fixed value list (\`data-gap="md"\`), and state is native or ARIA (\`open\`, \`aria-current\`), never a class. Layouts arrange, recipes compose layouts, components are styled things. Every attribute below is validated: a value not in its list is an error. Rendered pages are checked with the same manifest by bin/validate-html.js in the Yeti repository (node bin/validate-html.js <dir> --manifest <path to yeti.manifest.json>); run it over built HTML before looking for a layout fault by hand. Docs: ${pkg.homepage}. Each component's guidance, every token's default and the color, theming, animation and navigation guides are in ${cdnUrl(pkg, 'llms-full.txt')}; it is large, so search it rather than reading it whole.`,
+		`Yeti is a plain-CSS framework. Three rules cover every component: identity is a class (\`class="card"\`), configuration is a \`data-*\` attribute with a fixed value list (\`data-gap="md"\`), and state is native or ARIA (\`open\`, \`aria-current\`), never a class. Layouts arrange, recipes compose layouts, components are styled things. Every attribute below takes only the values in its list: any other value is ignored by the stylesheet with no error, so the default shows and nothing says why. The same lists are in the package as dist/yeti.manifest.json, for a check of your own; compare an attribute against it before looking for a layout fault by hand. Docs: ${pkg.homepage}. Each component's guidance, every token's default and the color, theming, animation and navigation guides are in ${cdnUrl(pkg, 'llms-full.txt')}; it is large, so search it rather than reading it whole.`,
 		'',
 		'To begin a page, start from dist/starter/index.html, a complete and valid page (skip link, sticky nav, hero, card grid, prose, footer), and dist/starter/theme.css, the essential theme settings with their defaults, commented out. Copy both and delete what the page does not need.',
 		'',
@@ -67,10 +101,10 @@ function childLines(c) {
 	return ['', 'Children:', ...c.children.map((ch) => `- ${ch.selector}: at least ${ch.min}${ch.max === null ? '' : `, at most ${ch.max}`}. ${ch.description}`)];
 }
 
-function block(c) {
+function block(c, lists) {
 	const lines = [`## ${c.name} (${c.kind}, class="${c.class}")`, '', c.description];
-	if (c.attributes.length) { lines.push('', 'Attributes:'); for (const a of c.attributes) lines.push(attributeLine(a)); }
-	if (c.markers?.length) { lines.push('', 'On children:'); for (const m of c.markers) lines.push(markerLine(m)); }
+	if (c.attributes.length) { lines.push('', 'Attributes:'); for (const a of c.attributes) lines.push(attributeLine(a, lists)); }
+	if (c.markers?.length) { lines.push('', 'On children:'); for (const m of c.markers) lines.push(markerLine(m, lists)); }
 	for (const mod of c.js ?? []) {
 		lines.push('', `module: ${mod.module}${mod.optional ? ' (optional)' : ''}`);
 		for (const e of mod.events ?? []) lines.push(`- event ${e.name}${e.detail ? ` with detail ${e.detail}` : ''} — ${e.description}`);
@@ -87,15 +121,19 @@ export function renderCompact(merged, pkg, tokens = [], guides = []) {
 		for (const g of guides) lines.push(`- ${g.title}: ${new URL(`guides/${g.name}/`, pkg.homepage)}`);
 		lines.push('');
 	}
-	for (const c of ordered(merged)) lines.push(...block(c), ...childLines(c), '');
+	const lists = sharedLists(merged);
+	lines.push(...listLines(lists));
+	for (const c of ordered(merged)) lines.push(...block(c, lists), ...childLines(c), '');
 	if (tokens.length) lines.push('## Tokens', '', 'Every public custom property. llms-full.txt gives each one\'s default and meaning.', '', tokens.map((t) => t.name).join(' '));
 	return `${lines.join('\n').trimEnd()}\n`;
 }
 
 export function renderFull(merged, tokens, docsByName, pkg, guides = []) {
 	const lines = preamble(pkg);
+	const lists = sharedLists(merged);
+	lines.push(...listLines(lists));
 	for (const c of ordered(merged)) {
-		lines.push(...block(c));
+		lines.push(...block(c, lists));
 		const docs = (docsByName[c.name] ?? '').trim();
 		if (docs) lines.push('', docs.replace(/^## /gm, '### '));
 		lines.push(...childLines(c));
