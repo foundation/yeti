@@ -11,11 +11,12 @@ const context = vm.createContext({
 	document: { querySelectorAll: () => [], querySelector: () => null, body: {}, baseURI: 'http://localhost/', documentElement: {} },
 	MutationObserver: class { observe() {} },
 	ResizeObserver: class { observe() {} },
+	matchMedia: () => ({ matches: false, addEventListener() {} }),
 	Node: { ELEMENT_NODE: 1 },
 	getComputedStyle: () => ({ fontSize: '16px' }),
 });
 vm.runInContext(source, context);
-const { widthFromDrag, stepWidth, stopName } = context;
+const { widthFromDrag, stepWidth, stopName, demoScheme, flipDemoScheme, forceMediaText } = context;
 
 const rem = 16;
 const stops = [['3xs', 8], ['2xs', 12], ['xs', 16], ['sm', 24], ['md', 32], ['lg', 48], ['xl', 64], ['2xl', 80]].map(([name, r]) => ({ name, px: r * rem }));
@@ -72,4 +73,28 @@ test('below sm the name is xs, as the label reads', () => {
 	assert.equal(stopName(256, stops), 'xs');
 	assert.equal(stopName(100, stops), 'xs');
 	assert.equal(stopName(384, stops), 'sm');
+});
+
+test('data-scheme on a demo is auto, light or dark, and anything else is no switch', () => {
+	for (const value of ['auto', 'light', 'dark']) assert.equal(demoScheme(value), value);
+	for (const value of [undefined, '', 'Dark', 'system', 'true']) assert.equal(demoScheme(value), null, `for ${value}`);
+});
+
+test('a press takes the other scheme, and one that lands on what the host shows follows again', () => {
+	assert.equal(flipDemoScheme('light', 'light'), 'dark');
+	assert.equal(flipDemoScheme('dark', 'light'), 'auto');
+	assert.equal(flipDemoScheme('dark', 'dark'), 'light');
+	assert.equal(flipDemoScheme('light', 'dark'), 'auto');
+});
+
+test('forcing a scheme rewrites only the scheme part of a media query', () => {
+	const on = '(min-width: 0px)';
+	const off = '(not (min-width: 0px))';
+	assert.equal(forceMediaText('(prefers-color-scheme: dark)', 'dark'), on);
+	assert.equal(forceMediaText('(prefers-color-scheme: dark)', 'light'), off);
+	assert.equal(forceMediaText('(prefers-color-scheme: light)', 'dark'), off);
+	assert.equal(forceMediaText('screen and (prefers-color-scheme: dark)', 'dark'), `screen and ${on}`);
+	assert.equal(forceMediaText('(prefers-color-scheme:dark) and (min-width: 40em)', 'light'), `${off} and (min-width: 40em)`);
+	assert.equal(forceMediaText('(prefers-color-scheme: light), print and (prefers-color-scheme: dark)', 'light'), `${on}, print and ${off}`);
+	assert.equal(forceMediaText('(min-width: 40em)', 'dark'), '(min-width: 40em)');
 });

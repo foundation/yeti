@@ -513,6 +513,7 @@ Attributes:
 - data-width: 3xs | 2xs | xs | sm | md | lg | xl | 2xl — The preview box's starting width, before the reader drags it. Full width when absent.
 - data-resize: width (default) | both — Which way the reader can drag the box: its width only, or both width and height.
 - data-stylesheet (string) — Read by the module: the stylesheet the frame it builds should load, when it is not the host page's own yeti.css; yeti.js is expected beside it.
+- data-scheme: auto | light | dark — Read by the module, on a framed demo: adds a button to the bar that shows the framed page light or dark, that frame alone. auto follows the host page until the button is pressed; light and dark start the frame in that scheme. The module writes the value as the reader presses. Absent, there is no button and the frame is left to the browser.
 
 On children:
 - data-preview on > div (string) — Marks the resizable box and names the example; the bar across the top of the box shows the value. Direct markup taller than the box scrolls, so a box holding it carries tabindex="0" to stay reachable from the keyboard; a framed box does not.
@@ -523,6 +524,7 @@ Children:
 - > figcaption: at least 0, at most 1. A title for the demo, above the box.
 - > [data-preview]: at least 1, at most 1. The resizable box: a bar naming the example across the top, then the example. Holds an iframe with the example in srcdoc, or the example's markup directly on a page that already loads Yeti. A box holding direct markup carries tabindex="0" because it scrolls; a framed box does not need one, because the iframe fills it exactly.
 - > [data-preview] > iframe: at least 0, at most 1. The framed example, loading yeti.css and yeti.js alone so the host page's styles never reach it and every module is present. Needs a title. With the module, an iframe without srcdoc, or an empty box, is filled from the code under the box.
+- > [data-preview] > button: at least 0, at most 1. Added by the module beside the frame when the figure carries data-scheme: the button that shows the framed page light or dark. Not written by hand.
 - > details: at least 0, at most 1. The code, collapsed: a summary reading View Code, plain text that underlines under the pointer, and a pre.
 
 ## dialog (component, class="dialog")

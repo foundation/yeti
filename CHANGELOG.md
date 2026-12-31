@@ -4,6 +4,10 @@ What changed in each release of Yeti, and why. Until `7.0.0-beta.0` a name may s
 
 ## Unreleased
 
+### Added
+
+- **A demo can show its framed page light and dark.** `data-scheme="auto"` on a `figure.demo` makes `demo.js` add a button to the box's bar that shows that one frame in the other scheme; `light` and `dark` start it there. It is off unless the attribute is present. A frame with the attribute also follows the host page's own scheme button, in every browser: before, Chrome and Firefox did and Safari kept the frame on the system setting. It works for a Yeti page and for a page that keeps its dark version in `prefers-color-scheme` media rules, such as an email, and needs a frame the host can reach (same origin or `srcdoc`).
+
 ## 7.0.0-alpha.5 (2026-12-31)
 
 ### Added

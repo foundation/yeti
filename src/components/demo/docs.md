@@ -50,6 +50,28 @@ The module also puts a grip on each box's end edge, a small pill halfway down it
 </figure>
 ```
 
+### Light and dark
+
+A frame takes its scheme from the browser, and browsers do not agree: Chrome and Firefox hand a frame the scheme of the page around it, Safari hands it the visitor's system setting. So a framed page with a dark version, an email, say, could not be shown both ways, and on a site with a [scheme button](button.md#switch-light-and-dark-mode) it followed that button in some browsers only. Put `data-scheme="auto"` on the figure and the module adds a button to the bar, just before the width label: a sun while the frame is light, a moon while it is dark. A press shows that one frame in the other scheme and leaves the page and every other demo alone. A press that lands on what the host page shows takes the override away, and the frame follows the host again. Nothing is stored; a reload starts from the attribute.
+
+```html
+<figure class="demo" data-scheme="auto" data-height="xl">
+	<div data-preview="Newsletter"><iframe title="Newsletter, live" src="newsletter.html"></iframe></div>
+</figure>
+```
+
+| `data-scheme` | The frame |
+| --- | --- |
+| absent | No button. The frame is left to the browser, as before. |
+| `auto` | Follows the host page: its scheme button when the visitor has pressed it, else the system. The same in every browser. |
+| `light`, `dark` | Starts in that scheme, whatever the host shows. |
+
+The module writes the attribute as the reader presses, so `data-scheme` on the figure always says what the frame shows, and a script that sets it changes the frame. The button is off unless the attribute is there.
+
+The scheme is written into the framed page, not asked of the browser. A Yeti page needs only `data-scheme` on its root, which the module sets. A page that keeps its dark version in `@media (prefers-color-scheme: dark)` rules, which is how an email does it, has each of those tests answered in place, in a rule, an `@import`, a `<link media>` or a `<source media>` inside a `picture`, and the rest of the query is left as written. The page's source is not changed, and a frame that follows a host with no choice made is not touched at all.
+
+Three limits. The page must be one the host can reach: its own origin, or `srcdoc`. A frame from another origin, a sandboxed one included, gets no button. A stylesheet the framed page loads from another origin cannot be read and keeps following the browser. And a script inside the frame that asks `matchMedia` still hears the browser's answer.
+
 ## Accessibility
 
-Give the frame a `title`. Give a box holding direct markup `tabindex="0"`: markup taller than the box scrolls, and a scrollable region must be reachable from the keyboard. A framed box does not need one, because the iframe fills it exactly and it never scrolls. With the module, the grip is a separator in the tab order, named "Resize" and the example's name, that the arrow keys, Home and End move, and it announces the width stop and the width in pixels. Without it the handle is the browser's, which means a mouse or a trackpad; a keyboard or touch reader sees the demo at its starting size. Either way the code is there, and a demo must never be the only place the markup lives. The bar and the stop label are generated content and are not announced: the name in `data-preview` is a visual heading for the box, and the iframe's `title` carries the same name to assistive tech. The bar stays put while direct markup scrolls beneath it.
+Give the frame a `title`. Give a box holding direct markup `tabindex="0"`: markup taller than the box scrolls, and a scrollable region must be reachable from the keyboard. A framed box does not need one, because the iframe fills it exactly and it never scrolls. With the module, the grip is a separator in the tab order, named "Resize" and the example's name, that the arrow keys, Home and End move, and it announces the width stop and the width in pixels. Without it the handle is the browser's, which means a mouse or a trackpad; a keyboard or touch reader sees the demo at its starting size. The scheme button is a real button in the tab order, ahead of the frame, named with the example's name and "in dark mode"; `aria-pressed` is true while the frame is dark, so it is announced as a toggle. Either way the code is there, and a demo must never be the only place the markup lives. The bar and the stop label are generated content and are not announced: the name in `data-preview` is a visual heading for the box, and the iframe's `title` carries the same name to assistive tech. The bar stays put while direct markup scrolls beneath it.
