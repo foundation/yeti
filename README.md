@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/foundation/yeti/develop/.github/assets/yeti.png" alt="The Yeti mascot: a white yeti with blue horns and black glasses" width="96" height="100">
+</p>
+
 # Yeti
 
 **A native-first, zero-build layout and styling framework for web designers. By [Foundation](https://foundationcss.com).**
