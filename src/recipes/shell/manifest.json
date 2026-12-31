@@ -15,7 +15,7 @@
     { "selector": "> header", "min": 0, "max": 1 },
     { "selector": "> footer", "min": 0, "max": 1 },
     { "selector": "> main", "min": 0, "max": 1 },
-    { "selector": "> div", "min": 0, "max": 1, "description": "The body row. Its nav and aside take data-width; its main takes the rest and never drops below half." }
+    { "selector": "> div:has(> :is(nav, main, aside))", "min": 0, "max": 1, "description": "The body row: the one div that holds nav, main or aside. Its nav and aside take data-width; its main takes the rest and never drops below half. Any other div in the shell, such as a notices region at the end of body, is left alone." }
   ],
   "markers": [
     { "name": "data-sticky", "type": "boolean", "on": "> div > :is(nav, aside)", "description": "Pins the nav or the aside at --yeti-sticky-offset from the top of the scrollport while main scrolls past it." }

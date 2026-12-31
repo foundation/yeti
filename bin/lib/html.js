@@ -47,8 +47,25 @@ export function attributes(el) {
 	return new Map(el.attrs.map((a) => [a.name, a.value]));
 }
 
+/**
+ * One compound selector: tag, classes and [attr] parts, then any number of
+ * `:has(> x)` or `:has(> :is(x, y))` parts, each asking for a child that matches
+ * one of the listed compounds. That is as far as a manifest's child rule goes:
+ * the shell's body row is "the div that holds nav, main or aside", and its
+ * stylesheet says so with the same words.
+ */
 export function matchesSimple(el, simple) {
 	if (simple === '*') return true;
+	const has = [...simple.matchAll(/:has\(\s*>\s*(?::is\(([^()]*)\)|([^()]*))\s*\)/g)];
+	if (has.length) {
+		const own = simple.replace(/:has\(\s*>\s*(?::is\([^()]*\)|[^()]*)\s*\)/g, '').trim();
+		if (own && !matchesSimple(el, own)) return false;
+		const children = elementChildren(el);
+		return has.every((m) => {
+			const options = (m[1] ?? m[2]).split(',').map((o) => o.trim()).filter(Boolean);
+			return children.some((c) => options.some((o) => matchesSimple(c, o)));
+		});
+	}
 	// Split off [attr] or [attr="value"] parts, then tag and classes.
 	const attrs = [...simple.matchAll(/\[([a-z0-9-]+)(?:="([^"]*)")?\]/g)].map((m) => [m[1], m[2]]);
 	const rest = simple.replace(/\[[^\]]+\]/g, '');

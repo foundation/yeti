@@ -67,6 +67,26 @@ test('matchesSimple handles valued and *-prefixed attribute selectors', () => {
 	assert.equal(matchesSimple(p2, '*[data-split]'), true);
 });
 
+test('matchesSimple handles :has(> ...) with one selector or an :is() list', () => {
+	const frag = parseHtml('<body><div><nav></nav><main></main></div><div class="notices" data-x></div><div><section><main></main></section></div><section><aside></aside></section></body>');
+	const [row, notices, deep, section] = elementChildren(frag.childNodes[0]);
+	const holds = 'div:has(> :is(nav, main, aside))';
+	assert.equal(matchesSimple(row, holds), true);
+	assert.equal(matchesSimple(notices, holds), false);
+	// :has(> x) asks for a child, so a main further down does not count.
+	assert.equal(matchesSimple(deep, holds), false);
+	// The part before :has() still has to match.
+	assert.equal(matchesSimple(section, holds), false);
+	assert.equal(matchesSimple(section, ':has(> aside)'), true);
+	assert.equal(matchesSimple(row, 'div:has(> main)'), true);
+	assert.equal(matchesSimple(row, 'div:has(> aside)'), false);
+	assert.equal(matchesSimple(notices, '.notices:has(> *)'), false);
+	assert.equal(matchesSimple(row, 'div:has(> nav):has(> main)'), true);
+	assert.equal(matchesSimple(row, 'div:has(> nav):has(> aside)'), false);
+	assert.equal(countMatches(frag.childNodes[0], `> ${holds}`), 1);
+	assert.equal(countMatches(frag.childNodes[0], '> div'), 3);
+});
+
 test('parseHtml keeps a literal body wrapper as the top-level element', () => {
 	const frag = parseHtml('<body class="shell" data-width="sm">\n\t<header>H</header>\n</body>\n');
 	const els = elementChildren(frag);

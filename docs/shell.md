@@ -96,7 +96,7 @@ Attributes that descendants carry, not the root.
 - `> header`: 0 to 1
 - `> footer`: 0 to 1
 - `> main`: 0 to 1
-- `> div`: 0 to 1. The body row. Its nav and aside take data-width; its main takes the rest and never drops below half.
+- `> div:has(> :is(nav, main, aside))`: 0 to 1. The body row: the one div that holds nav, main or aside. Its nav and aside take data-width; its main takes the rest and never drops below half. Any other div in the shell, such as a notices region at the end of body, is left alone.
 
 ## Tokens
 

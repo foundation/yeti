@@ -56,6 +56,17 @@ test('child minimums and maximums are enforced', () => {
 	assert.deepEqual(many.errors.map((e) => e.message), ['.rail <div>: expected at most 2 of "> p", found 3']);
 });
 
+test('the shell counts only its body row as a div, so a notices region at the end of body passes', () => {
+	const real = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'src/recipes/shell/manifest.json'), 'utf8'));
+	const shell = validManifest({ name: 'shell', class: 'shell', attributes: [], children: real.children });
+	const check = (html) => validateHtmlString(html, { shell }, 'page.html').map((e) => e.message);
+	const row = '<div><nav>N</nav><main>M</main><aside>A</aside></div>';
+	const notices = '<div class="notices" popover="manual" aria-live="polite" aria-label="Notifications"></div>';
+	assert.deepEqual(check(`<body class="shell"><header>H</header>${row}<footer>F</footer>${notices}</body>`), []);
+	assert.deepEqual(check(`<body class="shell"><header>H</header><main>M</main>${notices}<div id="extension"></div></body>`), []);
+	assert.deepEqual(check(`<body class="shell">${row}<div><main>M</main></div></body>`), ['.shell <body>: expected at most 1 of "> div:has(> :is(nav, main, aside))", found 2']);
+});
+
 test('required accessibility attributes are enforced', () => {
 	const r = run(validTree({
 		'src/layouts/rail/manifest.json': validManifest({ a11y: { role: 'list', requiredAttributes: ['role'], keyboard: [] } }),

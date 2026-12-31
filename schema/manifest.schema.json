@@ -86,7 +86,7 @@
       "additionalProperties": false,
       "required": ["selector"],
       "properties": {
-        "selector": { "type": "string", "description": "Relative to the root: '> *', '> tag', '> .class', '> tag.class', '> [attr]', '> tag[attr]', '> .class[attr]' (optionally '[attr=\"value\"]', and '*' matches any tag), or the same without '>' for descendants." },
+        "selector": { "type": "string", "description": "Relative to the root: '> *', '> tag', '> .class', '> tag.class', '> [attr]', '> tag[attr]', '> .class[attr]' (optionally '[attr=\"value\"]', and '*' matches any tag), or the same without '>' for descendants. Any of them may end in ':has(> x)' or ':has(> :is(x, y))', which asks for a child that matches." },
         "min": { "type": "integer", "minimum": 0 },
         "max": { "type": ["integer", "null"], "minimum": 0 },
         "description": { "type": "string" }
