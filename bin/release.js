@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Release preparation. Stamps the version, builds dist/, regenerates docs/,
-// and zips dist/. It never commits, tags, or publishes; those stay manual
+// Release preparation. Stamps the version, gives the changelog's unreleased
+// entries that version, builds dist/, regenerates docs/, and zips dist/. It never commits, tags, or publishes; those stay manual
 // steps so a human reviews the diff first. A release merges back into
 // develop, never master, which still holds Foundation 6, so git flow's own
 // finish must not be used. Runs validate, both test suites and the
@@ -30,6 +30,26 @@ export function stampLockVersion(lockText, version) {
 	lock.version = version;
 	if (lock.packages?.['']) lock.packages[''].version = version;
 	return `${JSON.stringify(lock, null, 2)}\n`;
+}
+
+/**
+ * Moves what is written under "## Unreleased" to a heading for this release,
+ * and leaves an empty Unreleased above it for what comes next. A release with
+ * nothing there is refused: the changelog is how somebody who started on an
+ * alpha learns what moved, and an empty entry tells them nothing did.
+ */
+export function stampChangelog(text, version, date) {
+	if (!VERSION_RE.test(version)) throw new Error(`invalid version "${version}"`);
+	if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error(`invalid date "${date}"`);
+	const heading = /^## Unreleased[ \t]*\n/m.exec(text);
+	if (!heading) throw new Error('CHANGELOG.md has no "## Unreleased" section');
+	if (text.split('\n').some((line) => line === `## ${version}` || line.startsWith(`## ${version} `))) throw new Error(`CHANGELOG.md already has a section for ${version}`);
+	const start = heading.index + heading[0].length;
+	const next = text.slice(start).search(/^## /m);
+	const end = next === -1 ? text.length : start + next;
+	const entries = text.slice(start, end);
+	if (!/^[-*] /m.test(entries)) throw new Error('nothing under "Unreleased" in CHANGELOG.md; write what this release changes first');
+	return `${text.slice(0, start)}\n## ${version} (${date})\n${entries}${text.slice(end)}`;
 }
 
 export function checkGitState(root) {
@@ -79,6 +99,17 @@ if (isMain) {
 	for (const p of problems) console.error(`release: ${p}`);
 	if (problems.length) process.exit(1);
 
+	// Before the checks, which take minutes: a changelog that is not ready
+	// stops the release at once. It is written with the version, below.
+	const logPath = path.join(root, 'CHANGELOG.md');
+	let changelog;
+	try {
+		changelog = stampChangelog(fs.readFileSync(logPath, 'utf8'), version, new Date().toLocaleDateString('en-CA'));
+	} catch (e) {
+		console.error(`release: ${e.message}`);
+		process.exit(1);
+	}
+
 	console.log('release: running the checks first');
 	const failed = runChecks(root);
 	if (failed) {
@@ -90,6 +121,7 @@ if (isMain) {
 	fs.writeFileSync(pkgPath, stampVersion(fs.readFileSync(pkgPath, 'utf8'), version));
 	const lockPath = path.join(root, 'package-lock.json');
 	fs.writeFileSync(lockPath, stampLockVersion(fs.readFileSync(lockPath, 'utf8'), version));
+	fs.writeFileSync(logPath, changelog);
 
 	const built = build({ root });
 	for (const e of built.errors) console.error(formatError(root, e));
