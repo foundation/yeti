@@ -165,6 +165,10 @@ A module runs after the page is parsed, and the browser may paint before that. A
 
 Copy it as it is: an ordinary script, not a module and not deferred, because either of those would run too late. The line is optional. A page without it works the same, with that moment on each load. A site whose content security policy forbids inline scripts allows this one by its hash, or leaves it out. The [starter page](guides/install.md#start-a-page) has the line already.
 
+### A browser that darkens pages itself
+
+Safari's Adaptive Dark Mode and Chrome's Auto Dark Theme paint a light page dark for a visitor whose system is dark, when the page has no dark design of its own. A Yeti page has one and says so with `color-scheme: light dark`, so they leave it alone. A visitor's light choice is written as `color-scheme: light only`, which forbids that darkening, so the light page they asked for stays light.
+
 ### A site with one scheme
 
 A site pinned to one scheme, with `html { color-scheme: light; }` in its theme or its own CSS, stays pinned. That rule outranks the visitor's choice, so the button would change nothing. Leave the button off such a site.

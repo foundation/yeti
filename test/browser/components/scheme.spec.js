@@ -55,9 +55,14 @@ const auto = async (page) => {
 	await expect(root(page)).not.toHaveAttribute('data-scheme');
 	await expect(root(page)).toHaveCSS('color-scheme', 'light dark');
 };
+// A light choice is "light only". The word only is for a browser that darkens
+// light pages itself when the system is dark, as Safari's Adaptive Dark Mode
+// and Chrome's Auto Dark Theme do: plain "light" is a page with no dark design
+// to them, and they would paint the visitor's light page dark.
+const SCHEME_CSS = { light: 'light only', dark: 'dark' };
 const pinned = async (page, scheme) => {
 	await expect(root(page)).toHaveAttribute('data-scheme', scheme);
-	await expect(root(page)).toHaveCSS('color-scheme', scheme);
+	await expect(root(page)).toHaveCSS('color-scheme', SCHEME_CSS[scheme]);
 };
 
 test('in a light system the page follows it and no button is pressed', async ({ page }) => {
@@ -109,6 +114,21 @@ test('a click in a dark system pins light and remembers it', async ({ page }) =>
 	await pinned(page, 'light');
 	await pressed(page, 'false');
 	expect(await stored(page)).toBe('light');
+	expect(errors).toEqual([]);
+});
+
+test('a light choice in a dark system forbids the browser its own dark version', async ({ page }) => {
+	const errors = await open(page, { system: 'dark', stored: 'light', fixture: WITH_HEAD_LINE });
+	await expect(root(page)).toHaveCSS('color-scheme', 'light only');
+	// Every color still takes its light side.
+	const light = await page.evaluate(() => {
+		const probe = document.body.appendChild(document.createElement('i'));
+		probe.style.color = 'light-dark(rgb(1, 2, 3), rgb(4, 5, 6))';
+		const color = getComputedStyle(probe).color;
+		probe.remove();
+		return color;
+	});
+	expect(light).toBe('rgb(1, 2, 3)');
 	expect(errors).toEqual([]);
 });
 

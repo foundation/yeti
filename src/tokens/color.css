@@ -132,9 +132,13 @@
 	   scheme in a theme's yeti.theme layer, or in its own CSS, stays pinned:
 	   both come after this layer. The choice is for the screen: on paper
 	   the page is what it would be with no choice made, which a browser
-	   prints light, so nobody's dark choice becomes pale text on white. */
+	   prints light, so nobody's dark choice becomes pale text on white.
+	   Light is "light only": to a browser that darkens light pages itself
+	   when the system is dark (Safari's Adaptive Dark Mode, Chrome's Auto
+	   Dark Theme) plain "light" is a page with no dark design, and it would
+	   paint the light page the visitor asked for dark. */
 	@media not print {
-		:root[data-scheme="light"] { color-scheme: light; --_yeti-scheme-light: ; }
+		:root[data-scheme="light"] { color-scheme: light only; --_yeti-scheme-light: ; }
 		:root[data-scheme="dark"] { color-scheme: dark; --_yeti-scheme-light: initial; }
 	}
 
