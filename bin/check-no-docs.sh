@@ -15,9 +15,12 @@ fail() {
   failed=1
 }
 
-# 1. The docs folder
-if [ -e docs ]; then
-  fail "docs/ exists"
+# 1. The docs folder: what git tracks, not what is on disk.
+#    A checkout can hold local files under docs/ that git leaves out.
+tracked="$(git ls-files docs)"
+if [ -n "$tracked" ]; then
+  fail "git tracks $(echo "$tracked" | wc -l | tr -d ' ') file(s) under docs/, the first ones:"
+  echo "$tracked" | head -n 5
 fi
 
 # 2. The gulp tasks
