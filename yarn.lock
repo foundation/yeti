@@ -9367,7 +9367,7 @@ sass-embedded-win32-x64@1.109.0:
   resolved "https://registry.yarnpkg.com/sass-embedded-win32-x64/-/sass-embedded-win32-x64-1.109.0.tgz#673e0f0efa50e43344f8ddd367bba83a51b14ba8"
   integrity sha512-EC9Wp+qtI1GQqL6jGq+v5iwUmrpX+WWvLoJsN1oUODld7N8vhxRai7PyrEuAghlcrvQb4l+oVrokVzoWAp3T7Q==
 
-sass-embedded@^1.79.3:
+sass-embedded@^1.79.3, sass-embedded@^1.97.1:
   version "1.109.0"
   resolved "https://registry.yarnpkg.com/sass-embedded/-/sass-embedded-1.109.0.tgz#f9cdd9616081d6e4e44be5a6143e77b05056f48b"
   integrity sha512-BLjwxYEGU+NHztChPdJbIicO1Mf8eqmX0wCiB4U6zYqPf1qnEsU0PdLYRLvm1/1aYKOh/dlFTat+NU3wIHTs4Q==

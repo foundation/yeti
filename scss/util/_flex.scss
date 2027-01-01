@@ -2,8 +2,8 @@
 
 @function -zf-flex-justify($text-direction) {
   $-zf-flex-justify: (
-    'left': if($text-direction == rtl, flex-end, flex-start),
-    'right': if($text-direction == rtl, flex-start, flex-end),
+    'left': if(sass($text-direction == rtl): flex-end; else: flex-start),
+    'right': if(sass($text-direction == rtl): flex-start; else: flex-end),
     'center': center,
     'justify': space-between,
     'spaced': space-around,

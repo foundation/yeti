@@ -71,7 +71,7 @@ $breakpoint-classes: (small medium large) !default;
   // Value for min-width media queries
   $bp-max: null;
   // Direction of media query (up, down, or only)
-  $dir: if(list.length($val) > 1, list.nth($val, 2), up);
+  $dir: if(sass(list.length($val) > 1): list.nth($val, 2); else: up);
   // If named, name of the breakpoint
   $name: null;
   // If the breakpoint is a HiDPI breakpoint
@@ -108,20 +108,20 @@ $breakpoint-classes: (small medium large) !default;
 
   // Only 'only' and 'up' have a min limit.
   @if $dir == 'only' or $dir == 'up' {
-    $bp-min: if($hidpi, strip-unit($bp), -zf-bp-to-em($bp));
+    $bp-min: if(sass($hidpi): strip-unit($bp); else: -zf-bp-to-em($bp));
   }
   // Only 'only' and 'down' have a max limit.
   @if $dir == 'only' or $dir == 'down' {
     // If the breakpoint is a value, use it as max limit.
     @if not $name {
-      $bp-max: if($hidpi, strip-unit($bp), -zf-bp-to-em($bp));
+      $bp-max: if(sass($hidpi): strip-unit($bp); else: -zf-bp-to-em($bp));
     }
     // If the breakpoint is named, the max limit is the following breakpoint - 1px.
     @else if $bp-next {
       // Max value is 0.2px under the next breakpoint (0.02 / 16 = 0.00125).
       // Use a precision under 1px to support browser zoom, but not to low to avoid rounding.
       // See https://github.com/foundation/foundation-sites/issues/11313
-      $bp-max: if($hidpi, $bp-next - divide(1, $std-web-dpi), -zf-bp-to-em($bp-next) - 0.00125);
+      $bp-max: if(sass($hidpi): $bp-next - divide(1, $std-web-dpi); else: -zf-bp-to-em($bp-next) - 0.00125);
     }
   }
 
@@ -129,8 +129,8 @@ $breakpoint-classes: (small medium large) !default;
   @if $hidpi {
     // Generate values in DPI instead of DPPX for an IE9-11/Opera mini compatibility.
     // See https://caniuse.com/#feat=css-media-resolution
-    $bp-min-dpi: if($bp-min, $bp-min * $std-web-dpi * 1dpi, $bp-min);
-    $bp-max-dpi: if($bp-max, $bp-max * $std-web-dpi * 1dpi, $bp-max);
+    $bp-min-dpi: if(sass($bp-min): $bp-min * $std-web-dpi * 1dpi; else: $bp-min);
+    $bp-max-dpi: if(sass($bp-max): $bp-max * $std-web-dpi * 1dpi; else: $bp-max);
     @return zf-str-join(
       -zf-bp-join($bp-min, $bp-max, '-webkit-min-device-pixel-ratio', '-webkit-max-device-pixel-ratio'),
       -zf-bp-join($bp-min-dpi, $bp-max-dpi, 'min-resolution', 'max-resolution'),
@@ -161,7 +161,7 @@ $breakpoint-classes: (small medium large) !default;
     $bp: list.index($-zf-breakpoints-keys, list.nth($value, 1));
     $pbp: list.index($-zf-breakpoints-keys, $print-breakpoint);
     // Direction of media query (up, down, or only)
-    $dir: if(list.length($value) > 1, list.nth($value, 2), up);
+    $dir: if(sass(list.length($value) > 1): list.nth($value, 2); else: up);
 
     $old-zf-size: null;
 
@@ -399,8 +399,8 @@ $breakpoint-classes: (small medium large) !default;
   $max-name: 'max-width'
 ) {
   @return zf-str-join(
-    if($min and $min > 0, '(#{$min-name}: #{$min})', null),
-    if($max and $max > 0, '(#{$max-name}: #{$max})', null),
+    if(sass($min and $min > 0): '(#{$min-name}: #{$min})'; else: null),
+    if(sass($max and $max > 0): '(#{$max-name}: #{$max})'; else: null),
     ' and ');
 }
 

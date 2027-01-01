@@ -103,7 +103,7 @@
 ///
 /// @returns {List} Depending on the flag, returns either $keys or $values or both.
 @function map-to-list($map, $keep: 'both') {
-  $keep: if(list.index('keys' 'values', $keep), $keep, 'both');
+  $keep: if(sass(list.index('keys' 'values', $keep)): $keep; else: 'both');
 
   @if meta.type-of($map) == 'map' {
     $keys: ();
@@ -125,7 +125,7 @@
     }
   }
 
-  @return if(meta.type-of($map) != 'list', ($value,), $map);
+  @return if(sass(meta.type-of($map) != 'list'): (($value,)); else: $map);
 
 }
 

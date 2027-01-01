@@ -25,7 +25,7 @@ $input-prefix-padding: 1rem !default;
   $height: ($input-font-size * $input-line-height) + (get-side($input-padding, 'top') + get-side($input-padding, 'bottom')) - rem-calc(1);
 
   .input-group {
-    display: if($global-flexbox, flex, table);
+    display: if(sass($global-flexbox): flex; else: table);
     width: 100%;
     margin-bottom: $form-spacing;
 
@@ -35,13 +35,13 @@ $input-prefix-padding: 1rem !default;
 
     > :first-child {
       &, &.input-group-button > * {
-        border-radius: if($global-text-direction == rtl, 0 $input-radius $input-radius 0, $input-radius 0 0 $input-radius);
+        border-radius: if(sass($global-text-direction == rtl): 0 $input-radius $input-radius 0; else: $input-radius 0 0 $input-radius);
       }
     }
 
     > :last-child {
       &, &.input-group-button > * {
-        border-radius: if($global-text-direction == rtl, $input-radius 0 0 $input-radius, 0 $input-radius $input-radius 0);
+        border-radius: if(sass($global-text-direction == rtl): $input-radius 0 0 $input-radius; else: 0 $input-radius $input-radius 0);
       }
     }
   }

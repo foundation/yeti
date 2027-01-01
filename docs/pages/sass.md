@@ -17,10 +17,9 @@ video: mYiyunVQdMY
 
 <img src="assets/img/logos/sass-logo.svg" alt="Sass logo" class="float-right" style="width: 150px; height: 150px; margin-left: 1rem;">
 
-**Foundation for Sites can be compiled with Ruby Sass and libsass.** We tend to stick to the latest versions of both compilers when possible. Our documentation and starter project are compiled with [node-sass](https://github.com/sass/node-sass), a Node port of libsass. We recommend these versions of either compiler:
+**Foundation for Sites requires [Dart Sass](https://sass-lang.com/dart-sass) 1.97.1 or newer**, through either the `sass` or the `sass-embedded` package. Ruby Sass and node-sass (libsass) are no longer supported.
 
-- Ruby Sass **3.4+**
-- node-sass **3.4.2+** (libsass **3.3.2**)
+Foundation is loaded with `@import`, which Sass has deprecated, so Sass prints a deprecation warning for it. To hide that warning, pass `silenceDeprecations: ['import']` to Sass.
 
 ### Autoprefixer Required
 

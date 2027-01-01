@@ -166,9 +166,9 @@
 
     // Gutter adjustment
     $-gutter-unpos-selector: (
-      if($uncenter, '.#{$-zf-size}-#{$uncenter}', null),
-      if($push, '.#{$-zf-size}-#{$push}-0', null),
-      if($pull, '.#{$-zf-size}-#{$pull}-0', null),
+      if(sass($uncenter): '.#{$-zf-size}-#{$uncenter}'; else: null),
+      if(sass($push): '.#{$-zf-size}-#{$push}-0'; else: null),
+      if(sass($pull): '.#{$-zf-size}-#{$pull}-0'; else: null),
     );
     @if ($uncenter or $push or $pull) {
       #{$-gutter-unpos-selector} {

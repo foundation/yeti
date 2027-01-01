@@ -83,7 +83,7 @@ $breadcrumbs-item-separator-color: $medium-gray !default;
 
     @if $breadcrumbs-item-separator {
       // Need to escape the backslash
-      $separator: if($global-text-direction == 'ltr', $breadcrumbs-item-separator-item, $breadcrumbs-item-separator-item-rtl);
+      $separator: if(sass($global-text-direction == 'ltr'): $breadcrumbs-item-separator-item; else: $breadcrumbs-item-separator-item-rtl);
 
       &:not(:last-child) {
         &::after {

@@ -126,8 +126,8 @@ $global-button-cursor: auto !default;
 }
 
 // Internal variables used for text direction
-$global-left: if($global-text-direction == rtl, right, left);
-$global-right: if($global-text-direction == rtl, left, right);
+$global-left: if(sass($global-text-direction == rtl): right; else: left);
+$global-right: if(sass($global-text-direction == rtl): left; else: right);
 
 // Internal variable that contains the flex justifying options
 $-zf-flex-justify: -zf-flex-justify($global-text-direction);

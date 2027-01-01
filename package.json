@@ -92,7 +92,7 @@
     "requirejs": "^2.3.6",
     "rollup": "^2.79.2",
     "rollup-plugin-babel": "^4.3.0",
-    "sass-embedded": "^1.79.3",
+    "sass-embedded": "^1.97.1",
     "sass-true": "^8.0.0",
     "sassy-lists": "^3.0.1",
     "sinon": "^7.2.2",

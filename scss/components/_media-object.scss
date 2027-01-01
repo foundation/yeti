@@ -20,7 +20,7 @@ $mediaobject-image-width-stacked: 100% !default;
 
 /// Adds styles for a media object container.
 @mixin media-object-container {
-  display: if($global-flexbox, flex, block);
+  display: if(sass($global-flexbox): flex; else: block);
   margin-bottom: $mediaobject-margin-bottom;
 
   @if $global-flexbox {

@@ -27,7 +27,7 @@
   $gutters: $grid-column-gutter
 ) {
   $margin: auto;
-  $wrap: if($wrap, wrap, nowrap);
+  $wrap: if(sass($wrap): wrap; else: nowrap);
 
   @if list.index($behavior, nest) != null {
     @include grid-row-nest($gutters);

@@ -35,7 +35,7 @@ $grid-column-alias: 'columns' !default;
 $block-grid-max: 8 !default;
 
 // Internal value to store the end column float direction
-$-zf-end-float: if($grid-column-align-edge, $global-right, $global-left);
+$-zf-end-float: if(sass($grid-column-align-edge): $global-right; else: $global-left);
 
 @import 'row';
 @import 'column';
