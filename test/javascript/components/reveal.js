@@ -33,6 +33,13 @@ describe('Reveal', function() {
       $html.should.have.attr('role', 'dialog');
     });
 
+    it('marks the dialog as modal', function() {
+      $html = $(template).appendTo('body');
+      plugin = new Foundation.Reveal($html, {});
+
+      $html.should.have.attr('aria-modal', 'true');
+    });
+
     it('detects anchor if one exists', function() {
       $html = $(template).appendTo('body');
       var $anchor = $('<button data-open="exampleModal1">Open</button>').appendTo('body');
