@@ -135,8 +135,8 @@ To stretch the content to the full width of the available space, simply add the 
 To stretch the content to the full width of the available space and remove grid container padding, simply add the class `full` to your `grid-container`. Note that this variation is primarily for use for the `grid-margin-x` - it works with `grid-padding-x` too, but will work the same as `.grid-container.fluid`.
 
 <div class="callout alert">
-  <p>Please note that when you are using `grid-margin-x` on a `grid-container` with `full` class you will also need to hide the horizontal overflow in order for this to work correctly if your content is going to touch the sides of the viewport.</p>
-  <p>The best way to do this is:&nbsp; `body {overflow-x: hidden;}`</p>
+  <p>Please note that when you are using <code>grid-margin-x</code> on a <code>grid-container</code> with <code>full</code> class you will also need to hide the horizontal overflow in order for this to work correctly if your content is going to touch the sides of the viewport.</p>
+  <p>The best way to do this is:&nbsp; <code>body {overflow-x: hidden;}</code></p>
 </div>
 
 ```html
@@ -278,7 +278,7 @@ You can also apply margin or padding with `.grid-margin-y` and `.grid-padding-y`
 </p>
 
 <div class="callout">
-  <p>Please note for vertical grids to work, the grid needs a height. You can also use [grid frame](#grid-frame) to create a 100% viewport height vertical grid (or height:100%; if nested).</p>
+  <p>Please note for vertical grids to work, the grid needs a height. You can also use <a href="#grid-frame">grid frame</a> to create a 100% viewport height vertical grid (or height:100%; if nested).</p>
 </div>
 
 
@@ -305,7 +305,7 @@ The XY grid incorporates the grid frame from Foundation for Apps plus many other
 To start, add `.grid-frame` to the grid. This sets the grid to be 100vh (the full height of the browser window).
 
 <div class="callout warning">
-  Please note that to use `.grid-margin-x` or `.grid-margin-y` with `.grid-frame` you need to hide the overflow on the body like so: `body {overflow: hidden;}`. However, take care not to unintentionally hide overflow body content on small screens when using `.medium-grid-frame`.
+  Please note that to use <code>.grid-margin-x</code> or <code>.grid-margin-y</code> with <code>.grid-frame</code> you need to hide the overflow on the body like so: <code>body {overflow: hidden;}</code>. However, take care not to unintentionally hide overflow body content on small screens when using <code>.medium-grid-frame</code>.
 </div>
 
 Here's an example of what you can do:

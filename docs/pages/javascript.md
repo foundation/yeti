@@ -145,7 +145,7 @@ Foundation.Accordion.defaults.multiExpand = true;
 
 An individual instance of a plugin can also have different settings. These can be set in the HTML or in JavaScript.
 <div class="callout warning">
-  <p>In the HTML, each setting can be defined as an individual data attribute. Note that camelCased options are converted to hyphenated words. In the below example, `multiExpand` becomes `data-multi-expand`.</p>
+  <p>In the HTML, each setting can be defined as an individual data attribute. Note that camelCased options are converted to hyphenated words. In the below example, <code>multiExpand</code> becomes <code>data-multi-expand</code>.</p>
 </div>
 
 ```html

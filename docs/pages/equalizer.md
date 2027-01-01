@@ -105,8 +105,8 @@ If you have a gallery of items that wrap multiple times, Equalizer can be config
 
 <div class="callout primary">
   <p><strong>Under the Hood:</strong></p>
-  <p>Equalizer splits the `data-equalizer-watch` elements into groups by checking their vertical offsets, and grouping ones with the same offset into a "row".</p>
-  <p>Be aware on what you set `data-equalizer-watch`, if the top position is different, Equalizer will interpret that as a new "row" and equalize accordingly.</p>
+  <p>Equalizer splits the <code>data-equalizer-watch</code> elements into groups by checking their vertical offsets, and grouping ones with the same offset into a "row".</p>
+  <p>Be aware on what you set <code>data-equalizer-watch</code>, if the top position is different, Equalizer will interpret that as a new "row" and equalize accordingly.</p>
 </div>
 
 <div class="docs-codepen-container">
@@ -125,7 +125,7 @@ If you have a gallery of items that wrap multiple times, Equalizer can be config
 <div class="grid-x grid-padding-x small-up-1 medium-up-2 large-up-4" data-equalizer data-equalize-by-row="true">
   <div class="cell">
     <div class="callout" data-equalizer-watch>
-      <img src="https://placehold.it/180x200" class="thumbnail" alt="">
+      <img src="https://placehold.co/180x200" class="thumbnail" alt="">
       <p>Lorem ipsum dolor sit amet<p>
     </div>
   </div>
@@ -141,7 +141,7 @@ If you have a gallery of items that wrap multiple times, Equalizer can be config
   </div>
   <div class="cell">
     <div class="callout" data-equalizer-watch>
-      <img src="https://placehold.it/180x180" class="thumbnail" alt="">
+      <img src="https://placehold.co/180x180" class="thumbnail" alt="">
     </div>
   </div>
   <div class="cell">
@@ -156,12 +156,12 @@ If you have a gallery of items that wrap multiple times, Equalizer can be config
   </div>
   <div class="cell">
     <div class="callout" data-equalizer-watch>
-      <img src="https://placehold.it/180x400" class="thumbnail" alt="">
+      <img src="https://placehold.co/180x400" class="thumbnail" alt="">
     </div>
   </div>
   <div class="cell">
     <div class="callout" data-equalizer-watch>
-      <img src="https://placehold.it/180x200" class="thumbnail" alt="">
+      <img src="https://placehold.co/180x200" class="thumbnail" alt="">
       <p>Lorem ipsum dolor sit amet<p>
     </div>
   </div>
@@ -177,22 +177,7 @@ If you have a gallery of items that wrap multiple times, Equalizer can be config
   </div>
   <div class="cell">
     <div class="callout" data-equalizer-watch>
-      <img src="https://placehold.it/180x180" class="thumbnail" alt="">
-    </div>
-  </div>
-  <div class="cell">
-    <div class="callout" data-equalizer-watch>
-      <p>Lorem ipsum dolor sit amet<p>
-    </div>
-  </div>
-  <div class="cell">
-    <div class="callout" data-equalizer-watch>
-      <p>Lorem ipsum dolor sit amet<p>
-    </div>
-  </div>
-  <div class="cell">
-    <div class="callout" data-equalizer-watch>
-      <p>Lorem ipsum dolor sit amet<p>
+      <img src="https://placehold.co/180x180" class="thumbnail" alt="">
     </div>
   </div>
   <div class="cell">
@@ -212,7 +197,22 @@ If you have a gallery of items that wrap multiple times, Equalizer can be config
   </div>
   <div class="cell">
     <div class="callout" data-equalizer-watch>
-      <img src="https://placehold.it/180x400" class="thumbnail" alt="">
+      <p>Lorem ipsum dolor sit amet<p>
+    </div>
+  </div>
+  <div class="cell">
+    <div class="callout" data-equalizer-watch>
+      <p>Lorem ipsum dolor sit amet<p>
+    </div>
+  </div>
+  <div class="cell">
+    <div class="callout" data-equalizer-watch>
+      <p>Lorem ipsum dolor sit amet<p>
+    </div>
+  </div>
+  <div class="cell">
+    <div class="callout" data-equalizer-watch>
+      <img src="https://placehold.co/180x400" class="thumbnail" alt="">
     </div>
   </div>
 </div>

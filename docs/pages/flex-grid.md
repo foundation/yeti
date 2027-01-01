@@ -31,12 +31,10 @@ The flex grid is only supported in Chrome, Firefox, Safari 6+, IE10+, iOS 7+, an
 </div>
 
 <div class="callout alert">
-  **From Foundation v6.4, the Flex Grid is disabled by default**, replaced by the new [XY Grid](xy-grid.html). Unless you need to support IE 10, it is recommended to use the XY Grid.
+  <strong>From Foundation v6.4, the Flex Grid is disabled by default</strong>, replaced by the new <a href="xy-grid.html">XY Grid</a>. Unless you need to support IE 10, it is recommended to use the XY Grid.
 </div>
 
-To use the Flex Grid in Foundation v6.4+, you need to:
-* In CDN link or package managers: import `foundation-flex.css` in place of `foundation.css`.
-* In Sass: set `$xy-grid` to `false`.
+To use the Flex Grid in Foundation v6.4+, you need the Sass version of Foundation: set `$xy-grid` to `false`. The prebuilt CSS files do not include the Flex Grid, and there is no `foundation-flex.css`.
 
 If you're using the Sass version of Foundation, you can enable a framework-wide flexbox mode, and add exports for the flex grid and flexbox helper classes. [Learn more about enabling flexbox mode.](flexbox.html#enabling-flexbox-mode)
 

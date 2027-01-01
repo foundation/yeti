@@ -18,7 +18,7 @@ tags:
 ## Importing
 
 <div class="callout alert">
-  **From Foundation v6.4, the Float Grid is disabled by default**, replaced by the new [XY Grid](xy-grid.html). Unless you need to support IE 10, it is recommended to use the XY Grid.
+  <strong>From Foundation v6.4, the Float Grid is disabled by default</strong>, replaced by the new <a href="xy-grid.html">XY Grid</a>. Unless you need to support IE 10, it is recommended to use the XY Grid.
 </div>
 
 To use the Float Grid in Foundation v6.4+, you need to:
@@ -37,7 +37,7 @@ Start by adding an element with a class of `.row`. This will create a horizontal
 </p>
 
 <div class="callout primary">
-  <p>By default `.column` has an alias `.columns` (see the <a href="#sass-reference">`$grid-column-alias` option</a>) &mdash;the only difference is grammar.</p>
+  <p>By default <code>.column</code> has an alias <code>.columns</code> (see the <a href="#sass-reference"><code>$grid-column-alias</code> option</a>) &mdash;the only difference is grammar.</p>
   <p>Disabling the alias can reduce the Foundation CSS file size from 3 to 5%. It is recommended if the alias is not used.</p>
 </div>
 
@@ -553,22 +553,22 @@ Block grids are a shorthand way to create equally-sized columns. Add a class of 
 ```html_example
 <div class="row small-up-2 medium-up-3 large-up-4">
   <div class="column column-block">
-    <img src="https://placehold.it/600x600" class="thumbnail" alt="">
+    <img src="https://placehold.co/600x600" class="thumbnail" alt="">
   </div>
   <div class="column column-block">
-    <img src="https://placehold.it/600x600" class="thumbnail" alt="">
+    <img src="https://placehold.co/600x600" class="thumbnail" alt="">
   </div>
   <div class="column column-block">
-    <img src="https://placehold.it/600x600" class="thumbnail" alt="">
+    <img src="https://placehold.co/600x600" class="thumbnail" alt="">
   </div>
   <div class="column column-block">
-    <img src="https://placehold.it/600x600" class="thumbnail" alt="">
+    <img src="https://placehold.co/600x600" class="thumbnail" alt="">
   </div>
   <div class="column column-block">
-    <img src="https://placehold.it/600x600" class="thumbnail" alt="">
+    <img src="https://placehold.co/600x600" class="thumbnail" alt="">
   </div>
   <div class="column column-block">
-    <img src="https://placehold.it/600x600" class="thumbnail" alt="">
+    <img src="https://placehold.co/600x600" class="thumbnail" alt="">
   </div>
 </div>
 ```

@@ -143,7 +143,7 @@ Add the `.rounded` class to `.switch` to make it rounded.
 
 ```html
 <div class="radius bordered shadow card">
-  <img src="https://placehold.it/500x250">
+  <img src="https://placehold.co/500x250">
   <div class="card-divider">
     Styled Card
   </div>
@@ -245,11 +245,11 @@ Add the `.rounded` class to `.switch` to make it rounded.
 #### Images
 
 ```html
-<img src="https://placehold.it/150x150" class="radius">
+<img src="https://placehold.co/150x150" class="radius">
 ```
 
 <div class="docs-code-live margin-bottom-1">
-	<img src="https://placehold.it/150x150" class="radius">
+	<img src="https://placehold.co/150x150" class="radius">
 </div>
 
 ---
@@ -353,7 +353,7 @@ You can include an image with visually hidden helper text for the sake of access
 
 ```html
 <a href="#" class="text-hide">
-  <img src="https://placehold.it/100x30" alt="zurb logo">
+  <img src="https://placehold.co/100x30" alt="zurb logo">
   Zurb <!-- Logo Text  -->
 </a>
 ```
@@ -381,7 +381,7 @@ Text transformation lets you control the capitalization of text. You can change 
 <p class="text-capitalize"><strong>This is a caPitAlized teXt.</strong> Set in the yEar 0 F.E. ("Foundation Era"), The PsychohisTorians opens on Trantor, the capital of the 12,000-year-old Galactic Empire. Though the empire appears stable and powerful, it is slowly decaying in ways that parallel the decline of the Western Roman Empire.</p>
 
 <div class="callout primary">
-  <strong>Note:</strong> `.text-capitalize` changes the first letter of every single word, leaving the case of other letters unaffected.
+  <strong>Note:</strong> <code>.text-capitalize</code> changes the first letter of every single word, leaving the case of other letters unaffected.
 </div>
 
 ---

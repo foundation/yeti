@@ -17,7 +17,7 @@ A card container has no padding, allowing you to place full-bleed images inside.
 
 <div class="callout primary">
 
-The `.card` and `.card-divider` elements are flexbox containers. This allows you to use [Flexbox Utilities](flexbox-utilities.html) to create more flexible layouts.
+The <code>.card</code> and <code>.card-divider</code> elements are flexbox containers. This allows you to use <a href="flexbox-utilities.html">Flexbox Utilities</a> to create more flexible layouts.
 
 </div>
 

@@ -220,7 +220,7 @@ The Off-canvas container requires a positioning class to determine which side of
       <!-- Your menu or Off-canvas content goes here -->
     </div>
     <div class="off-canvas-content" data-off-canvas-content>
-      <img src="https://placehold.it/300x300" class="" height="" width="" alt="">
+      <img src="https://placehold.co/300x300" class="" height="" width="" alt="">
     </div>
   </div>
 </div>
@@ -488,7 +488,7 @@ The good news: we've added the possibility to preserve the fixed appearance!
 You only have to add the attribute `data-off-canvas-sticky` to every sticky / fixed element that is supposed to remain fixed after opening the off-canvas.
 
 <div class="callout warning">
-  Please note that using this attribute will force the option `contentScroll: false`
+  Please note that using this attribute will force the option <code>contentScroll: false</code>
 </div>
 
 ```html

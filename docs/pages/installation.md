@@ -63,7 +63,7 @@ npm install --global foundation-cli
 ```
 
 <div class="callout info">
-  Depending on how your machine is configured, the command may fail with an `EACCESS` error. To get around this, run the commands with `sudo` at the beginning.
+  Depending on how your machine is configured, the command may fail with an <code>EACCESS</code> error. To get around this, run the commands with <code>sudo</code> at the beginning.
 </div>
 
 Then use to create a new Foundation project:

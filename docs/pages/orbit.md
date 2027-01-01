@@ -36,25 +36,25 @@ Orbit doesn't automatically generate any HTML for you, giving you the flexibilit
     <ul class="orbit-container">
       <li class="is-active orbit-slide">
         <figure class="orbit-figure">
-          <img class="orbit-image" src="https://placehold.it/1200x600/999?text=Slide-1" alt="Space">
+          <img class="orbit-image" src="https://placehold.co/1200x600/999/fff?text=Slide-1" alt="Space">
           <figcaption class="orbit-caption">Space, the final frontier.</figcaption>
         </figure>
       </li>
       <li class="orbit-slide">
         <figure class="orbit-figure">
-          <img class="orbit-image" src="https://placehold.it/1200x600/888?text=Slide-2" alt="Space">
+          <img class="orbit-image" src="https://placehold.co/1200x600/888/fff?text=Slide-2" alt="Space">
           <figcaption class="orbit-caption">Lets Rocket!</figcaption>
         </figure>
       </li>
       <li class="orbit-slide">
         <figure class="orbit-figure">
-          <img class="orbit-image" src="https://placehold.it/1200x600/777?text=Slide-3" alt="Space">
+          <img class="orbit-image" src="https://placehold.co/1200x600/777/fff?text=Slide-3" alt="Space">
           <figcaption class="orbit-caption">Encapsulating</figcaption>
         </figure>
       </li>
       <li class="orbit-slide">
         <figure class="orbit-figure">
-          <img class="orbit-image" src="https://placehold.it/1200x600/666&text=Slide-4" alt="Space">
+          <img class="orbit-image" src="https://placehold.co/1200x600/666/fff?text=Slide-4" alt="Space">
           <figcaption class="orbit-caption">Outta This World</figcaption>
         </figure>
       </li>
@@ -241,7 +241,7 @@ A carousel slide can contain images or HTML&mdash;you can even mix between slide
 Orbit uses [Motion UI](motion-ui.html) CSS classes to animate slides around.
 
 <div class="callout warning">
-  <p>Without the inclusion of the `motion-ui` [Motion UI](motion-ui.html) CSS file in your template, Orbit slider fails to work properly. </p>
+  <p>Without the inclusion of the <code>motion-ui</code> <a href="motion-ui.html">Motion UI</a> CSS file in your template, Orbit slider fails to work properly. </p>
 </div>
 
 There are four plugin options you can set to change the default effects:
