@@ -32,7 +32,7 @@
   },
   "peerDependencies": {
     "jquery": ">=3.6.0",
-    "motion-ui": "latest",
+    "motion-ui": "*",
     "what-input": ">=5.2.10"
   },
   "license": "MIT",
@@ -76,7 +76,7 @@
     "gulp4-run-sequence": "^1.0.2",
     "husky": "^8.0.3",
     "is-empty-object": "^1.1.1",
-    "jquery": ">=3.6.0",
+    "jquery": "^3.7.1",
     "js-yaml": "^3.12.1",
     "kleur": "^3.0.2",
     "mocha": "^10.7.3",
@@ -105,13 +105,13 @@
     "what-input": ">=5.2.10"
   },
   "resolutions": {
-    "glob-parent": ">=5.1.2",
+    "glob-parent": "^6.0.2",
     "jsdoc": "^4.0.5",
-    "minimist": ">=1.2.3",
-    "merge": ">=2.1.1",
-    "shelljs": ">=0.8.5",
-    "nth-check": ">=2.0.1",
-    "lodash.template": ">=4.5.0",
+    "minimist": "^1.2.8",
+    "merge": "^2.1.1",
+    "shelljs": "^0.10.0",
+    "nth-check": "^2.1.1",
+    "lodash.template": "^4.5.0",
     "yauzl": "^3.4.0"
   },
   "engines": {
@@ -164,8 +164,5 @@
     "commitizen": {
       "path": "./node_modules/cz-conventional-changelog"
     }
-  },
-  "dependencies": {
-    "shelljs": ">=0.8.5"
   }
 }
