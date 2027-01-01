@@ -1,5 +1,5 @@
 // Type definitions for Foundation Sites v6.3.1
-// Project: https://get.foundation/
+// Project: https://foundationcss.com/f6/
 // Github: https://github.com/foundation/foundation-sites
 //
 // Definitions by: Sam Vloeberghs <https://github.com/samvloeberghs/>
@@ -7,7 +7,7 @@
 
 declare module FoundationSites {
 
-  // https://get.foundation/sites/docs/abide.html#javascript-reference
+  // https://foundationcss.com/f6/abide/#javascript-reference
   interface Abide {
     enableValidation(): void;
     disableValidation(): void;
@@ -80,7 +80,7 @@ declare module FoundationSites {
     validators?: any;
   }
 
-  // https://get.foundation/sites/docs/accordion.html#javascript-reference
+  // https://foundationcss.com/f6/accordion/#javascript-reference
   interface Accordion {
     toggle(target: JQuery): void;
     down(target: JQuery, firstTime: boolean): void;
@@ -98,7 +98,7 @@ declare module FoundationSites {
     updateHistory?: boolean;
   }
 
-  // https://get.foundation/sites/docs/accordion-menu.html#javascript-reference
+  // https://foundationcss.com/f6/accordion-menu/#javascript-reference
   interface AccordionMenu {
     hideAll(): void;
     showAll(): void;
@@ -115,7 +115,7 @@ declare module FoundationSites {
     multiOpen?: boolean;
   }
 
-  // https://get.foundation/sites/docs/drilldown-menu.html#javascript-reference
+  // https://foundationcss.com/f6/drilldown-menu/#javascript-reference
   interface Drilldown {
     // no public methods
   }
@@ -136,7 +136,7 @@ declare module FoundationSites {
     animationEasing?: string;
   }
 
-  // https://get.foundation/sites/docs/dropdown.html#javascript-reference
+  // https://foundationcss.com/f6/dropdown/#javascript-reference
   interface Dropdown {
     open(): void;
     close(): void;
@@ -160,7 +160,7 @@ declare module FoundationSites {
     forceFollow?: boolean;
   }
 
-  // https://get.foundation/sites/docs/dropdown-menu.html#javascript-reference
+  // https://foundationcss.com/f6/dropdown-menu/#javascript-reference
   interface DropdownMenu {
     // No public methods
   }
@@ -180,7 +180,7 @@ declare module FoundationSites {
     forceFollow?: boolean;
   }
 
-  // https://get.foundation/sites/docs/equalizer.html#javascript-reference
+  // https://foundationcss.com/f6/equalizer/#javascript-reference
   interface Equalizer {
     getHeights(cb: Function): any[];
     getHeightsByRow(cb: Function): any[];
@@ -194,7 +194,7 @@ declare module FoundationSites {
     equalizeOn?: string;
   }
 
-  // https://get.foundation/sites/docs/interchange.html#javascript-reference
+  // https://foundationcss.com/f6/interchange/#javascript-reference
   interface Interchange {
     replace(path: string): void;
   }
@@ -204,7 +204,7 @@ declare module FoundationSites {
     type?: string;
   }
 
-  // https://get.foundation/sites/docs/magellan.html#javascript-reference
+  // https://foundationcss.com/f6/magellan/#javascript-reference
   interface Magellan {
     calcPoints(): void;
     scrollToLoc(location: string): void;
@@ -221,7 +221,7 @@ declare module FoundationSites {
     offset?: number;
   }
 
-  // https://get.foundation/sites/docs/offcanvas.html#javascript-reference
+  // https://foundationcss.com/f6/off-canvas/#javascript-reference
   interface OffCanvas {
     reveal(isRevealed: boolean): void;
     open(event: Event, trigger: JQuery): void;
@@ -246,7 +246,7 @@ declare module FoundationSites {
     trapFocus?: boolean;
   }
 
-  // https://get.foundation/sites/docs/orbit.html#javascript-reference
+  // https://foundationcss.com/f6/orbit/#javascript-reference
   interface Orbit {
     geoSync(): void;
     changeSlide(isLTR: boolean, chosenSlide?: JQuery, idx?: number): void;
@@ -314,7 +314,7 @@ declare module FoundationSites {
     animate?: boolean;
   }
 
-  // https://get.foundation/sites/docs/reveal.html#javascript-reference
+  // https://foundationcss.com/f6/reveal/#javascript-reference
   interface Reveal {
     open(): void;
     toggle(): void;
@@ -340,7 +340,7 @@ declare module FoundationSites {
     additionalOverlayClasses?: string;
   }
 
-  // https://get.foundation/sites/docs/slider.html#javascript-reference
+  // https://foundationcss.com/f6/slider/#javascript-reference
   interface Slider {
     // No public methods
   }
@@ -378,7 +378,7 @@ declare module FoundationSites {
     offset?: number;
   }
 
-  // https://get.foundation/sites/docs/sticky.html#javascript-reference
+  // https://foundationcss.com/f6/sticky/#javascript-reference
   interface Sticky {
     // No public methods
   }
@@ -398,7 +398,7 @@ declare module FoundationSites {
     checkEvery?: number;
   }
 
-  // https://get.foundation/sites/docs/tabs.html#javascript-reference
+  // https://foundationcss.com/f6/tabs/#javascript-reference
   interface Tabs {
     selectTab(element: JQuery | string): void;
   }
@@ -419,7 +419,7 @@ declare module FoundationSites {
     panelActiveClass?: string;
   }
 
-  // https://get.foundation/sites/docs/toggler.html#javascript-reference
+  // https://foundationcss.com/f6/toggler/#javascript-reference
   interface Toggler {
     toggle(): void;
   }
@@ -429,7 +429,7 @@ declare module FoundationSites {
     animate?: boolean;
   }
 
-  // https://get.foundation/sites/docs/tooltip.html#javascript-reference
+  // https://foundationcss.com/f6/tooltip/#javascript-reference
   interface Tooltip {
     show(): void;
     hide(): void;

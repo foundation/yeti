@@ -2,7 +2,7 @@
   "name": "foundation-sites",
   "version": "6.9.0",
   "description": "The most advanced responsive front-end framework in the world.",
-  "homepage": "https://get.foundation/sites",
+  "homepage": "https://foundationcss.com/f6/",
   "license": "MIT",
   "keywords": [
     "css",
@@ -15,7 +15,7 @@
     "eyeglass-module"
   ],
   "authors": [
-    "Foundation Yetinauts <contact@get.foundation> (https://get.foundation)"
+    "Foundation Yetinauts <contact@get.foundation> (https://foundationcss.com)"
   ],
   "main": [
     "scss/foundation.scss",

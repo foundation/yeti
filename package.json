@@ -7,8 +7,8 @@
   "esnext": "dist/js/foundation.es6.js",
   "typings": "dist/js/foundation.d.ts",
   "description": "The most advanced responsive front-end framework in the world.",
-  "author": "Foundation Yetinauts <contact@get.foundation> (https://get.foundation)",
-  "homepage": "https://get.foundation/sites",
+  "author": "Foundation Yetinauts <contact@get.foundation> (https://foundationcss.com)",
+  "homepage": "https://foundationcss.com/f6/",
   "scripts": {
     "start": "gulp",
     "build": "gulp build",

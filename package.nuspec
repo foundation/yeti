@@ -10,8 +10,8 @@
         <description>The most advanced responsive front-end framework in the world.</description>
         <tags>css scss sass js responsive mobile-first framework</tags>
 
-        <projectUrl>https://get.foundation/sites</projectUrl>
-        <iconUrl>https://get.foundation/assets/img/icons/foundation-favicon.ico</iconUrl>
+        <projectUrl>https://foundationcss.com/f6/</projectUrl>
+        <iconUrl>https://foundationcss.com/img/f6-favicon180.png</iconUrl>
         <releaseNotes>https://github.com/foundation/foundation-sites/releases/tag/v6.7.5</releaseNotes>
         <licenseUrl>https://github.com/foundation/foundation-sites/blob/develop/LICENSE</licenseUrl>
         <copyright>Copyright 2017-2022</copyright>

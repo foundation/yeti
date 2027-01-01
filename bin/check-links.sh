@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+#
+# Checks that nothing points at the retired documentation domain.
+# The version 6 docs live at foundationcss.com/f6/.
+#
+# Usage: bash bin/check-links.sh
+# Exits 0 when every link is right, 1 when one is not (and names it).
+#
+# dist/ is left out because the release rebuilds it. test/ is left out
+# because its addresses are sample input for form validation and links.
+
+cd "$(dirname "$0")/.." || exit 1
+
+# Written in two parts so this script does not match itself.
+old='get\.'"foundation"
+home='https://foundationcss.com/f6/'
+pages="$HOME/Websites/foundationcss.com/src/pages/f6"
+paths=(. ':!dist' ':!test' ':!bin/check-links.sh')
+
+failed=0
+
+fail() {
+  echo "FAIL: $1"
+  failed=1
+}
+
+# 1. The old domain, which also catches the old contact address
+left="$(git grep -I -n "$old" -- "${paths[@]}")"
+if [ -n "$left" ]; then
+  fail "$(echo "$left" | wc -l | tr -d ' ') line(s) still name the old domain:"
+  echo "$left" | cut -c1-160
+fi
+
+# 2. The homepage of the npm package
+actual="$(node -p 'require("./package.json").homepage')"
+if [ "$actual" != "$home" ]; then
+  fail "package.json homepage is $actual, not $home"
+fi
+
+# 3. Every linked docs page exists on the site
+if [ -d "$pages" ]; then
+  linked="$(git grep -I -h -o "${home}[A-Za-z0-9_-][A-Za-z0-9_-]*/" -- "${paths[@]}" | sort -u)"
+  for url in $linked; do
+    page="${url#"$home"}"
+    page="${page%/}"
+    if [ ! -f "$pages/$page.md" ]; then
+      fail "no docs page for $url"
+    fi
+  done
+else
+  echo "NOTE: $pages is not on this machine, so the page names were not checked"
+fi
+
+if [ "$failed" -eq 0 ]; then
+  echo "OK: the links point at $home"
+fi
+exit "$failed"
