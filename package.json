@@ -106,15 +106,18 @@
   },
   "resolutions": {
     "glob-parent": ">=5.1.2",
+    "jsdoc": "^4.0.5",
     "minimist": ">=1.2.3",
     "merge": ">=2.1.1",
     "shelljs": ">=0.8.5",
     "nth-check": ">=2.0.1",
-    "lodash.template": ">=4.5.0"
+    "lodash.template": ">=4.5.0",
+    "yauzl": "^3.4.0"
   },
   "engines": {
     "node": ">=18.0"
   },
+  "packageManager": "yarn@1.22.22",
   "repository": {
     "type": "git",
     "url": "https://github.com/foundation/foundation-sites"
