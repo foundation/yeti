@@ -30,6 +30,9 @@ var VARIABLE_LIST;
 
 var WEBPACK_CONFIG = {
   mode: 'development',
+  // Without this, development mode wraps every module in an eval() string,
+  // which cannot be minified: foundation.min.js came out as large as foundation.js.
+  devtool: false,
   externals: utils.umdExternals({
     'jquery': 'jQuery'
   }),
