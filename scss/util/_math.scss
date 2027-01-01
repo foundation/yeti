@@ -120,8 +120,7 @@
 /// @return {Boolean} `true` if `$value` represents a fraction, `false` otherwise.
 @function zf-is-fraction($value, $allow-no-denominator: false) {
   $parsed: zf-parse-fraction($value);
-  @return not(list.nth($parsed, 1) == null
-    or (list.nth($parsed, 2) == null and $allow-no-denominator == false));
+  @return not(list.nth($parsed, 1) == null or (list.nth($parsed, 2) == null and $allow-no-denominator == false));
 }
 
 /// Calculate a percentage from a given fraction.

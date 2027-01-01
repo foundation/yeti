@@ -135,10 +135,12 @@ $buttongroup-radius-on-each: true !default;
 
       // Two or more childreen
       @for $i from 2 through $buttongroup-expand-max {
+        $width: math.percentage(divide(1, $i));
+
         &:first-child:nth-last-child(#{$i}) {
           &, &:first-child:nth-last-child(#{$i}) ~ #{$selector} {
             display: inline-block;
-            width: calc(#{math.percentage(divide(1, $i))} - #{$spacing});
+            width: calc(#{$width} - #{$spacing});
             margin-#{$global-right}: $spacing;
 
             &:last-child {

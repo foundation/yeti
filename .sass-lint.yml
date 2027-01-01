@@ -110,7 +110,9 @@ rules:
 
   no-misspelled-properties:
     - 1
-    - extra-properties: []
+    # `else` is part of the Sass if() syntax, which the linter reads as a property.
+    - extra-properties:
+      - else
 
   no-qualifying-elements:
     - 1
