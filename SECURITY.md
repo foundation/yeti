@@ -5,7 +5,7 @@
 | Version | Branch | Status |
 |---|---|---|
 | Yeti 7.x | `develop` | In development, pre-release |
-| Foundation for Sites 6.x | `v6` | Bug and security fixes |
+| Foundation for Sites 6.x | `v6` | Security fixes only. 6.10.0 is the last planned release |
 
 ## Reporting a vulnerability
 

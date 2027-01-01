@@ -4,7 +4,7 @@
 
 **A native-first, zero-build layout and styling framework for web designers. By [Foundation](https://foundationcss.com).**
 
-> **Foundation for Sites 6 users:** this repository is now Yeti, the successor to Foundation for Sites. Version 6 continues on the [`v6` branch](https://github.com/foundation/yeti/tree/v6) with bug fixes, and `foundation-sites` on npm keeps publishing 6.x from it. Read the [announcement](https://github.com/foundation/yeti/issues/15554) for the full story.
+> **Foundation for Sites 6 users:** this repository is now Yeti, the successor to Foundation for Sites. Version 6 lives on the [`v6` branch](https://github.com/foundation/yeti/tree/v6), and `foundation-sites` stays on npm. 6.10.0 is its last planned release; after that it gets security fixes only. Read the [announcement](https://github.com/foundation/yeti/issues/15554) for the full story.
 
 ## Status
 
