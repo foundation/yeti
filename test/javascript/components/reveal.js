@@ -329,6 +329,49 @@ describe('Reveal', function() {
     });
   });
 
+  describe('scroll position', function() {
+    var $spacer;
+
+    beforeEach(function() {
+      $spacer = $('<div style="height: 5000px"></div>').appendTo('body');
+      window.scrollTo(0, 500);
+    });
+
+    afterEach(function() {
+      document.documentElement.style.scrollBehavior = '';
+      $spacer.remove();
+      window.scrollTo(0, 0);
+    });
+
+    it('is restored when the modal closes', function(done) {
+      $html = $(template).appendTo('body');
+      plugin = new Foundation.Reveal($html, {});
+      plugin.open();
+
+      $html.on('closed.zf.reveal', function() {
+        window.pageYOffset.should.equal(500);
+        done();
+      });
+
+      plugin.close();
+    });
+
+    it('is restored at once when the page uses smooth scrolling', function(done) {
+      document.documentElement.style.scrollBehavior = 'smooth';
+      $html = $(template).appendTo('body');
+      plugin = new Foundation.Reveal($html, {});
+      plugin.open();
+
+      $html.on('closed.zf.reveal', function() {
+        window.pageYOffset.should.equal(500);
+        document.documentElement.style.scrollBehavior.should.equal('smooth');
+        done();
+      });
+
+      plugin.close();
+    });
+  });
+
 	describe('toggle()', function() {
     it('opens a closed modal', function(done) {
       $html = $(template).appendTo('body');

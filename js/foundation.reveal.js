@@ -204,9 +204,17 @@ class Reveal extends Plugin {
   _enableScroll(scrollTop) {
     scrollTop = scrollTop || parseInt($("html").css("top"), 10);
     if ($(document).height() > $(window).height()) {
+      var html = document.documentElement;
+      var scrollBehavior = html.style.scrollBehavior;
+
       $("html")
         .css("top", "");
+
+      // Restore the position at once. With `scroll-behavior: smooth` on the page,
+      // the browser would animate it from the top of the page.
+      html.style.scrollBehavior = 'auto';
       $(window).scrollTop(-scrollTop);
+      html.style.scrollBehavior = scrollBehavior;
     }
   }
 
