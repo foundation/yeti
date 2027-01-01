@@ -50,9 +50,6 @@ class Drilldown extends Plugin {
       this.$element.addClass('drilldown');
     }
 
-    this.$element.attr({
-      'aria-multiselectable': false
-    });
     this.$submenuAnchors = this.$element.find('li.is-drilldown-submenu-parent').children('a');
     this.$submenus = this.$submenuAnchors.parent('li').children('[data-submenu]').attr('role', 'group');
     this.$menuItems = this.$element.find('li').not('.js-drilldown-back').find('a');

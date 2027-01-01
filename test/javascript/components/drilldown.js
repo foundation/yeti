@@ -59,6 +59,14 @@ describe('Drilldown Menu', function() {
       plugin.$submenus.should.be.an('object');
       plugin.$menuItems.should.be.an('object');
     });
+
+    it('does not set aria-multiselectable, which a menubar does not support', function() {
+      $html = $(template).appendTo('body');
+      plugin = new Foundation.Drilldown($html, {});
+
+      $html.should.have.attr('role', 'menubar');
+      $html.should.not.have.attr('aria-multiselectable');
+    });
   });
 
   describe('prepareMenu()', function() {

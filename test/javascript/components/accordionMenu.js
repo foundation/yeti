@@ -42,6 +42,14 @@ describe('Accordion Menu', function() {
       plugin.$element.should.be.an('object');
       plugin.options.should.be.an('object');
     });
+
+    it('does not set aria-multiselectable, which a menubar does not support', function() {
+      $html = $(template).appendTo('body');
+      plugin = new Foundation.AccordionMenu($html, {});
+
+      $html.should.have.attr('role', 'menubar');
+      $html.should.not.have.attr('aria-multiselectable');
+    });
   });
 
   describe('up()', function() {
