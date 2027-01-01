@@ -2,6 +2,8 @@
 // https://get.foundation
 // Licensed under MIT Open Source
 
+@use "sass:map";
+
 // sass-lint:disable no-color-literals, no-qualifying-elements
 
 ////
@@ -119,7 +121,7 @@ $global-prototype-breakpoints: false !default;
 /// @type Keyword
 $global-button-cursor: auto !default;
 
-@if not map-has-key($foundation-palette, primary) {
+@if not map.has-key($foundation-palette, primary) {
   @error 'In $foundation-palette, you must have a color named "primary".';
 }
 

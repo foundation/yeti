@@ -1,3 +1,5 @@
+@use "sass:map";
+
 @function -zf-flex-justify($text-direction) {
   $-zf-flex-justify: (
     'left': if($text-direction == rtl, flex-end, flex-start),
@@ -36,8 +38,8 @@ $-zf-flex-direction: (
 /// @param {Keyword} $y [null] - Vertical alignment to use. Can be `top`, `bottom`, `middle`, or `stretch`. Or, set it to `null` (the default) to not set vertical alignment.
 @mixin flex-align($x: null, $y: null) {
   @if $x {
-    @if map-has-key($-zf-flex-justify, $x) {
-      $x: map-get($-zf-flex-justify, $x);
+    @if map.has-key($-zf-flex-justify, $x) {
+      $x: map.get($-zf-flex-justify, $x);
     }
     @else {
       @warn 'flex-grid-row-align(): #{$x} is not a valid value for horizontal alignment. Use left, right, center, justify, or spaced.';
@@ -45,8 +47,8 @@ $-zf-flex-direction: (
   }
 
   @if $y {
-    @if map-has-key($-zf-flex-align, $y) {
-      $y: map-get($-zf-flex-align, $y);
+    @if map.has-key($-zf-flex-align, $y) {
+      $y: map.get($-zf-flex-align, $y);
     }
     @else {
       @warn 'flex-grid-row-align(): #{$y} is not a valid value for vertical alignment. Use top, bottom, middle, or stretch.';
@@ -62,8 +64,8 @@ $-zf-flex-direction: (
 /// @param {Keyword} $y [null] - Vertical alignment to use. Can be `top`, `bottom`, `middle`, or `stretch`. Or, set it to `null` (the default) to not set vertical alignment.
 @mixin flex-align-self($y: null) {
   @if $y {
-    @if map-has-key($-zf-flex-align, $y) {
-      $y: map-get($-zf-flex-align, $y);
+    @if map.has-key($-zf-flex-align, $y) {
+      $y: map.get($-zf-flex-align, $y);
     }
     @else {
       @warn 'flex-grid-column-align(): #{$y} is not a valid value for alignment. Use top, bottom, middle, or stretch.';

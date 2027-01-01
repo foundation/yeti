@@ -3,6 +3,9 @@
 // Licensed under MIT Open Source
 
 @use "sass:math";
+@use "sass:list";
+@use "sass:map";
+@use "sass:meta";
 
 ////
 /// @group functions
@@ -31,9 +34,9 @@
 ///
 /// @returns {Number} The product of the exponentiation.
 @function pow($base, $exponent, $prec: 16) {
-  @if (floor($exponent) != $exponent) {
+  @if (math.floor($exponent) != $exponent) {
     $prec2: pow(10, $prec);
-    $exponent: round($exponent * $prec2);
+    $exponent: math.round($exponent * $prec2);
     $denominator: gcd($exponent, $prec2);
     @return nth-root(pow($base, divide($exponent, $denominator)), divide($prec2, $denominator), $prec);
   }
@@ -68,8 +71,8 @@
 /// @param {List} $ratio - Ratio to use to calculate the height, formatted as `x by y`.
 /// @return {Number} A percentage value for the height relative to the width of a responsive container.
 @function ratio-to-percentage($ratio) {
-  $w: nth($ratio, 1);
-  $h: nth($ratio, 3);
+  $w: list.nth($ratio, 1);
+  $h: list.nth($ratio, 3);
   @return divide($h, $w) * 100%;
 }
 
@@ -80,12 +83,12 @@
 /// @return {List} List of parsed values with numerator at first position and denumerator as second. These values may be null.
 @function zf-parse-fraction($fraction) {
 
-  @if type-of($fraction) == 'number' {
+  @if meta.type-of($fraction) == 'number' {
     // "50%"
-    @if unit($fraction) == '%' {
+    @if math.unit($fraction) == '%' {
       @return (strip-unit($fraction), 100);
     }
-    @else if (unit($fraction) == '') {
+    @else if (math.unit($fraction) == '') {
       // "0.5"
       @if $fraction < 1 {
         @return ($fraction * 100, 100);
@@ -97,12 +100,12 @@
     }
   }
 
-  @else if type-of($fraction) == 'list' {
+  @else if meta.type-of($fraction) == 'list' {
     // "50 of 100", "50/100"...
-    @if length($fraction) == 3
-    and type-of(nth($fraction, 1) == 'number')
-    and type-of(nth($fraction, 3) == 'number') {
-      @return (nth($fraction, 1), nth($fraction, 3));
+    @if list.length($fraction) == 3
+    and meta.type-of(list.nth($fraction, 1) == 'number')
+    and meta.type-of(list.nth($fraction, 3) == 'number') {
+      @return (list.nth($fraction, 1), list.nth($fraction, 3));
     }
   }
 
@@ -117,8 +120,8 @@
 /// @return {Boolean} `true` if `$value` represents a fraction, `false` otherwise.
 @function zf-is-fraction($value, $allow-no-denominator: false) {
   $parsed: zf-parse-fraction($value);
-  @return not(nth($parsed, 1) == null
-    or (nth($parsed, 2) == null and $allow-no-denominator == false));
+  @return not(list.nth($parsed, 1) == null
+    or (list.nth($parsed, 2) == null and $allow-no-denominator == false));
 }
 
 /// Calculate a percentage from a given fraction.
@@ -130,14 +133,14 @@
   $denominator: null
 ) {
   $parsed: zf-parse-fraction($fraction);
-  $parsed-nominator: nth($parsed, 1);
-  $parsed-denominator: nth($parsed, 2);
+  $parsed-nominator: list.nth($parsed, 1);
+  $parsed-denominator: list.nth($parsed, 2);
 
   @if $parsed-nominator == null {
     @error 'Wrong syntax for "fraction-to-percentage()". Use a number, decimal, percentage, or "n of n" / "n/n".';
   }
   @if $parsed-denominator == null {
-    @if type-of($denominator) == 'number' {
+    @if meta.type-of($denominator) == 'number' {
       $parsed-denominator: $denominator;
     }
     @else {
@@ -145,7 +148,7 @@
     }
   }
 
-  @return percentage(divide($parsed-nominator, $parsed-denominator));
+  @return math.percentage(divide($parsed-nominator, $parsed-denominator));
 }
 
 /// Divide the given `$divident` by the given `$divisor`.
@@ -183,16 +186,16 @@
     }
   }
   $result: $result * $factor * $sign;
-  $dividend-unit: unit($dividend);
-  $divisor-unit: unit($divisor);
+  $dividend-unit: math.unit($dividend);
+  $divisor-unit: math.unit($divisor);
   $unit-map: (
     'px': 1px,
     'rem': 1rem,
     'em': 1em,
     '%': 1%
   );
-  @if ($dividend-unit != $divisor-unit and map-has-key($unit-map, $dividend-unit)) {
-    $result: $result * map-get($unit-map, $dividend-unit);
+  @if ($dividend-unit != $divisor-unit and map.has-key($unit-map, $dividend-unit)) {
+    $result: $result * map.get($unit-map, $dividend-unit);
   }
 
   @return $result;

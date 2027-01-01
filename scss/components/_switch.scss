@@ -2,6 +2,8 @@
 // https://get.foundation
 // Licensed under MIT Open Source
 
+@use "sass:color";
+
 ////
 /// @group switch
 ////
@@ -12,7 +14,7 @@ $switch-background: $medium-gray !default;
 
 /// Background color of a switch on focus.
 /// @type Color
-$switch-background-focus: scale-color($switch-background, $lightness: -10%) !default;
+$switch-background-focus: color.scale($switch-background, $lightness: -10%) !default;
 
 /// Background active color of a switch.
 /// @type Color
@@ -20,7 +22,7 @@ $switch-background-active: $primary-color !default;
 
 /// Background active color of a switch on focus.
 /// @type Color
-$switch-background-active-focus: scale-color($switch-background-active, $lightness: -15%) !default;
+$switch-background-active-focus: color.scale($switch-background-active, $lightness: -15%) !default;
 
 /// Height of a switch, with no class applied.
 /// @type Number

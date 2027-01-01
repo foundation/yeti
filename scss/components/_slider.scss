@@ -2,6 +2,8 @@
 // https://get.foundation
 // Licensed under MIT Open Source
 
+@use "sass:color";
+
 // [TODO] Check how plugin confirms disabled or vertical status
 // [TODO] Check if transition: all; is necessary
 
@@ -67,7 +69,7 @@ $slider-transition: all 0.2s ease-in-out !default;
   @include disable-mouse-outline;
 
   &:hover {
-    background-color: scale-color($slider-handle-background, $lightness: -15%);
+    background-color: color.scale($slider-handle-background, $lightness: -15%);
   }
 
   &.is-dragging {

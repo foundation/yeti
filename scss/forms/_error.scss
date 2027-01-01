@@ -2,6 +2,8 @@
 // https://get.foundation
 // Licensed under MIT Open Source
 
+@use "sass:color";
+
 ////
 /// @group abide
 ////
@@ -44,7 +46,7 @@ $input-error-font-weight: $global-weight-bold !default;
 ) {
   &:not(:focus) {
     border-color: $background;
-    background-color: mix($background, $white, $background-lighten);
+    background-color: color.mix($background, $white, $background-lighten);
 
     &::placeholder {
       color: $background;
