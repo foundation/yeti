@@ -5,6 +5,7 @@
 @import '../../scss/components/responsive-embed';
 @import '../../scss/grid/grid';
 @import '../../scss/components/button';
+@import '../../scss/components/button-group';
 
 @include test-module('Components') {
 
@@ -51,6 +52,58 @@
         cursor: not-allowed;
       }
     }
+  }
+
+  @include test('Button Group [mixin]') {
+    $flexbox-before: $global-flexbox;
+    $global-flexbox: true !global;
+
+    // The rule that hides the clearfix must come after the clearfix itself,
+    // or its pseudo-elements take up space as flex items.
+    @include assert('Hides the clearfix after defining it when flexbox is on') {
+      @include output {
+        @include button-group;
+      }
+
+      @include expect {
+        margin-bottom: 1rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: stretch;
+        flex-grow: 1;
+
+        &::before,
+        &::after {
+          display: table;
+          content: ' ';
+          flex-basis: 0;
+          order: 1;
+        }
+
+        &::after {
+          clear: both;
+        }
+
+        &::before,
+        &::after {
+          display: none;
+        }
+
+        .button {
+          margin: 0;
+          margin-right: 1px;
+          margin-bottom: 1px;
+          font-size: 0.9rem;
+          flex: 0 0 auto;
+
+          &:last-child {
+            margin-right: 0;
+          }
+        }
+      }
+    }
+
+    $global-flexbox: $flexbox-before !global;
   }
 
 }

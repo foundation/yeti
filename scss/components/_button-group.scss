@@ -40,17 +40,21 @@ $buttongroup-radius-on-each: true !default;
     flex-wrap: wrap;
     align-items: stretch;
     flex-grow: 1;
-
-    &::before,
-    &::after {
-      display: none; // Disable clearfix
-    }
   }
   @else {
     font-size: 0;
   }
 
   @include clearfix;
+
+  @if $global-flexbox {
+    // Disable the clearfix. This must come after it, or its pseudo-elements
+    // become flex items and break the alignment classes.
+    &::before,
+    &::after {
+      display: none;
+    }
+  }
 
   #{$child-selector} {
     margin: 0;
