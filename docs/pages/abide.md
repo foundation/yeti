@@ -271,6 +271,7 @@ attribute, for example:
 ## Required Radio & Checkbox
 
 If you add `required` to a radio or checkbox input the whole group gets considered as required. This means at least one of the inputs must be checked.
+A group is the set of inputs that share the same `name`. A radio or checkbox input without a `name` belongs to no group and is validated on its own.
 Checkbox inputs support the additional attribute `data-min-required` what lets you specify how many checkboxes in the group must be checked (default is one).
 
 

@@ -54,6 +54,21 @@ describe('Abide', function() {
       plugin.validateForm().should.equal(false);
     });
 
+    it('returns false for an unchecked required checkbox without a name', function() {
+      $html = $("<form data-abide novalidate><input type='checkbox' required></form>").appendTo("body");
+      plugin = new Foundation.Abide($html, {});
+
+      plugin.validateForm().should.equal(false);
+    });
+
+    it('validates every checkbox without a name', function() {
+      $html = $("<form data-abide novalidate><input id='a' type='checkbox'><input id='b' type='checkbox' required></form>").appendTo("body");
+      plugin = new Foundation.Abide($html, {});
+
+      plugin.validateForm().should.equal(false);
+      $html.find("#b").should.have.class('is-invalid-input');
+    });
+
     it('returns true if first submit has formnovalidate is disabled', function() {
       $html = $("<form data-abide novalidate><input required type='text'><input type='submit' formnovalidate></form>").appendTo("body");
       plugin = new Foundation.Abide($html, {});
@@ -89,6 +104,53 @@ describe('Abide', function() {
       plugin = new Foundation.Abide($html, {});
 
       plugin.validateInput($html.find("input")).should.equal(false);
+    });
+
+    it('returns false for an unchecked required checkbox without a name', function() {
+      $html = $("<form data-abide novalidate><input type='checkbox' required></form>").appendTo("body");
+      plugin = new Foundation.Abide($html, {});
+
+      plugin.validateInput($html.find("input")).should.equal(false);
+      $html.find("input").should.have.class('is-invalid-input');
+    });
+
+    it('returns true for a checked required checkbox without a name and clears its error', function() {
+      $html = $("<form data-abide novalidate><input type='checkbox' required></form>").appendTo("body");
+      plugin = new Foundation.Abide($html, {});
+      plugin.validateInput($html.find("input"));
+
+      $html.find("input").prop('checked', true);
+
+      plugin.validateInput($html.find("input")).should.equal(true);
+      $html.find("input").should.not.have.class('is-invalid-input');
+    });
+
+    it('does not group checkboxes without a name', function() {
+      $html = $("<form data-abide novalidate><input id='a' type='checkbox' checked='checked'><input id='b' type='checkbox' required><input id='c' type='checkbox'></form>").appendTo("body");
+      plugin = new Foundation.Abide($html, {});
+
+      plugin.validateInput($html.find("#b")).should.equal(false);
+      $html.find("#b").should.have.class('is-invalid-input');
+      $html.find("#a").should.not.have.class('is-invalid-input');
+      $html.find("#c").should.not.have.class('is-invalid-input');
+    });
+
+    it('returns false for an unchecked required radio without a name', function() {
+      $html = $("<form data-abide novalidate><input type='radio' required></form>").appendTo("body");
+      plugin = new Foundation.Abide($html, {});
+
+      plugin.validateInput($html.find("input")).should.equal(false);
+    });
+
+    it('returns true for a checked required radio without a name and clears its error', function() {
+      $html = $("<form data-abide novalidate><input type='radio' required></form>").appendTo("body");
+      plugin = new Foundation.Abide($html, {});
+      plugin.validateInput($html.find("input"));
+
+      $html.find("input").prop('checked', true);
+
+      plugin.validateInput($html.find("input")).should.equal(true);
+      $html.find("input").should.not.have.class('is-invalid-input');
     });
 
     it('returns true for selected select option', function() {

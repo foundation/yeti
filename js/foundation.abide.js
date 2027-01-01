@@ -352,12 +352,28 @@ class Abide extends Plugin {
   }
 
   /**
+   * Get the radio buttons or checkboxes that are validated together: the inputs sharing
+   * `groupName`, or `$el` alone when it has no name. An input without a name belongs to no group.
+   * @param {String} type - `radio` or `checkbox`
+   * @param {String} groupName - A string that specifies the name of the group
+   * @param {Object} [$el] - jQuery object of one input of the group
+   * @returns {Object} jQuery object with the inputs of the group
+   * @private
+   */
+  _findGroup(type, groupName, $el) {
+    if (!groupName && $el) return $el;
+
+    return this.$element.find(`:${type}[name="${groupName}"]`);
+  }
+
+  /**
    * Remove CSS error classes etc from an entire radio button group
    * @param {String} groupName - A string that specifies the name of a radio button group
+   * @param {Object} [$el] - jQuery object of one radio button, used when it has no name
    *
    */
-  removeRadioErrorClasses(groupName) {
-    var $els = this.$element.find(`:radio[name="${groupName}"]`);
+  removeRadioErrorClasses(groupName, $el) {
+    var $els = this._findGroup('radio', groupName, $el);
     var $labels = this.findRadioLabels($els);
     var $formErrors = this.findFormError($els);
 
@@ -379,10 +395,11 @@ class Abide extends Plugin {
   /**
    * Remove CSS error classes etc from an entire checkbox group
    * @param {String} groupName - A string that specifies the name of a checkbox group
+   * @param {Object} [$el] - jQuery object of one checkbox, used when it has no name
    *
    */
-  removeCheckboxErrorClasses(groupName) {
-    var $els = this.$element.find(`:checkbox[name="${groupName}"]`);
+  removeCheckboxErrorClasses(groupName, $el) {
+    var $els = this._findGroup('checkbox', groupName, $el);
     var $labels = this.findCheckboxLabels($els);
     var $formErrors = this.findFormError($els);
 
@@ -408,11 +425,11 @@ class Abide extends Plugin {
   removeErrorClasses($el) {
     // radios need to clear all of the els
     if ($el[0].type === 'radio') {
-      return this.removeRadioErrorClasses($el.attr('name'));
+      return this.removeRadioErrorClasses($el.attr('name'), $el);
     }
     // checkboxes need to clear all of the els
     else if ($el[0].type === 'checkbox') {
-      return this.removeCheckboxErrorClasses($el.attr('name'));
+      return this.removeCheckboxErrorClasses($el.attr('name'), $el);
     }
 
     var $label = this.findLabel($el);
@@ -462,11 +479,11 @@ class Abide extends Plugin {
 
     switch ($el[0].type) {
       case 'radio':
-        this.validateRadio($el.attr('name')) || failedValidators.push('required');
+        this.validateRadio($el.attr('name'), $el) || failedValidators.push('required');
         break;
 
       case 'checkbox':
-        this.validateCheckbox($el.attr('name')) || failedValidators.push('required');
+        this.validateCheckbox($el.attr('name'), $el) || failedValidators.push('required');
         // validateCheckbox() adds/removes error classes
         manageErrorClasses = false;
         break;
@@ -552,10 +569,12 @@ class Abide extends Plugin {
 
     this.$inputs.each(function() {
 
-      // Only use one checkbox per group since validateCheckbox() iterates over all associated checkboxes
+      // Only use one checkbox per group since validateCheckbox() iterates over all associated checkboxes.
+      // A checkbox without a name belongs to no group and is always validated.
       if ($(this)[0].type === 'checkbox') {
-        if ($(this).attr('name') === checkboxGroupName) return true;
-        checkboxGroupName = $(this).attr('name');
+        var name = $(this).attr('name');
+        if (name && name === checkboxGroupName) return true;
+        checkboxGroupName = name;
       }
 
       acc.push(_this.validateInput($(this)));
@@ -611,12 +630,13 @@ class Abide extends Plugin {
   /**
    * Determines whether or a not a radio input is valid based on whether or not it is required and selected. Although the function targets a single `<input>`, it validates by checking the `required` and `checked` properties of all radio buttons in its group.
    * @param {String} groupName - A string that specifies the name of a radio button group
+   * @param {Object} [$el] - jQuery object of one radio button, used when it has no name
    * @returns {Boolean} Boolean value depends on whether or not at least one radio input has been selected (if it's required)
    */
-  validateRadio(groupName) {
+  validateRadio(groupName, $el) {
     // If at least one radio in the group has the `required` attribute, the group is considered required
     // Per W3C spec, all radio buttons in a group should have `required`, but we're being nice
-    var $group = this.$element.find(`:radio[name="${groupName}"]`);
+    var $group = this._findGroup('radio', groupName, $el);
     var valid = false, required = false;
 
     // For the group to be required, at least one radio needs to be required
@@ -642,12 +662,13 @@ class Abide extends Plugin {
   /**
    * Determines whether or a not a checkbox input is valid based on whether or not it is required and checked. Although the function targets a single `<input>`, it validates by checking the `required` and `checked` properties of all checkboxes in its group.
    * @param {String} groupName - A string that specifies the name of a checkbox group
+   * @param {Object} [$el] - jQuery object of one checkbox, used when it has no name
    * @returns {Boolean} Boolean value depends on whether or not at least one checkbox input has been checked (if it's required)
    */
-  validateCheckbox(groupName) {
+  validateCheckbox(groupName, $el) {
     // If at least one checkbox in the group has the `required` attribute, the group is considered required
     // Per W3C spec, all checkboxes in a group should have `required`, but we're being nice
-    var $group = this.$element.find(`:checkbox[name="${groupName}"]`);
+    var $group = this._findGroup('checkbox', groupName, $el);
     var valid = false, required = false, minRequired = 1, checked = 0;
 
     // For the group to be required, at least one checkbox needs to be required
