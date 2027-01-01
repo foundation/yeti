@@ -138,7 +138,7 @@ class Abide extends Plugin {
    * @returns {Boolean} Boolean value depends on whether or not attribute is checked or empty
    */
   requiredCheck($el) {
-    if (!$el.attr('required')) return true;
+    if (!$el.is('[required]')) return true;
 
     var isGood = true;
 
@@ -483,7 +483,7 @@ class Abide extends Plugin {
     }
 
     if (validator) {
-      const required = $el.attr('required') ? true : false;
+      const required = $el.is('[required]');
 
       validator.split(' ').forEach((v) => {
         this.options.validators[v]($el, required, $el.parent()) || failedValidators.push(v);
@@ -621,7 +621,7 @@ class Abide extends Plugin {
 
     // For the group to be required, at least one radio needs to be required
     $group.each((i, e) => {
-      if ($(e).attr('required')) {
+      if ($(e).is('[required]')) {
         required = true;
       }
     });
@@ -652,7 +652,7 @@ class Abide extends Plugin {
 
     // For the group to be required, at least one checkbox needs to be required
     $group.each((i, e) => {
-      if ($(e).attr('required')) {
+      if ($(e).is('[required]')) {
         required = true;
       }
     });
