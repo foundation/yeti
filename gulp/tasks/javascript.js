@@ -99,7 +99,7 @@ var webpackConfig = {
 //
 
 // Compiles JavaScript into a single file
-gulp.task('javascript', gulp.series('javascript:foundation', 'javascript:deps', 'javascript:docs'));
+gulp.task('javascript', gulp.series('javascript:foundation', 'javascript:deps'));
 
 // Core has to be dealt with slightly differently due to bootstrapping externals
 // and the dependency on foundation.core.utils
@@ -138,11 +138,5 @@ gulp.task('javascript:foundation', gulp.series('javascript:plugins', function() 
 gulp.task('javascript:deps', function() {
   return gulp.src(CONFIG.JS_DEPS)
     .pipe(concat('vendor.js'))
-    .pipe(gulp.dest('_build/assets/js'));
-});
-
-gulp.task('javascript:docs', function() {
-  return gulp.src(CONFIG.JS_DOCS)
-    .pipe(concat('docs.js'))
     .pipe(gulp.dest('_build/assets/js'));
 });

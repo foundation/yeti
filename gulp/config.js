@@ -16,37 +16,15 @@ module.exports = {
     'node_modules/what-input/dist/what-input.js'
   ],
 
-  JS_DOCS: [
-    'node_modules/clipboard/dist/clipboard.js',
-    'node_modules/corejs-typeahead/dist/typeahead.bundle.js',
-    'node_modules/foundation-docs/js/**/*.js',
-    'docs/assets/js/docs.*.js',
-    'docs/assets/js/docs.js'
-  ],
-
   // Sass
-  SASS_DOC_PATHS: [
-    'scss',
-    'node_modules/motion-ui/src',
-    'node_modules/foundation-docs/scss'
-  ],
-
   SASS_LINT_FILES: [
     'scss/**/*.scss',
-  ],
-
-  // Assets
-  ASSETS_FILES: [
-    'docs/assets/**/*',
-    '!docs/assets/{js,scss}',
-    '!docs/assets/{js,scss}/**/*'
   ],
 
   // Dist
   VERSIONED_FILES: [
     'bower.json',
     'composer.json',
-    'docs/pages/installation.md',
     'js/foundation.core.js',
     'meteor-README.md',
     'package.js',

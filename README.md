@@ -28,9 +28,9 @@ Foundation is the most advanced responsive front-end framework in the world. Qui
 
 ## Run locally
 
-### Documentation
+### Development
 
-To run the documentation locally on your machine, you need [Node.js](https://nodejs.org/en/) installed on your computer. (Your Node.js version must be a **minimum of 18**). Run these commands to set up the documentation:
+To work on Foundation on your machine, you need [Node.js](https://nodejs.org/en/) installed on your computer. (Your Node.js version must be a **minimum of 18**). Run these commands to build Foundation and open the visual test pages:
 
 ```bash
 # Install
@@ -38,7 +38,7 @@ git clone https://github.com/foundation/foundation-sites
 cd foundation-sites
 yarn
 
-# Start the documentation
+# Build and start the visual test server
 yarn start
 ```
 

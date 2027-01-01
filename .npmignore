@@ -25,7 +25,7 @@ yarn.lock
 .github
 
 # --- Development ---
-./docslink.sh
+bin
 ./gulpfile.js
 ./config
 ./customizer
@@ -58,10 +58,8 @@ _build
 bower_components
 bundle
 build/*
-/docs2/public/*
 _yardoc
 coverage
-docs/public/*
 InstalledFiles
 lib/bundler/man
 marketing/.sass-cache/*
@@ -74,11 +72,9 @@ _debug.json
 
 *.orig
 node_modules
-docs/public/*
 *.scssc
 *.rbenv-version
 *.ruby-version
-/docs2/public/*
 .settings
 .project
 test/scss/output-test
@@ -91,5 +87,4 @@ test/javascript/js-tests.js
 pizza/
 data.json
 npm-debug.log
-foundation-docs
 ./vendor
