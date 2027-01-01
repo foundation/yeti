@@ -8,8 +8,10 @@
 // The framed document is a whole Yeti page: the host page's own Yeti
 // stylesheet, found by its file name, yeti.css or yeti.min.css, with or
 // without a cache key after it, unless the figure names another with
-// data-stylesheet, and yeti.js from the folder beside it, yeti.min.js beside
-// the minified stylesheet, so an example that needs a module has it. A host page in someone else's colors points at a
+// data-stylesheet, and the Yeti modules, so an example that needs one has
+// it: the bundle the host page loads itself, at the same address, or else
+// yeti.js from the folder beside the stylesheet, yeti.min.js beside the
+// minified one. A host page in someone else's colors points at a
 // plain yeti.css that way; host yeti.js next to it.
 //
 // It also gives each box a grip on its end edge, a separator a mouse, a
@@ -89,15 +91,25 @@ function isYetiStylesheet(href) {
 	return file === 'yeti.css' || file === 'yeti.min.css';
 }
 
+// Yeti's module bundle, by the same test.
+function isYetiModules(href) {
+	const file = fileOf(href);
+	return file === 'yeti.js' || file === 'yeti.min.js';
+}
+
 // The module bundle to load beside a stylesheet: a page on the minified
 // stylesheet has the minified modules next to it, and may have no others.
 function modulesBeside(href) {
 	return fileOf(href) === 'yeti.min.css' ? 'yeti.min.js' : 'yeti.js';
 }
 
-const stylesheetFor = (figure) => figure.dataset.stylesheet
-	|| [...document.querySelectorAll('link[rel="stylesheet"][href]')].find((link) => isYetiStylesheet(link.href))?.href
-	|| '';
+const hostStylesheet = () => [...document.querySelectorAll('link[rel="stylesheet"][href]')].find((link) => isYetiStylesheet(link.href))?.href;
+// The bundle the host page loads itself, at the address it loads it from. A
+// frame given that address gets the file the page runs; one given the bare
+// name beside the stylesheet can get an older file out of a cache, when the
+// page's own address carries a cache key.
+const hostModules = () => [...document.querySelectorAll('script[src]')].find((script) => isYetiModules(script.src))?.src;
+const stylesheetFor = (figure) => figure.dataset.stylesheet || hostStylesheet() || '';
 
 function fill(figure) {
 	const box = figure.querySelector(':scope > [data-preview]');
@@ -122,7 +134,10 @@ function fill(figure) {
 	// The stylesheet may itself be a relative path, so it is resolved first.
 	const address = new URL(href, document.baseURI).href;
 	const base = new URL('.', address).href;
-	frame.srcdoc = `<base href="${base}"><link rel="stylesheet" href="${href}"><script type="module" src="${base}${modulesBeside(address)}"></script><body style="margin:0;padding:var(--yeti-space-md)">${code.textContent.trim()}`;
+	// A figure that names its own stylesheet asked for another build of
+	// Yeti, and gets the modules beside that one.
+	const modules = (!figure.dataset.stylesheet && hostModules()) || `${base}${modulesBeside(address)}`;
+	frame.srcdoc = `<base href="${base}"><link rel="stylesheet" href="${href}"><script type="module" src="${modules}"></script><body style="margin:0;padding:var(--yeti-space-md)">${code.textContent.trim()}`;
 }
 
 // The width stops, in rem: the width tokens' defaults, the same thresholds

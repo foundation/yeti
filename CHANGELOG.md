@@ -11,6 +11,7 @@ What changed in each release of Yeti, and why. Until `7.0.0-beta.0` a name may s
 ### Fixed
 
 - **`demo.js` fills its frame on a page that links `yeti.min.css`, or `yeti.css` with a cache key.** The module looked for a stylesheet link ending in `yeti.css`, so a page on the minified stylesheet, which is what the install guide's CDN line loads, or one whose link reads `yeti.css?v=3`, got an empty frame unless every figure named a stylesheet with `data-stylesheet`. The stylesheet is now found by its file name, the cache key is kept in the frame's link, and a frame built beside `yeti.min.css` loads `yeti.min.js`.
+- **A frame `demo.js` builds loads the Yeti modules from the address the host page loads them from**, cache key included. It asked for `yeti.js` beside the stylesheet by its bare name, which a cache can answer with an older release's file while the page runs the new one.
 - **`demo.js` leaves a frame that has a `src` alone.** It treated only `srcdoc` as filled, so a frame pointed at a page, with code under the box, was overwritten by a frame built from that code.
 
 ## 7.0.0-alpha.5 (2026-12-31)

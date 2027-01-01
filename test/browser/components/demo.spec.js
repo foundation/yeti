@@ -164,15 +164,29 @@ test.describe('demo', () => {
 
 	// The fixture as another site would serve it: the page's stylesheet link
 	// rewritten on its way to the browser.
-	const openLinking = async (page, href) => {
+	const openLinking = async (page, href, head = '') => {
 		await page.route('**/fixtures/components/demo.html', async (route) => {
 			const response = await route.fetch();
 			const html = await response.text();
-			expect(html).toContain('href="../../../../src/yeti.css"');
-			await route.fulfill({ response, body: html.replace('href="../../../../src/yeti.css"', `href="${href}"`) });
+			expect(html).toContain('href="../../../../src/yeti.css">');
+			await route.fulfill({ response, body: html.replace('href="../../../../src/yeti.css">', `href="${href}">${head}`) });
 		});
 		await open(page);
 	};
+
+	test('a page that loads the Yeti modules itself gives its frames that same address, cache key and all', async ({ page }) => {
+		// The sources hold no bundle; an empty module answers for the page's own.
+		await page.route('**/assets/yeti.min.js?v=2ae86bbe', (route) => route.fulfill({ contentType: 'text/javascript', body: '' }));
+		await openLinking(page, '../../../../src/yeti.css?v=2ae86bbe', '<script type="module" src="/assets/yeti.min.js?v=2ae86bbe"></script>');
+		await page.waitForFunction(() => document.getElementById('scripted-frame').hasAttribute('srcdoc'));
+		const srcdoc = await page.getAttribute('#scripted-frame', 'srcdoc');
+		// Not the file beside the stylesheet, which a cache may hold from an older release.
+		expect(srcdoc).toContain('<script type="module" src="http://localhost:4173/assets/yeti.min.js?v=2ae86bbe"></script>');
+		expect(srcdoc).not.toContain('/src/yeti.js');
+		// A figure that names its own stylesheet asked for another build, and keeps the modules beside that.
+		await page.waitForFunction(() => document.querySelector('#created-box > iframe[srcdoc]'));
+		expect(await page.getAttribute('#created-box > iframe', 'srcdoc')).toContain('<script type="module" src="http://localhost:4173/src/yeti.js"></script>');
+	});
 
 	test('a stylesheet link that carries a cache key is still the page\'s own, and the frame keeps the key', async ({ page }) => {
 		await openLinking(page, '../../../../src/yeti.css?v=75f0c978');

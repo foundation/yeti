@@ -17,7 +17,7 @@ const context = vm.createContext({
 	getComputedStyle: () => ({ fontSize: '16px' }),
 });
 vm.runInContext(source, context);
-const { widthFromDrag, stepWidth, stopName, demoScheme, flipDemoScheme, forceMediaText, isYetiStylesheet, modulesBeside } = context;
+const { widthFromDrag, stepWidth, stopName, demoScheme, flipDemoScheme, forceMediaText, isYetiStylesheet, isYetiModules, modulesBeside } = context;
 
 const rem = 16;
 const stops = [['3xs', 8], ['2xs', 12], ['xs', 16], ['sm', 24], ['md', 32], ['lg', 48], ['xl', 64], ['2xl', 80]].map(([name, r]) => ({ name, px: r * rem }));
@@ -123,4 +123,9 @@ test('the modules beside a stylesheet are minified when it is', () => {
 	assert.equal(modulesBeside('https://example.com/dist/yeti.min.css?v=2'), 'yeti.min.js');
 	assert.equal(modulesBeside('https://example.com/dist/yeti.css?v=2'), 'yeti.js');
 	assert.equal(modulesBeside('https://example.com/theme/brand.css'), 'yeti.js');
+});
+
+test('the Yeti module bundle is known by its file name too', () => {
+	for (const href of ['https://example.com/yeti/yeti.js?v=2ae86bbe', 'https://example.com/dist/yeti.min.js', 'https://example.com/yeti.js#x']) assert.equal(isYetiModules(href), true, href);
+	for (const href of ['https://example.com/yeti/js/demo.js', 'https://example.com/site.js?file=yeti.js', 'https://example.com/yeti.css', 'https://example.com/my-yeti.js', '']) assert.equal(isYetiModules(href), false, href);
 });
