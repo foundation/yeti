@@ -114,6 +114,11 @@ refused /%2e%2e/package.json
 refused /assets/%2e%2e/%2e%2e/package.json
 refused /motion-ui/%2e%2e/%2e%2e/package.json
 refused /..%2fpackage.json
+# On Windows a backslash separates folders too
+for path in /..%5c..%5cpackage.json /assets/..%5c..%5cpackage.json /motion-ui/..%5c..%5cpackage.json; do
+  refused "$path"
+  [ "$status" = "403" ] || fail "$path answered $status, expected 403"
+done
 expect /%zz 400
 expect /abide/text.html%00 400
 

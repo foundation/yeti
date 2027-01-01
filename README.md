@@ -29,7 +29,7 @@ Foundation is the most advanced responsive front-end framework in the world. Qui
 
 ### Development
 
-To work on Foundation on your machine, you need [Node.js](https://nodejs.org/en/) installed on your computer. (Your Node.js version must be a **minimum of 18**). Run these commands to build Foundation and open the visual test pages:
+To work on Foundation on your machine, you need [Node.js](https://nodejs.org/en/) installed on your computer. (Your Node.js version must be a **minimum of 18**). Run these commands to build Foundation and serve the visual test pages; the address to open is printed:
 
 ```bash
 # Install

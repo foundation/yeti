@@ -22,7 +22,7 @@ gulp.task('test:watch', function (done) {
       : error);
   });
   server.once('listening', function () {
-    console.log('Visual tests: http://localhost:' + port + '/');
+    console.log('Visual tests: http://127.0.0.1:' + server.address().port + '/');
     done();
   });
 });

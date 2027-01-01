@@ -58,10 +58,23 @@ function stat(file) {
   }
 }
 
+// Whether file is the folder root or something in it, however the path was split
+function isInside(root, file) {
+  var folder = path.resolve(root);
+  var target = path.resolve(file);
+
+  return target === folder || target.indexOf(folder + path.sep) === 0;
+}
+
 // The first of the folders that has the requested file or folder
 function find(roots, segments) {
   for (var i = 0; i < roots.length; i++) {
     var file = path.join.apply(path, [roots[i]].concat(segments));
+
+    if (!isInside(roots[i], file)) {
+      return { outside: true };
+    }
+
     var stats = stat(file);
 
     if (stats) {
@@ -157,8 +170,13 @@ function handle(req, res) {
     return segment !== '' && segment !== '.';
   });
 
-  // Nothing may leave the folder it is served from
-  if (segments.indexOf('..') !== -1) {
+  // Nothing may leave the folder it is served from.
+  // A backslash separates folders on Windows, so no segment may hold one.
+  var unsafe = segments.some(function (segment) {
+    return segment === '..' || segment.indexOf('\\') !== -1;
+  });
+
+  if (unsafe) {
     sendError(res, 403);
     return;
   }
@@ -167,6 +185,11 @@ function handle(req, res) {
   var roots = routed ? ROUTES[segments[0]] : PAGES;
   var found = find(roots, routed ? segments.slice(1) : segments);
   var slash = pathname.charAt(pathname.length - 1) === '/';
+
+  if (found && found.outside) {
+    sendError(res, 403);
+    return;
+  }
 
   if (!found || (slash && !found.stats.isDirectory())) {
     sendError(res, 404);
