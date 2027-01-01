@@ -9,5 +9,5 @@
 ///
  
 @function sl-is-true($value) {
-  @return if($value == null, false, $value and $value != null and $value != '' and $value != ());
+  @return if(sass($value == null): false; else: $value and $value != null and $value != '' and $value != ());
 }

@@ -94,7 +94,6 @@
     "rollup-plugin-babel": "^4.3.0",
     "sass-embedded": "^1.97.1",
     "sass-true": "^8.0.0",
-    "sassy-lists": "^3.0.1",
     "sinon": "^7.2.2",
     "strip-indent": "^2.0.0",
     "supercollider": "latest",

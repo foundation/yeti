@@ -63,22 +63,8 @@ gulp.task('customizer:loadConfig', function(done) {
   });
 });
 
-// Prepare dependencies
-gulp.task('customizer:prepareSassDeps', function() {
-  return gulp.src([
-      'node_modules/@(sassy-lists)/stylesheets/helpers/missing-dependencies',
-      'node_modules/@(sassy-lists)/stylesheets/helpers/true',
-      'node_modules/@(sassy-lists)/stylesheets/functions/contain',
-      'node_modules/@(sassy-lists)/stylesheets/functions/purge',
-      'node_modules/@(sassy-lists)/stylesheets/functions/remove',
-      'node_modules/@(sassy-lists)/stylesheets/functions/replace',
-      'node_modules/@(sassy-lists)/stylesheets/functions/to-list'
-    ])
-    .pipe(gulp.dest('_vendor'));
-});
-
 // Creates a Sass file from the module/variable list and creates foundation.css and foundation.min.css
-gulp.task('customizer:sass', gulp.series('customizer:loadConfig', 'customizer:prepareSassDeps', function() {
+gulp.task('customizer:sass', gulp.series('customizer:loadConfig', function() {
   var sassFile = customizer.sass(CUSTOMIZER_CONFIG, MODULE_LIST, VARIABLE_LIST);
   var stream = createStream('foundation.scss', sassFile);
 

@@ -9491,11 +9491,6 @@ sassdoc@^2.1.11, sassdoc@^2.7.3:
     vinyl-source-stream "1.1.2"
     vinyl-string "^1.0.2"
 
-sassy-lists@^3.0.1:
-  version "3.0.1"
-  resolved "https://registry.yarnpkg.com/sassy-lists/-/sassy-lists-3.0.1.tgz#7906cf02e1468edae87b123224a14024e8843b59"
-  integrity sha512-An91IowmfMkzbounEkrIodyPyo4rGBvrL3Sv9YHmLLK070f4finQg7bdYkOiyPukjpcLPiA3xuL2Y1isCZnvgg==
-
 schema-utils@^4.0.0, schema-utils@^4.8.5, schema-utils@^4.8.8:
   version "4.8.8"
   resolved "https://registry.yarnpkg.com/schema-utils/-/schema-utils-4.8.8.tgz#559bd6757706c21605d2f61316d701715945f105"
