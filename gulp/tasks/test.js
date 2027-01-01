@@ -1,32 +1,30 @@
 var gulp = require('gulp');
-var browser = require('browser-sync');
 var concat = require('gulp-concat');
 var babel = require('gulp-babel');
 var onBabelError = require('./babel-error.js');
 var rimraf = require('rimraf').sync;
+var serveVisualTests = require('../visual-server.js');
 
 var CONFIG = require('../config.js');
 
-// Runs unit tests
-gulp.task('test', gulp.series('sass:foundation', 'test:transpile-js', gulp.parallel('watch', 'test:watch')));
+// Runs unit tests, then serves the visual tests and waits for files to change.
+// The server starts before the watch, so that a taken port ends the whole task.
+gulp.task('test', gulp.series('sass:foundation', 'test:transpile-js', 'test:watch', 'watch'));
 
-gulp.task('test:watch', function () {
-  browser.init({
-    server: {
-      baseDir: 'test/visual',
-      directory: true,
-      routes: {
-        "/assets": "_build/assets",
-        "/motion-ui": "node_modules/motion-ui"
-      }
-    }
+// Serves the visual tests. Refresh the page to see a change.
+gulp.task('test:watch', function (done) {
+  var port = Number(process.env.SERVER_PORT || 3000);
+  var server = serveVisualTests({ port: port });
+
+  server.once('error', function (error) {
+    done(error.code === 'EADDRINUSE'
+      ? new Error('Port ' + port + ' is already in use: set SERVER_PORT to a free port.')
+      : error);
   });
-  gulp.watch(['test/visual/**/*'], gulp.series('test:reload'));
-});
-
-gulp.task('test:reload', function(done) {
-  browser.reload();
-  done();
+  server.once('listening', function () {
+    console.log('Visual tests: http://localhost:' + port + '/');
+    done();
+  });
 });
 
 gulp.task('test:transpile-js', gulp.series('javascript:foundation', 'javascript:deps', function () {
