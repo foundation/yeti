@@ -91,6 +91,52 @@ describe('Dropdown Menu', function () {
       }, IErenderWaitTime);
     });
 
+    it('moves focus to the parent tab of the open sub menu on ESCAPE', function (done) {
+      $html = $(template).appendTo('body');
+      plugin = new Foundation.DropdownMenu($html, {});
+
+      setTimeout(() => {
+        plugin._show($html.find('> li:nth-child(2) > ul'));
+
+        $html.find('> li:nth-child(2) > ul > li:nth-child(1) > a').focus()
+          .trigger(window.mockKeyboardEvent('ESCAPE'));
+
+        $html.find('> li:nth-child(2) > ul').should.not.have.class('js-dropdown-active');
+        document.activeElement.should.be.equal($html.find('> li:nth-child(2) > a')[0]);
+        done();
+      }, IErenderWaitTime);
+    });
+
+    it('moves focus to the parent tab from a deeper sub menu on ESCAPE', function (done) {
+      $html = $(template).appendTo('body');
+      plugin = new Foundation.DropdownMenu($html, {});
+
+      setTimeout(() => {
+        plugin._show($html.find('> li:nth-child(1) > ul'));
+        plugin._show($html.find('> li:nth-child(1) > ul > li:nth-child(2) > ul'));
+
+        $html.find('> li:nth-child(1) > ul > li:nth-child(2) > ul > li:nth-child(1) > a').focus()
+          .trigger(window.mockKeyboardEvent('ESCAPE'));
+
+        $html.find('.js-dropdown-active').length.should.equal(0);
+        document.activeElement.should.be.equal($html.find('> li:nth-child(1) > a')[0]);
+        done();
+      }, IErenderWaitTime);
+    });
+
+    it('keeps focus on a tab without sub menu on ESCAPE', function (done) {
+      $html = $(template).appendTo('body');
+      plugin = new Foundation.DropdownMenu($html, {});
+
+      setTimeout(() => {
+        $html.find('> li:nth-child(3) > a').focus()
+          .trigger(window.mockKeyboardEvent('ESCAPE'));
+
+        document.activeElement.should.be.equal($html.find('> li:nth-child(3) > a')[0]);
+        done();
+      }, IErenderWaitTime);
+    });
+
     describe('horizontal', function() {
       beforeEach(function(done) {
         $html = $(template).appendTo('body');

@@ -204,8 +204,10 @@ class DropdownMenu extends Plugin {
       var functions = {
         open: openSub,
         close: function() {
+          // Focus goes back to the tab that holds the current item
+          var $tab = $(e.target).closest(_this.$tabs);
           _this._hide(_this.$element);
-          _this.$menuItems.eq(0).children('a').focus(); // focus to first element
+          ($tab.length ? $tab : _this.$menuItems.eq(0)).children('a').first().focus();
           e.preventDefault();
         }
       };
