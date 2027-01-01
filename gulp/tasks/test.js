@@ -7,7 +7,8 @@ var serveVisualTests = require('../visual-server.js');
 
 var CONFIG = require('../config.js');
 
-// Runs unit tests, then serves the visual tests and waits for files to change.
+// Compiles Foundation and the unit-test files, then serves the visual tests and
+// watches for changes.
 // The server starts before the watch, so that a taken port ends the whole task.
 gulp.task('test', gulp.series('sass:foundation', 'test:transpile-js', 'test:watch', 'watch'));
 

@@ -18,4 +18,4 @@ gulp.task('watch', function() {
 });
 
 // Builds the framework, then serves the visual tests and waits for files to change
-gulp.task('default', gulp.series('build', 'test'));
+gulp.task('default', gulp.series('clean', 'lint:graceful', 'test'));

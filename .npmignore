@@ -2,7 +2,7 @@
 ./CONTRIBUTING.md
 ./code-of-conduct.md
 ./meteor-README.md
-./docs
+docs
 
 # --- Config ---
 .babelrc
