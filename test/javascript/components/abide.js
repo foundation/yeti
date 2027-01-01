@@ -107,6 +107,77 @@ describe('Abide', function() {
     });
   });
 
+  describe('url pattern', function() {
+    var $input;
+
+    var setup = function(value) {
+      $html = $('<form data-abide novalidate><input type="text" pattern="url"></form>').appendTo('body');
+      plugin = new Foundation.Abide($html, {});
+      $input = $html.find('input').val(value);
+    };
+
+    [
+      'http://get.foundation',
+      'https://get.foundation/sites/docs/abide.html',
+      'www.example.com',
+      'example.com/path',
+      'ftp://example.com/file.txt',
+      'http://localhost:8080/a?x=1&y=2#top',
+      'http://example.com/a!b',
+      'http://example.com/a_(b)',
+      'http://example.com/a_(b_(c))',
+      'http://example.com/(a)(b)'
+    ].forEach(function(url) {
+      it('accepts ' + url, function() {
+        setup(url);
+
+        plugin.validateInput($input).should.equal(true);
+      });
+    });
+
+    [
+      'example',
+      'http://',
+      'http://example.com/a b',
+      'http://example.com.',
+      'http://example.com/a!',
+      'http://example.com/(a',
+      'http://example.com/a)',
+      'http://example.com/<a>',
+      'http://example.com/a_(b_(c_(d)))'
+    ].forEach(function(url) {
+      it('rejects ' + url, function() {
+        setup(url);
+
+        plugin.validateInput($input).should.equal(false);
+      });
+    });
+
+    // CVE-2020-26304: the pattern took twice as long for each extra character of
+    // an input like these. At 28 characters each one froze the page for seconds.
+    var filler = new Array(29).join('a');
+
+    [
+      ['after a scheme', 'http://' + filler + '!'],
+      ['after www', 'www.' + filler + '!'],
+      ['after a domain', 'a.aa/' + filler + '!'],
+      ['in parentheses', 'http://(' + filler + ')!'],
+      ['in parentheses at the end', 'http://a(' + filler + ')!'],
+      ['in an unclosed parenthesis', 'http://a(' + filler + '!']
+    ].forEach(function(attack) {
+      it('rejects a long invalid URL ' + attack[0] + ' without freezing', function() {
+        setup(attack[1]);
+
+        var start = Date.now();
+        var valid = plugin.validateInput($input);
+        var elapsed = Date.now() - start;
+
+        valid.should.equal(false);
+        elapsed.should.be.below(500);
+      });
+    });
+  });
+
   describe('addErrorClasses()', function() {
     it('adds aria-invalid attribute to element', function() {
       $html = $('<form data-abide><input type="text"></form>').appendTo('body');
