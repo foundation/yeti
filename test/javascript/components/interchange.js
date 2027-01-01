@@ -85,6 +85,18 @@ describe('Interchange', function () {
       $html[0].style.backgroundImage.should.contain(getPath('background', 'large').replace(/\(/g, '%28').replace(/\)/g, '%29'));
     });
 
+    ['webp', 'avif'].forEach(function(format) {
+      it('replaces background style of divs for ' + format + ' images', function() {
+        var path = '_build/assets/img/interchange/large.' + format;
+        $html = $(generateTemplate('background')).attr('data-interchange', '').appendTo('body');
+        plugin = new Foundation.Interchange($html, {});
+
+        plugin.replace(path);
+
+        $html[0].style.backgroundImage.should.contain(path);
+      });
+    });
+
     it('replaces contents of div with templates', function() {
       $html = $(generateTemplate('template')).attr('data-interchange', '').appendTo('body');
       plugin = new Foundation.Interchange($html, {});
