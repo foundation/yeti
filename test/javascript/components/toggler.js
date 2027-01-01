@@ -96,6 +96,56 @@ describe('Toggler', function() {
     });
   });
 
+  describe('aria-expanded set in the markup', function() {
+    function appendTrigger(expanded) {
+      return $('<div><a data-toggle="toggler" aria-expanded="' + expanded + '">Toggle</a></div>').appendTo('body');
+    }
+
+    it('is kept when the toggled class hides the element', function() {
+      $html = $('<div id="toggler" class="hide" data-toggler="hide"></div>').appendTo('body');
+      var $triggers = appendTrigger(false);
+      plugin = new Foundation.Toggler($html, {});
+
+      $triggers.find('a').should.have.attr('aria-expanded', 'false');
+      $triggers.remove();
+    });
+
+    it('becomes true when the hiding class is removed, and false when it is added again', function() {
+      $html = $('<div id="toggler" class="hide" data-toggler="hide"></div>').appendTo('body');
+      var $triggers = appendTrigger(false);
+      plugin = new Foundation.Toggler($html, {});
+
+      plugin._toggleClass();
+      $triggers.find('a').should.have.attr('aria-expanded', 'true');
+
+      plugin._toggleClass();
+      $triggers.find('a').should.have.attr('aria-expanded', 'false');
+      $triggers.remove();
+    });
+
+    it('is kept when the element starts shown without the hiding class', function() {
+      $html = $('<div id="toggler" data-toggler="hide"></div>').appendTo('body');
+      var $triggers = appendTrigger(true);
+      plugin = new Foundation.Toggler($html, {});
+
+      $triggers.find('a').should.have.attr('aria-expanded', 'true');
+
+      plugin._toggleClass();
+      $triggers.find('a').should.have.attr('aria-expanded', 'false');
+      $triggers.remove();
+    });
+
+    it('does not change the meaning of the class when it agrees with it', function() {
+      $html = $('<div id="toggler" data-toggler="class"></div>').appendTo('body');
+      var $triggers = appendTrigger(false);
+      plugin = new Foundation.Toggler($html, {});
+
+      plugin._toggleClass();
+      $triggers.find('a').should.have.attr('aria-expanded', 'true');
+      $triggers.remove();
+    });
+  });
+
   describe('toggle()', function() {
     it('calls Toggler._toggleClass() if the element toggles with a class');
     it('calls Toggler._toggleAnimate() if the element toggles with animation');

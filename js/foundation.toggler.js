@@ -64,7 +64,13 @@ class Toggler extends Plugin {
       this.className = input[0] === '.' ? input.slice(1) : input;
 
       // - aria-expanded: according to the elements class set.
-      $triggers.attr('aria-expanded', this.$element.hasClass(this.className));
+      // If a trigger states the opposite in the markup, the class is one that hides the
+      // element (like `.hide`): the element is then expanded when it does not have the class.
+      const hasClass = this.$element.hasClass(this.className);
+      const stated = $triggers.filter('[aria-expanded]').first().attr('aria-expanded');
+
+      this.classCollapses = (stated === 'true' || stated === 'false') && (stated === 'true') !== hasClass;
+      $triggers.attr('aria-expanded', hasClass !== this.classCollapses);
     }
 
     // - aria-controls: adding the element id to it if not already in it.
@@ -115,7 +121,7 @@ class Toggler extends Plugin {
       this.$element.trigger('off.zf.toggler');
     }
 
-    this._updateARIA(isOn);
+    this._updateARIA(isOn !== this.classCollapses);
     this.$element.find('[data-mutate]').trigger('mutateme.zf.trigger');
   }
 

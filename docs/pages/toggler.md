@@ -42,6 +42,18 @@ Then, add `data-toggle` to any element, with the ID of the target as the value o
   <li><a href="#">Four</a></li>
 </ul>
 
+### Classes that hide the element
+
+Toggler sets `aria-expanded` on each trigger. By default the element counts as expanded when it has the toggled class. If the class hides the element, like `.hide`, write the starting state on the trigger yourself. Toggler keeps that value and reverses it on each toggle.
+
+```html
+<p><a data-toggle="moreInfo" aria-expanded="false">More information</a></p>
+
+<div class="hide" id="moreInfo" data-toggler=".hide">
+  <p>This text is hidden until the link is clicked.</p>
+</div>
+```
+
 ---
 
 ## Toggle with Animation
