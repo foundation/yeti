@@ -14,12 +14,10 @@
   "authors": [
     {
       "name": "Foundation Yetinauts",
-      "homepage": "https://foundationcss.com",
-      "email": "contact@get.foundation"
+      "homepage": "https://foundationcss.com"
     }
   ],
   "support": {
-    "email": "contact@get.foundation",
     "issues": "https://github.com/foundation/foundation-sites/issues",
     "forum": "https://github.com/foundation/foundation-sites/discussions"
   },

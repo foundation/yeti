@@ -91,7 +91,7 @@ If you aren't sure how a feature should be implemented, we recommend checking ou
 
 Want to help us making Foundation the best framework ever? The Core Team is inviting active community members to join it. If you want to become a contributor, engage the community on the Foundation Forum, help us close issues on GitHub, and review pull requests from other contributors.
 
-If you’ve made substantial contributions to a Foundation framework and haven’t heard from us yet, you can reach out at contact@get.foundation.
+If you’ve made substantial contributions to a Foundation framework and haven’t heard from us yet, you can reach out in [GitHub Discussions](https://github.com/foundation/foundation-sites/discussions).
 
 Contributors are expected to:
 

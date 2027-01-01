@@ -15,7 +15,7 @@
     "eyeglass-module"
   ],
   "authors": [
-    "Foundation Yetinauts <contact@get.foundation> (https://foundationcss.com)"
+    "Foundation Yetinauts (https://foundationcss.com)"
   ],
   "main": [
     "scss/foundation.scss",
