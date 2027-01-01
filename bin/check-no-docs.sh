@@ -29,6 +29,15 @@ if ! echo "$tracked" | grep -q '^docs/pages/.*\.md$'; then
   fail "git tracks no docs page under docs/pages/"
 fi
 
+# The Interchange example loaded a map with a Google Maps key that belonged
+# to ZURB. The archive holds a placeholder in its place.
+keys="$(git grep -I -l 'key=AIza' -- docs)"
+if [ "$?" -gt 1 ]; then
+  fail "git grep failed, so the docs folder was not checked for an API key"
+fi
+if [ -n "$keys" ]; then
+  fail "the docs source holds a Google Maps key in: $(echo "$keys" | tr '\n' ' ')"
+fi
 # 2. The gulp tasks
 if tasks="$(npx --no-install gulp --tasks-simple 2>&1)"; then
   left="$(echo "$tasks" | grep -E '^(docs.*|sass:docs|javascript:docs)$')"

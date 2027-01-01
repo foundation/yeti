@@ -3,7 +3,7 @@ var loaded = false;
 $('#docs-example-interchange').on('replaced.zf.interchange', function() {
   if(Foundation.MediaQuery.atLeast('large')){
     if(!loaded){
-      $.getScript("https://maps.googleapis.com/maps/api/js?key=AIzaSyBOVwxUM9akvFrSWmmb2iKc7Fe0vjRBY7c&sensor=false&callback=initializeMaps")
+      $.getScript("https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&sensor=false&callback=initializeMaps")
       .done(function(){
         loaded = true;
       });
