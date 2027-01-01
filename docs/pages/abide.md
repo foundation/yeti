@@ -61,12 +61,12 @@ These input types create a text field: `text`, `date`, `datetime`, `datetime-loc
     <div class="grid-x grid-margin-x">
       <div class="cell large-6">
         <label>URL Pattern, not required, but throws error if it doesn't match the Regular Expression for a valid URL.
-          <input type="text" placeholder="https://get.foundation" pattern="url">
+          <input type="text" placeholder="https://foundationcss.com" pattern="url">
         </label>
       </div>
       <div class="cell large-6">
         <label>Website Pattern, not required, but throws error if it doesn't match the Regular Expression for a valid URL or a Domain.
-          <input type="text" placeholder="https://get.foundation or get.foundation" pattern="website">
+          <input type="text" placeholder="https://foundationcss.com or foundationcss.com" pattern="website">
         </label>
       </div>
     </div>

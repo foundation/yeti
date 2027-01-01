@@ -14,6 +14,6 @@ The folder is an archive. Nothing in this repository builds it. The docs build w
 ## Before you use these files
 
 - The pages were written for [Panini](https://github.com/foundation/panini) and the `foundation-docs` package. Most of them hold Handlebars tags such as `{{root}}`, which GitHub shows as text.
-- The files are kept as they were at the last docs build. Their links to `get.foundation` are the old ones: that domain was the home of the docs and now redirects to foundationcss.com.
+- The files are as they were at the last docs build, with two changes. Each link to the old website of Foundation now names the page on foundationcss.com that the old address redirects to. Many of those old pages are retired, so such a link goes to the homepage or to <https://foundationcss.com/f6/retired/>. Three thumbnails that the old website served are left out of `pages/index.md`.
 - The Interchange example loaded a map with a Google Maps key that belonged to ZURB. The key is not kept here: `assets/js/docs.interchangeMap.js` holds `YOUR_API_KEY` in its place.
 - Commit `82934d8c0` is the last one that can build the old docs website, with `yarn start`. Check it out if you need that build.

@@ -55,7 +55,7 @@ With an easy to understand syntax and consistent structure, you'll learn your wa
   <li class="accordion-item welcome-accordion-item" data-accordion-item>
     <a href="#" class="accordion-title">Why Foundation</a>
     <div class="accordion-content" data-tab-content>
-      <a target="_blank" href="https://get.foundation/learn/get-your-team-on-a-solid-foundation.html">
+      <a target="_blank" href="https://foundationcss.com/">
         <div class="grid-x grid-margin-x accordion-content-item">
           <div class="cell medium-4 accordion-content-item-thumbnail">
             <img src="https://i.ytimg.com/vi/kLgRITKjcWw/mqdefault.jpg" class="" height="" width="" alt="">
@@ -68,7 +68,7 @@ With an easy to understand syntax and consistent structure, you'll learn your wa
           </div>
         </div>
       </a>
-      <a target="_blank" href="https://get.foundation/learn/build-your-career-on-a-solid-foundation.html">
+      <a target="_blank" href="https://foundationcss.com/">
         <div class="grid-x grid-margin-x accordion-content-item">
           <div class="cell medium-4 accordion-content-item-thumbnail">
             <img src="https://i.ytimg.com/vi/dZZk9Kz5j_0/mqdefault.jpg" class="" height="" width="" alt="">
@@ -87,10 +87,10 @@ With an easy to understand syntax and consistent structure, you'll learn your wa
   <li class="accordion-item welcome-accordion-item" data-accordion-item>
     <a href="#" class="accordion-title">Templates and Code Snippets</a>
     <div class="accordion-content " data-tab-content>
-      <a target="_blank" href="https://get.foundation/templates.html">
+      <a target="_blank" href="https://foundationcss.com/">
         <div class="grid-x grid-margin-x accordion-content-item">
           <div class="cell medium-4 accordion-content-item-thumbnail">
-            <img src="https://get.foundation/assets/img/sites-templates/foundation6-templates-07.svg">
+            <!-- The thumbnail was an image of the old Foundation website, which is retired. -->
           </div>
           <div class="cell medium-8">
             <h5>Foundation Templates</h5>
@@ -99,7 +99,7 @@ With an easy to understand syntax and consistent structure, you'll learn your wa
           </div>
         </div>
       </a>
-      <a target="_blank" href="https://get.foundation/building-blocks/how-to.html">
+      <a target="_blank" href="https://foundationcss.com/f6/retired/">
         <div class="grid-x grid-margin-x accordion-content-item">
           <div class="cell medium-4 accordion-content-item-thumbnail">
             <img src="https://i3.ytimg.com/vi/SmhGUT_N-jw/maxresdefault.jpg" class="" height="" width="" alt="" style="height: 142px;">
@@ -111,10 +111,10 @@ With an easy to understand syntax and consistent structure, you'll learn your wa
           </div>
         </div>
       </a>
-      <a target="_blank" href="https://get.foundation/building-blocks/kits.html">
+      <a target="_blank" href="https://foundationcss.com/f6/retired/">
         <div class="grid-x grid-margin-x accordion-content-item">
           <div class="cell medium-4 accordion-content-item-thumbnail">
-            <img src="https://get.foundation/building-blocks/assets/img/kits/dashboard/dashboard-kit.jpg" style="height: 142px; width: 100%;">
+            <!-- The thumbnail was an image of the old Foundation website, which is retired. -->
           </div>
           <div class="cell medium-8">
             <h5>Foundation Kits</h5>
@@ -129,7 +129,7 @@ With an easy to understand syntax and consistent structure, you'll learn your wa
   <li class="accordion-item welcome-accordion-item" data-accordion-item>
     <a href="#" class="accordion-title">Additional Resources</a>
     <div class="accordion-content" data-tab-content>
-      <a target="_blank" href="https://get.foundation/learn/zero-to-website-in-no-time-flat.html">
+      <a target="_blank" href="https://foundationcss.com/">
         <div class="grid-x grid-margin-x accordion-content-item">
           <div class="cell medium-4 accordion-content-item-thumbnail">
             <img src="https://i.ytimg.com/vi/KHMXOTbLAGE/mqdefault.jpg" class="" height="" width="" alt="">
@@ -173,7 +173,7 @@ With an easy to understand syntax and consistent structure, you'll learn your wa
   <li class="accordion-item welcome-accordion-item" data-accordion-item>
     <a href="#" class="accordion-title">Building Blocks</a>
     <div class="accordion-content" data-tab-content>
-      <a target="_blank" href="https://get.foundation/building-blocks/how-to.html">
+      <a target="_blank" href="https://foundationcss.com/f6/retired/">
         <div class="grid-x grid-margin-x accordion-content-item">
           <div class="cell medium-4 accordion-content-item-thumbnail">
             <img src="https://i3.ytimg.com/vi/adLpmsU9v2g/maxresdefault.jpg" class="" height="" width="" alt="">
@@ -243,7 +243,7 @@ With an easy to understand syntax and consistent structure, you'll learn your wa
   <li class="accordion-item welcome-accordion-item" data-accordion-item>
     <a href="#" class="accordion-title">Foundation Showcase</a>
     <div class="accordion-content" data-tab-content>
-      <a target="_blank" href="https://get.foundation/foundationturns5">
+      <a target="_blank" href="https://foundationcss.com/">
         <div class="grid-x grid-margin-x accordion-content-item">
           <div class="cell medium-4 accordion-content-item-thumbnail">
             <img src="{{root}}assets/img/foundation-turns-5.png" class="" height="" width="" alt="">
@@ -255,7 +255,7 @@ With an easy to understand syntax and consistent structure, you'll learn your wa
           </div>
         </div>
       </a>
-      <a target="_blank" href="https://get.foundation/showcase/brands.html">
+      <a target="_blank" href="https://foundationcss.com/">
         <div class="grid-x grid-margin-x accordion-content-item">
           <div class="cell medium-4 accordion-content-item-thumbnail">
             <img src="{{root}}assets/img/foundation-brands.png" class="" height="" width="" alt="">
@@ -267,10 +267,10 @@ With an easy to understand syntax and consistent structure, you'll learn your wa
           </div>
         </div>
       </a>
-      <a target="_blank" href="https://get.foundation/showcase/case-studies.html">
+      <a target="_blank" href="https://foundationcss.com/">
         <div class="grid-x grid-margin-x accordion-content-item">
           <div class="cell medium-4 accordion-content-item-thumbnail">
-            <img src="https://get.foundation/assets/img/learn/case-studies/meundies-mockup1.jpg" class="" height="" width="" alt="">
+            <!-- The thumbnail was an image of the old Foundation website, which is retired. -->
           </div>
           <div class="cell medium-8">
             <h5>Foundation Case Studies</h5>

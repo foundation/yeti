@@ -130,6 +130,6 @@ Style Sherpa has a dedicated page here in the docs that explains its various fea
 
 ### Tutorials
 
-- [What the ZURB Stack Does](https://get.foundation/learn/foundation-6-zurb-stack-part-1.html) via ZURB
-- [Overview of Foundation's ZURB Stack and File Structure](https://get.foundation/learn/foundation-6-stack-file-structure.html) via ZURB
+- [What the ZURB Stack Does](https://foundationcss.com/) via ZURB
+- [Overview of Foundation's ZURB Stack and File Structure](https://foundationcss.com/) via ZURB
 - [All about the ZURB Template](https://zendev.com/2017/09/05/front-end-development-kickstarter-zurb-template.html#scss) via Kevin Ball
