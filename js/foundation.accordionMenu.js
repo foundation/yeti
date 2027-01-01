@@ -116,6 +116,10 @@ class AccordionMenu extends Plugin {
         }
       }
     }).on('keydown.zf.accordionMenu', function(e) {
+      // A key press bubbles through every parent item. Only the item that holds
+      // the focused element handles it, or a parent would toggle its own submenu too.
+      if (!$(e.target).closest('li').is(this)) return;
+
       var $element = $(this),
           $elements = $element.parent('ul').children('li'),
           $prevElement,

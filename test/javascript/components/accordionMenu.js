@@ -168,6 +168,65 @@ describe('Accordion Menu', function() {
     });
   });
 
+  describe('keyboard events', function() {
+    // A real key press, unlike jQuery's trigger(), gives every parent item its own event object.
+    function press(element, keyCode) {
+      element.dispatchEvent(new KeyboardEvent('keydown', { keyCode: keyCode, which: keyCode, bubbles: true, cancelable: true }));
+    }
+    var $sub1, $item1A, $sub1A;
+
+    beforeEach(function() {
+      $html = $(template).appendTo('body');
+      plugin = new Foundation.AccordionMenu($html, {});
+      $sub1 = $html.children('li').eq(0).children('[data-submenu]');
+      $item1A = $sub1.children('li').eq(0);
+      $sub1A = $item1A.children('[data-submenu]');
+      plugin.down($sub1);
+    });
+
+    it('opens a nested submenu on ENTER and keeps its parent open', function() {
+      press($item1A.children('a')[0], 13);
+
+      $sub1A.should.have.class('is-active');
+      $sub1.should.have.class('is-active');
+      $sub1.should.have.attr('aria-hidden', 'false');
+    });
+
+    it('opens a nested submenu on SPACE and keeps its parent open', function() {
+      press($item1A.children('a')[0], 32);
+
+      $sub1A.should.have.class('is-active');
+      $sub1.should.have.class('is-active');
+    });
+
+    it('closes only the nested submenu on ENTER when it is open', function() {
+      plugin.down($sub1A);
+
+      press($item1A.children('a')[0], 13);
+
+      $sub1A.should.not.have.class('is-active');
+      $sub1.should.have.class('is-active');
+    });
+
+    it('moves focus to the next item of a nested submenu on ARROW_DOWN', function() {
+      var $links = $sub1.children('li').children('a');
+      $links.eq(1).focus();
+
+      press($links[1], 40);
+
+      document.activeElement.should.be.equal($links[2]);
+    });
+
+    it('moves focus to the previous item of a nested submenu on ARROW_UP', function() {
+      var $links = $sub1.children('li').children('a');
+      $links.eq(2).focus();
+
+      press($links[2], 38);
+
+      document.activeElement.should.be.equal($links[1]);
+    });
+  });
+
   describe('hideAll()', function() {
     it('closes all accordions', function() {
       $html = $(template).appendTo('body');
