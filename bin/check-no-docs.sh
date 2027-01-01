@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 #
-# Checks that the documentation build is gone from this repository.
+# Checks that the documentation build is gone from this repository, and that
+# the docs source is still here as an archive (docs/README.md says what it is).
 # The version 6 docs live at foundationcss.com/f6/.
 #
 # Usage: bash bin/check-no-docs.sh
@@ -15,15 +16,17 @@ fail() {
   failed=1
 }
 
-# 1. The docs folder: what git tracks, not what is on disk.
+# 1. The docs folder is the archive: what git tracks, not what is on disk.
 #    A checkout can hold local files under docs/ that git leaves out.
 if ! tracked="$(git ls-files docs)"; then
   fail "git ls-files does not run, so the docs folder was not checked"
   exit 1
 fi
-if [ -n "$tracked" ]; then
-  fail "git tracks $(echo "$tracked" | wc -l | tr -d ' ') file(s) under docs/, the first ones:"
-  echo "$tracked" | head -n 5
+if ! echo "$tracked" | grep -qx 'docs/README.md'; then
+  fail "docs/README.md, which says that the folder is an archive, is not tracked"
+fi
+if ! echo "$tracked" | grep -q '^docs/pages/.*\.md$'; then
+  fail "git tracks no docs page under docs/pages/"
 fi
 
 # 2. The gulp tasks
@@ -62,6 +65,6 @@ for name in foundation-docs panini supercollider gulp-cache-bust; do
 done
 
 if [ "$failed" -eq 0 ]; then
-  echo "OK: the docs build is gone"
+  echo "OK: the docs build is gone and the docs source is kept"
 fi
 exit "$failed"

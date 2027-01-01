@@ -41,6 +41,10 @@ yarn
 yarn start
 ```
 
+### Documentation
+
+The documentation is at <https://foundationcss.com/f6/>. Its source is kept in [`docs/`](docs/) as an archive: this repository no longer builds it.
+
 ### Testing
 
 Foundation has three kinds of tests: JavaScript, Sass, and visual regression. Refer to our [testing guide](https://github.com/foundation/foundation-sites/wiki/Testing-Guide) for more details.

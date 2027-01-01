@@ -10,6 +10,8 @@
 #
 # dist/ is left out because the release rebuilds it. test/ is left out
 # because its addresses are sample input for form validation and links.
+# docs/ is left out because it is the docs source as it was at the last docs
+# build: its links are the old ones, and docs/README.md says so.
 
 cd "$(dirname "$0")/.." || exit 1
 
@@ -17,7 +19,7 @@ cd "$(dirname "$0")/.." || exit 1
 old='get\.'"foundation"
 home='https://foundationcss.com/f6/'
 pages="${F6_SITE_PAGES:-$HOME/Websites/foundationcss.com/src/pages/f6}"
-paths=(. ':!dist' ':!test' ':!bin/check-links.sh')
+paths=(. ':!dist' ':!test' ':!docs' ':!bin/check-links.sh')
 
 failed=0
 
