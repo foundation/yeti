@@ -33,7 +33,7 @@ To work on Foundation on your machine, you need [Node.js](https://nodejs.org/en/
 
 ```bash
 # Install
-git clone https://github.com/foundation/foundation-sites
+git clone --branch v6 https://github.com/foundation/foundation-sites
 cd foundation-sites
 yarn
 

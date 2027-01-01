@@ -13,7 +13,7 @@
         <projectUrl>https://foundationcss.com/f6/</projectUrl>
         <iconUrl>https://foundationcss.com/img/f6-favicon180.png</iconUrl>
         <releaseNotes>https://github.com/foundation/foundation-sites/releases/tag/v6.7.5</releaseNotes>
-        <licenseUrl>https://github.com/foundation/foundation-sites/blob/develop/LICENSE</licenseUrl>
+        <licenseUrl>https://github.com/foundation/foundation-sites/blob/v6/LICENSE</licenseUrl>
         <copyright>Copyright 2017-2022</copyright>
         <repository type="git" url="https://github.com/foundation/foundation-sites"/>
 
