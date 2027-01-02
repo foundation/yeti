@@ -88,13 +88,15 @@ Packagist and Bower read the new tag on their own. Check after a few minutes tha
 - **Deploying the docs.** The docs build is gone from this repository. The docs are pages of the website, and `docs/` is an archive of their source.
 - **The CodePen link in the issue templates.** GitHub reads the templates from the default branch, which is Yeti.
 
-## Other places that carried a release
+## Places that no longer get a release
 
-None of these is updated by the steps above. Each needs a decision before it gets a release.
+These carried a release in the past. They get none from 6.10.0 on, and the steps above do not update them.
 
 | Place | State on 2027-01-01 |
 | --- | --- |
 | `foundation-sites-template`, `foundation-zurb-template` | Archived. They hold a copy of the settings file of 6.9.0 |
 | `foundation-rails` gem | Archived. The last gem is 6.9.0.0 |
-| NuGet `foundation-sites` | The last package is 6.5.3. `package.nuspec` still gets the version |
-| Meteor `foundation:foundation-sites` | `package.js` still gets the version. Publishing is a separate step on Meteor's build machines |
+| NuGet `foundation-sites` | The last package is 6.5.3 |
+| Meteor `foundation:foundation-sites` | Not published any more |
+
+`package.nuspec`, `package.js` and `meteor-README.md` still get the version, so that they do not contradict `package.json`.
