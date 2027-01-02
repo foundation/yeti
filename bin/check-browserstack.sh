@@ -79,6 +79,21 @@ node -e '
   }
 ' || failed=1
 
+# Two runs at once share one BrowserStack account, and the later one takes the
+# tunnel: on the 6.10.0 release commit, the branch run and the tag run started
+# together and no browser of the first one reported. The job waits its turn.
+node -e '
+  const text = require("fs").readFileSync(".github/workflows/main.yml", "utf8");
+  const start = text.indexOf("  build_latest_browserstack:");
+  const rest = text.slice(start + 1);
+  const next = rest.search(/^  [a-z_]+:$/m);
+  const job = start === -1 ? "" : rest.slice(0, next === -1 ? undefined : next);
+  if (!/^    concurrency:\n      group: browserstack\n      cancel-in-progress: false$/m.test(job)) {
+    console.log("FAIL: the BrowserStack job in .github/workflows/main.yml has no concurrency group \"browserstack\"");
+    process.exitCode = 1;
+  }
+' || failed=1
+
 if [ "$failed" -eq 0 ]; then
   echo "OK: a BrowserStack run fails on a failing test, and on nothing else that is not a result"
 fi

@@ -6,6 +6,12 @@ jobs:
   build_latest_browserstack:
     name: Node Latest with browserstack
     runs-on: ubuntu-latest
+    # One BrowserStack run at a time: two runs share one account, and the later
+    # one takes the tunnel from the earlier one, whose browsers then report
+    # nothing. A run that comes in meanwhile waits for its turn.
+    concurrency:
+      group: browserstack
+      cancel-in-progress: false
     strategy:
       matrix:
         node: ['22']
