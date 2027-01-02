@@ -2,6 +2,8 @@
 
 Although Foundation was built and maintained by ZURB for years, it is today a community project. Whether it’s bug fixing, feature development, or contributions to the ecosystem, designers and developers from all over the world help make Foundation the most advanced framework in the world.
 
+**Foundation for Sites 6 is no longer developed.** 6.10.0 is the last planned release. After it, the `v6` branch gets security fixes only: see the [security policy](SECURITY.md). Its successor is Yeti, on the `develop` branch of this repository. This guide is about Foundation for Sites 6.
+
 ## Issues
 
 For **bugs**, **feature requests**, **incorrect documentation** or any problem you have with Foundation, you can open a new issue. If you need help to use Foundation, the [Foundation Forum](https://github.com/foundation/foundation-sites/discussions) would be more appropriate. If you aren't sure if your issue is a bug or not, don’t worry! Post your problem on GitHub and the team will help you along.
@@ -45,7 +47,7 @@ Before working on a bug fix or a new feature, please make sure of the following:
 
 After you made these checks, please follow these advices to create your pull requests:
 1. **Work on a dedicated Git branch**.
-   So your default `develop` branch stay clean and you can open multiple Pull Requests at the same time for various issues. See (2) below for the branch name format.
+   So your `v6` branch stays clean and you can open multiple Pull Requests at the same time for various issues. See (2) below for the branch name format.
 2. **Use our standard format for branch, commit and pull request names**.
    It must reference the related issue, be written in the "imperative" form (like if it was completing `now the software should...`) and be prefixed by a type (`feat` for new feature, `fix` if you repair something, `docs` for documentation, `refactor` for non-breaking code cleaning, `style` for code formatting, `tests` for unit or visual tests or `chore` for boring day-to-day tasks not affecting the actual code. See the [AngularJs Git Commit Message Convention](https://gist.github.com/stephenparish/9941e89d80e2bc58a153)). For example: `docs: improve Dropdown usage example #123` for commit/pull request names and `docs/dropdown-improve-usage-example-123` for the branch name.
 3. **Describe everything you did and why in your commit and pull request body**.
@@ -55,33 +57,27 @@ After you made these checks, please follow these advices to create your pull req
 5. **Make sure that everything works and tests pass**.
    You must absolutely check that everything still works after your changes. Please also add tests for features you added or uncovered bugs you fixed. See the [Testing](https://github.com/foundation/foundation-sites#testing) section.
 6. **Create your pull request** ([link](https://github.com/foundation/foundation-sites/compare)).
-   Make sure it targets the right branch: most often `develop`, unless you provide a fix for an older version and it should be `develop-v...`. Take a look at our [Git Workflow](#git-workflow) below.
+   Make sure it targets the `v6` branch. GitHub offers `develop` first, because it is the default branch, but `develop` is Yeti. Take a look at our [Git Workflow](#git-workflow) below.
 
 When you submit a pull request, @mention a few people you’d like to help you review it. Once those people have signed off on it, the pull request can be merged! Core Team members will handle the merge itself.
 
 ## Git Workflow
 
-Foundation uses a Git workflow close to the successful [GitFlow](http://nvie.com/posts/a-successful-git-branching-model/) branching model, to which we added `develop-v...` and `master-v...` branches to prepare and release patches for older Foundation versions. Most of the time you will not have to care about this workflow and can simply open your pull request on `develop`.
+Foundation for Sites 6 lives on the `v6` branch. Open every pull request for version 6 on it.
 
-The workflow relies on three branches:
+- **`v6`**
+
+  Foundation for Sites 6. Each release is a tag on this branch, such as `v6.10.0`. After 6.10.0 it gets security fixes only.
 
 - **`develop`**
 
-  Used to prepare the next minor/major version. It always contains all the new features and bug fixes, and is the most up-to-date version of Foundation. Almost every pull request should be opened on this branch (fixes, features, documentation...). When a new version is released, it is merged on `master`, a dedicated `develop-v...` branch is created, and `develop` now targets the next version.
-
-- **`develop-<version>`**
-
-  Used to prepare patches for previous versions. For example: `develop-v6.5` to prepare the `v6.5.1` release. When a pull request for a bug fix is merged on `develop` and is compatible with supported versions, its commits must be added on the compatible `develop-v...` branches too. If a fix is not compatible with `develop`, a pull request can be opened on the latest compatible and supported `develop-v...` branch. When a new patch is released, it is merged on `master-v...` and `develop-v...` now targets the next patch for this minor version.
+  Yeti, the successor of Foundation for Sites 6. It is the default branch of the repository. **Do NOT open pull requests for version 6 on it**.
 
 - **`master`**
 
-  The stable branch. It only contains the latest stable version released. **Do NOT open pull requests on it**.
+  **Do NOT open pull requests on it**.
 
-- **`master-<version>`**
-
-  The stable branch for previous versions. For example: `master-v6.5` for stable `v6.5.*` releases. **Do NOT open pull requests on it**.
-
-This git workflow was fully adopted as of `v6.5`, so `v6.4` and previous versions are not supported.
+The `develop-v...` and `master-v...` branches of the earlier workflow are no longer used.
 
 ## Coding Standards
 
