@@ -9,7 +9,6 @@ var path = require('path');
 var Readable = require('stream').Readable;
 var replace = require('gulp-replace');
 var rename = require('gulp-rename');
-var rimraf = require('rimraf');
 var sass = require('gulp-sass')(require('sass-embedded')); // Using sass-embedded
 var uglify = require('gulp-uglify');
 var yaml = require('js-yaml').safeLoad;
@@ -134,7 +133,7 @@ gulp.task('customizer:zip', function (done) {
 
 // Clean the build directory
 gulp.task('customizer:clean', function(done) {
-  rimraf(OUTPUT_DIR, done);
+  fs.rm(OUTPUT_DIR, { recursive: true, force: true }, done);
 });
 
 // Creates a custom build by:

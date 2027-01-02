@@ -1,7 +1,7 @@
 var gulp = require('gulp');
-var rimraf = require('rimraf');
+var fs = require('fs');
 
 // Erases the dist folder
 gulp.task('clean', function(done) {
-  rimraf('_build', done);
+  fs.rm('_build', { recursive: true, force: true }, done);
 });

@@ -2,7 +2,7 @@ var gulp = require('gulp');
 var concat = require('gulp-concat');
 var babel = require('gulp-babel');
 var onBabelError = require('./babel-error.js');
-var rimraf = require('rimraf').sync;
+var fs = require('fs');
 var serveVisualTests = require('../visual-server.js');
 
 var CONFIG = require('../config.js');
@@ -29,7 +29,7 @@ gulp.task('test:watch', function (done) {
 });
 
 gulp.task('test:transpile-js', gulp.series('javascript:foundation', 'javascript:deps', function () {
-  rimraf('test/javascript/js-tests.js');
+  fs.rmSync('test/javascript/js-tests.js', { force: true });
 
   return gulp.src(CONFIG.TEST_JS_FILES)
     .pipe(babel()

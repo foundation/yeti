@@ -1,7 +1,7 @@
 /* eslint-disable no-script-url */
 
+var fs = require('fs');
 var gulp = require('gulp');
-var rimraf = require('rimraf');
 var filter = require('gulp-filter');
 var cleancss = require('gulp-clean-css');
 var rename = require('gulp-rename');
@@ -53,7 +53,7 @@ gulp.task('deploy:version', function() {
 
 // Erases the dist folder
 gulp.task('deploy:dist:clean', function(done) {
-  rimraf('dist/**', done);
+  fs.rm('dist', { recursive: true, force: true }, done);
 });
 
 // Generates compiled CSS and JS files and sourcemaps and puts them in the dist/ folder
