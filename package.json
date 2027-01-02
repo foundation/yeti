@@ -6,6 +6,13 @@
   "jsnext:main": "dist/js/foundation.esm.js",
   "esnext": "dist/js/foundation.es6.js",
   "typings": "dist/js/foundation.d.ts",
+  "files": [
+    "_vendor",
+    "assets",
+    "dist",
+    "js",
+    "scss"
+  ],
   "description": "The most advanced responsive front-end framework in the world.",
   "author": "Foundation Yetinauts (https://foundationcss.com)",
   "homepage": "https://foundationcss.com/f6/",
