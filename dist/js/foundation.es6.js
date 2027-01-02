@@ -485,7 +485,7 @@ function parseStyleToObject(str) {
   return styleObject;
 }
 
-var FOUNDATION_VERSION = '6.9.0';
+var FOUNDATION_VERSION = '6.10.0';
 
 // Global Foundation object
 // This is attached to the window, or used as a module for AMD/Browserify
@@ -1054,10 +1054,12 @@ var commands = {};
 // Functions pulled out to be referenceable from internals
 function findFocusable($element) {
   if(!$element) {return false; }
-  return $element.find('a[href], area[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), iframe, object, embed, *[tabindex], *[contenteditable]').filter(function() {
+  // jQuery 4 removed .sort() from collections, so sort the plain array and wrap it again.
+  return $($element.find('a[href], area[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), iframe, object, embed, *[tabindex], *[contenteditable]').filter(function() {
     if (!$(this).is(':visible') || $(this).attr('tabindex') < 0) { return false; } //only have visible elements and those that have a tabindex greater or equal 0
     return true;
   })
+  .get()
   .sort( function( a, b ) {
     if ($(a).attr('tabindex') === $(b).attr('tabindex')) {
       return 0;
@@ -1083,7 +1085,7 @@ function findFocusable($element) {
     if (aTabIndex > bTabIndex) {
       return 1;
     }
-  });
+  }));
 }
 
 function parseKey(event) {
@@ -1454,7 +1456,8 @@ function onTouchEnd(e) {
 }
 
 function onTouchMove(e) {
-  if (true === $.spotSwipe.preventDefault) { e.preventDefault(); }
+  // A touchmove cannot be cancelled once the browser has started to scroll.
+  if (true === $.spotSwipe.preventDefault && e.cancelable) { e.preventDefault(); }
 
   if(isMoving) {
     var x = e.touches[0].pageX;
@@ -1471,7 +1474,7 @@ function onTouchMove(e) {
     //   dir = dy > 0 ? 'down' : 'up';
     // }
     if(dir) {
-      e.preventDefault();
+      if (e.cancelable) { e.preventDefault(); }
       onTouchEnd.apply(this, arguments);
       $(this)
         .trigger($.Event('swipe', Object.assign({}, e)), dir)
@@ -1489,7 +1492,8 @@ function onTouchStart(e) {
     isMoving = true;
     didMoved = false;
     startTime = new Date().getTime();
-    this.addEventListener('touchmove', onTouchMove, { passive : true === $.spotSwipe.preventDefault });
+    // Not passive, or `preventDefault()` has no effect.
+    this.addEventListener('touchmove', onTouchMove, { passive : false });
     this.addEventListener('touchend', onTouchEnd, false);
   }
 }
@@ -2022,7 +2026,7 @@ class Abide extends Plugin {
    * @returns {Boolean} Boolean value depends on whether or not attribute is checked or empty
    */
   requiredCheck($el) {
-    if (!$el.attr('required')) return true;
+    if (!$el.is('[required]')) return true;
 
     var isGood = true;
 
@@ -2236,12 +2240,28 @@ class Abide extends Plugin {
   }
 
   /**
+   * Get the radio buttons or checkboxes that are validated together: the inputs sharing
+   * `groupName`, or `$el` alone when it has no name. An input without a name belongs to no group.
+   * @param {String} type - `radio` or `checkbox`
+   * @param {String} groupName - A string that specifies the name of the group
+   * @param {Object} [$el] - jQuery object of one input of the group
+   * @returns {Object} jQuery object with the inputs of the group
+   * @private
+   */
+  _findGroup(type, groupName, $el) {
+    if (!groupName && $el) return $el;
+
+    return this.$element.find(`:${type}[name="${groupName}"]`);
+  }
+
+  /**
    * Remove CSS error classes etc from an entire radio button group
    * @param {String} groupName - A string that specifies the name of a radio button group
+   * @param {Object} [$el] - jQuery object of one radio button, used when it has no name
    *
    */
-  removeRadioErrorClasses(groupName) {
-    var $els = this.$element.find(`:radio[name="${groupName}"]`);
+  removeRadioErrorClasses(groupName, $el) {
+    var $els = this._findGroup('radio', groupName, $el);
     var $labels = this.findRadioLabels($els);
     var $formErrors = this.findFormError($els);
 
@@ -2263,10 +2283,11 @@ class Abide extends Plugin {
   /**
    * Remove CSS error classes etc from an entire checkbox group
    * @param {String} groupName - A string that specifies the name of a checkbox group
+   * @param {Object} [$el] - jQuery object of one checkbox, used when it has no name
    *
    */
-  removeCheckboxErrorClasses(groupName) {
-    var $els = this.$element.find(`:checkbox[name="${groupName}"]`);
+  removeCheckboxErrorClasses(groupName, $el) {
+    var $els = this._findGroup('checkbox', groupName, $el);
     var $labels = this.findCheckboxLabels($els);
     var $formErrors = this.findFormError($els);
 
@@ -2292,11 +2313,11 @@ class Abide extends Plugin {
   removeErrorClasses($el) {
     // radios need to clear all of the els
     if ($el[0].type === 'radio') {
-      return this.removeRadioErrorClasses($el.attr('name'));
+      return this.removeRadioErrorClasses($el.attr('name'), $el);
     }
     // checkboxes need to clear all of the els
     else if ($el[0].type === 'checkbox') {
-      return this.removeCheckboxErrorClasses($el.attr('name'));
+      return this.removeCheckboxErrorClasses($el.attr('name'), $el);
     }
 
     var $label = this.findLabel($el);
@@ -2346,11 +2367,11 @@ class Abide extends Plugin {
 
     switch ($el[0].type) {
       case 'radio':
-        this.validateRadio($el.attr('name')) || failedValidators.push('required');
+        this.validateRadio($el.attr('name'), $el) || failedValidators.push('required');
         break;
 
       case 'checkbox':
-        this.validateCheckbox($el.attr('name')) || failedValidators.push('required');
+        this.validateCheckbox($el.attr('name'), $el) || failedValidators.push('required');
         // validateCheckbox() adds/removes error classes
         manageErrorClasses = false;
         break;
@@ -2367,7 +2388,7 @@ class Abide extends Plugin {
     }
 
     if (validator) {
-      const required = $el.attr('required') ? true : false;
+      const required = $el.is('[required]');
 
       validator.split(' ').forEach((v) => {
         this.options.validators[v]($el, required, $el.parent()) || failedValidators.push(v);
@@ -2436,10 +2457,12 @@ class Abide extends Plugin {
 
     this.$inputs.each(function() {
 
-      // Only use one checkbox per group since validateCheckbox() iterates over all associated checkboxes
+      // Only use one checkbox per group since validateCheckbox() iterates over all associated checkboxes.
+      // A checkbox without a name belongs to no group and is always validated.
       if ($(this)[0].type === 'checkbox') {
-        if ($(this).attr('name') === checkboxGroupName) return true;
-        checkboxGroupName = $(this).attr('name');
+        var name = $(this).attr('name');
+        if (name && name === checkboxGroupName) return true;
+        checkboxGroupName = name;
       }
 
       acc.push(_this.validateInput($(this)));
@@ -2495,17 +2518,18 @@ class Abide extends Plugin {
   /**
    * Determines whether or a not a radio input is valid based on whether or not it is required and selected. Although the function targets a single `<input>`, it validates by checking the `required` and `checked` properties of all radio buttons in its group.
    * @param {String} groupName - A string that specifies the name of a radio button group
+   * @param {Object} [$el] - jQuery object of one radio button, used when it has no name
    * @returns {Boolean} Boolean value depends on whether or not at least one radio input has been selected (if it's required)
    */
-  validateRadio(groupName) {
+  validateRadio(groupName, $el) {
     // If at least one radio in the group has the `required` attribute, the group is considered required
     // Per W3C spec, all radio buttons in a group should have `required`, but we're being nice
-    var $group = this.$element.find(`:radio[name="${groupName}"]`);
+    var $group = this._findGroup('radio', groupName, $el);
     var valid = false, required = false;
 
     // For the group to be required, at least one radio needs to be required
     $group.each((i, e) => {
-      if ($(e).attr('required')) {
+      if ($(e).is('[required]')) {
         required = true;
       }
     });
@@ -2526,17 +2550,18 @@ class Abide extends Plugin {
   /**
    * Determines whether or a not a checkbox input is valid based on whether or not it is required and checked. Although the function targets a single `<input>`, it validates by checking the `required` and `checked` properties of all checkboxes in its group.
    * @param {String} groupName - A string that specifies the name of a checkbox group
+   * @param {Object} [$el] - jQuery object of one checkbox, used when it has no name
    * @returns {Boolean} Boolean value depends on whether or not at least one checkbox input has been checked (if it's required)
    */
-  validateCheckbox(groupName) {
+  validateCheckbox(groupName, $el) {
     // If at least one checkbox in the group has the `required` attribute, the group is considered required
     // Per W3C spec, all checkboxes in a group should have `required`, but we're being nice
-    var $group = this.$element.find(`:checkbox[name="${groupName}"]`);
+    var $group = this._findGroup('checkbox', groupName, $el);
     var valid = false, required = false, minRequired = 1, checked = 0;
 
     // For the group to be required, at least one checkbox needs to be required
     $group.each((i, e) => {
-      if ($(e).attr('required')) {
+      if ($(e).is('[required]')) {
         required = true;
       }
     });
@@ -2745,7 +2770,9 @@ Abide.defaults = {
     // From CommonRegexJS (@talyssonoc)
     // https://github.com/talyssonoc/CommonRegexJS/blob/e2901b9f57222bc14069dc8f0598d5f412555411/lib/commonregex.js#L76
     // For more restrictive URL Regexs, see https://mathiasbynens.be/demo/url-regex.
-    url: /^((?:(https?|ftps?|file|ssh|sftp):\/\/|www\d{0,3}[.]|[a-z0-9.\-]+[.][a-z]{2,4}\/)(?:[^\s()<>]+|\((?:[^\s()<>]+|(?:\([^\s()<>]+\)))*\))+(?:\((?:[^\s()<>]+|(?:\([^\s()<>]+\)))*\)|[^\s`!()\[\]{};:\'".,<>?\xab\xbb\u201c\u201d\u2018\u2019]))$/,
+    // Changed from the original: a repeated group must not hold a repeated character class,
+    // or an invalid URL takes twice as long to reject for each extra character (CVE-2020-26304).
+    url: /^((?:(https?|ftps?|file|ssh|sftp):\/\/|www\d{0,3}[.]|[a-z0-9.\-]+[.][a-z]{2,4}\/)(?:[^\s()<>]|\((?:[^\s()<>]|(?:\([^\s()<>]+\)))*\))+(?:\((?:[^\s()<>]|(?:\([^\s()<>]+\)))*\)|[^\s`!()\[\]{};:\'".,<>?\xab\xbb\u201c\u201d\u2018\u2019]))$/,
 
     // abc.de
     domain : /^([a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,8}$/,
@@ -3235,9 +3262,6 @@ class AccordionMenu extends Plugin {
     var _this = this;
 
     this.$element.find('[data-submenu]').not('.is-active').slideUp(0);//.find('a').css('padding-left', '1rem');
-    this.$element.attr({
-      'aria-multiselectable': this.options.multiOpen
-    });
 
     this.$menuLinks = this.$element.find('.is-accordion-submenu-parent');
     this.$menuLinks.each(function() {
@@ -3301,6 +3325,10 @@ class AccordionMenu extends Plugin {
         }
       }
     }).on('keydown.zf.accordionMenu', function(e) {
+      // A key press bubbles through every parent item. Only the item that holds
+      // the focused element handles it, or a parent would toggle its own submenu too.
+      if (!$(e.target).closest('li').is(this)) return;
+
       var $element = $(this),
           $elements = $element.parent('ul').children('li'),
           $prevElement,
@@ -3573,9 +3601,6 @@ class Drilldown extends Plugin {
       this.$element.addClass('drilldown');
     }
 
-    this.$element.attr({
-      'aria-multiselectable': false
-    });
     this.$submenuAnchors = this.$element.find('li.is-drilldown-submenu-parent').children('a');
     this.$submenus = this.$submenuAnchors.parent('li').children('[data-submenu]').attr('role', 'group');
     this.$menuItems = this.$element.find('li').not('.js-drilldown-back').find('a');
@@ -5002,8 +5027,10 @@ class DropdownMenu extends Plugin {
       var functions = {
         open: openSub,
         close: function() {
+          // Focus goes back to the tab that holds the current item
+          var $tab = $(e.target).closest(_this.$tabs);
           _this._hide(_this.$element);
-          _this.$menuItems.eq(0).children('a').focus(); // focus to first element
+          ($tab.length ? $tab : _this.$menuItems.eq(0)).children('a').first().focus();
           e.preventDefault();
         }
       };
@@ -5750,7 +5777,7 @@ class Interchange extends Plugin {
     if (type === 'auto') {
       if (this.$element[0].nodeName === 'IMG')
         type = 'src';
-      else if (path.match(/\.(gif|jpe?g|png|svg|tiff)([?#].*)?/i))
+      else if (path.match(/\.(gif|jpe?g|png|svg|tiff|avif|webp)([?#].*)?/i))
         type = 'background';
       else
         type = 'html';
@@ -7834,7 +7861,8 @@ class Reveal extends Plugin {
         'role': 'dialog',
         'aria-hidden': true,
         'data-yeti-box': this.id,
-        'data-resize': this.id
+        'data-resize': this.id,
+        'aria-modal': true
     });
 
     if(this.$overlay) {
@@ -7968,9 +7996,17 @@ class Reveal extends Plugin {
   _enableScroll(scrollTop) {
     scrollTop = scrollTop || parseInt($("html").css("top"), 10);
     if ($(document).height() > $(window).height()) {
+      var html = document.documentElement;
+      var scrollBehavior = html.style.scrollBehavior;
+
       $("html")
         .css("top", "");
+
+      // Restore the position at once. With `scroll-behavior: smooth` on the page,
+      // the browser would animate it from the top of the page.
+      html.style.scrollBehavior = 'auto';
       $(window).scrollTop(-scrollTop);
+      html.style.scrollBehavior = scrollBehavior;
     }
   }
 
@@ -10211,7 +10247,13 @@ class Toggler extends Plugin {
       this.className = input[0] === '.' ? input.slice(1) : input;
 
       // - aria-expanded: according to the elements class set.
-      $triggers.attr('aria-expanded', this.$element.hasClass(this.className));
+      // If a trigger states the opposite in the markup, the class is one that hides the
+      // element (like `.hide`): the element is then expanded when it does not have the class.
+      const hasClass = this.$element.hasClass(this.className);
+      const stated = $triggers.filter('[aria-expanded]').first().attr('aria-expanded');
+
+      this.classCollapses = (stated === 'true' || stated === 'false') && (stated === 'true') !== hasClass;
+      $triggers.attr('aria-expanded', hasClass !== this.classCollapses);
     }
 
     // - aria-controls: adding the element id to it if not already in it.
@@ -10262,7 +10304,7 @@ class Toggler extends Plugin {
       this.$element.trigger('off.zf.toggler');
     }
 
-    this._updateARIA(isOn);
+    this._updateARIA(isOn !== this.classCollapses);
     this.$element.find('[data-mutate]').trigger('mutateme.zf.trigger');
   }
 

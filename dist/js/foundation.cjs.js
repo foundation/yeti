@@ -13,18 +13,18 @@ function _arrayLikeToArray(r, a) {
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
 }
-function _arrayWithHoles(r) {
-  if (Array.isArray(r)) return r;
-}
 function _assertThisInitialized(e) {
   if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
   return e;
 }
+function _callSpread(a, e, l) {
+  return a.apply(e, l);
+}
 function _callSuper(t, o, e) {
   return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e));
 }
-function _classCallCheck(a, n) {
-  if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function");
+function _classCallCheck(a, o) {
+  if (!{}.isPrototypeOf.call(o.prototype, a)) throw new TypeError("Cannot call a class as a function");
 }
 function _defineProperties(e, r) {
   for (var t = 0; t < r.length; t++) {
@@ -73,29 +73,30 @@ function _isNativeReflectConstruct() {
 }
 function _iterableToArrayLimit(r, l) {
   var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (Array.isArray(r) && (null == t || t === ("undefined" != typeof Symbol && [][Symbol.iterator]) || t === []["@@iterator"])) return r;
   if (null != t) {
     var e,
       n,
       i,
-      u,
-      a = [],
-      f = !0,
-      o = !1;
+      a,
+      o = [],
+      u = !0,
+      f = !1;
     try {
       if (i = (t = t.call(r)).next, 0 === l) {
         if (Object(t) !== t) return;
-        f = !1;
-      } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0);
+        u = !1;
+      } else for (; !(u = (e = i.call(t)).done) && (o.push(e.value), o.length !== l); u = !0);
     } catch (r) {
-      o = !0, n = r;
+      f = !0, n = r;
     } finally {
       try {
-        if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return;
+        if (!u && null != (a = t.return) && (a = a.call(t), Object(a) !== a)) return;
       } finally {
-        if (o) throw n;
+        if (f) throw n;
       }
     }
-    return a;
+    return o;
   }
 }
 function _nonIterableRest() {
@@ -112,27 +113,22 @@ function _setPrototypeOf(t, e) {
   }, _setPrototypeOf(t, e);
 }
 function _slicedToArray(r, e) {
-  return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest();
+  return _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest();
 }
 function _superPropBase(t, o) {
   for (; !{}.hasOwnProperty.call(t, o) && null !== (t = _getPrototypeOf(t)););
   return t;
 }
-function _superPropGet(t, e, o, r) {
-  var p = _get(_getPrototypeOf(1 & r ? t.prototype : t), e, o);
+function _superPropGet(t, o, e, r) {
+  var p = _get(_getPrototypeOf(1 & r ? t.prototype : t), o, e);
   return 2 & r && "function" == typeof p ? function (t) {
-    return p.apply(o, t);
+    return p.apply(e, t);
   } : p;
 }
-function _toPrimitive(t, r) {
-  if ("object" != typeof t || !t) return t;
-  var e = t[Symbol.toPrimitive];
-  if (void 0 !== e) {
-    var i = e.call(t, r || "default");
-    if ("object" != typeof i) return i;
-    throw new TypeError("@@toPrimitive must return a primitive value.");
-  }
-  return ("string" === r ? String : Number)(t);
+function _toPrimitive(t, e) {
+  if ("object" != typeof t && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != typeof (o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
 }
 function _toPropertyKey(t) {
   var i = _toPrimitive(t, "string");
@@ -602,7 +598,7 @@ function parseStyleToObject(str) {
   return styleObject;
 }
 
-var FOUNDATION_VERSION = '6.9.0';
+var FOUNDATION_VERSION = '6.10.0';
 
 // Global Foundation object
 // This is attached to the window, or used as a module for AMD/Browserify
@@ -1149,12 +1145,13 @@ function findFocusable($element) {
   if (!$element) {
     return false;
   }
-  return $element.find('a[href], area[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), iframe, object, embed, *[tabindex], *[contenteditable]').filter(function () {
+  // jQuery 4 removed .sort() from collections, so sort the plain array and wrap it again.
+  return $__default["default"]($element.find('a[href], area[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), iframe, object, embed, *[tabindex], *[contenteditable]').filter(function () {
     if (!$__default["default"](this).is(':visible') || $__default["default"](this).attr('tabindex') < 0) {
       return false;
     } //only have visible elements and those that have a tabindex greater or equal 0
     return true;
-  }).sort(function (a, b) {
+  }).get().sort(function (a, b) {
     if ($__default["default"](a).attr('tabindex') === $__default["default"](b).attr('tabindex')) {
       return 0;
     }
@@ -1179,7 +1176,7 @@ function findFocusable($element) {
     if (aTabIndex > bTabIndex) {
       return 1;
     }
-  });
+  }));
 }
 function parseKey(event) {
   var key = keyCodes[event.which || event.keyCode] || String.fromCharCode(event.which).toUpperCase();
@@ -1514,7 +1511,8 @@ function onTouchEnd(e) {
   didMoved = false;
 }
 function onTouchMove(e) {
-  if (true === $__default["default"].spotSwipe.preventDefault) {
+  // A touchmove cannot be cancelled once the browser has started to scroll.
+  if (true === $__default["default"].spotSwipe.preventDefault && e.cancelable) {
     e.preventDefault();
   }
   if (isMoving) {
@@ -1532,7 +1530,9 @@ function onTouchMove(e) {
     //   dir = dy > 0 ? 'down' : 'up';
     // }
     if (dir) {
-      e.preventDefault();
+      if (e.cancelable) {
+        e.preventDefault();
+      }
       onTouchEnd.apply(this, arguments);
       $__default["default"](this).trigger($__default["default"].Event('swipe', Object.assign({}, e)), dir).trigger($__default["default"].Event("swipe".concat(dir), Object.assign({}, e)));
     }
@@ -1545,8 +1545,9 @@ function onTouchStart(e) {
     isMoving = true;
     didMoved = false;
     startTime = new Date().getTime();
+    // Not passive, or `preventDefault()` has no effect.
     this.addEventListener('touchmove', onTouchMove, {
-      passive: true === $__default["default"].spotSwipe.preventDefault
+      passive: false
     });
     this.addEventListener('touchend', onTouchEnd, false);
   }
@@ -2088,7 +2089,7 @@ var Abide = /*#__PURE__*/function (_Plugin) {
   }, {
     key: "requiredCheck",
     value: function requiredCheck($el) {
-      if (!$el.attr('required')) return true;
+      if (!$el.is('[required]')) return true;
       var isGood = true;
       switch ($el[0].type) {
         case 'checkbox':
@@ -2294,14 +2295,31 @@ var Abide = /*#__PURE__*/function (_Plugin) {
     }
 
     /**
+     * Get the radio buttons or checkboxes that are validated together: the inputs sharing
+     * `groupName`, or `$el` alone when it has no name. An input without a name belongs to no group.
+     * @param {String} type - `radio` or `checkbox`
+     * @param {String} groupName - A string that specifies the name of the group
+     * @param {Object} [$el] - jQuery object of one input of the group
+     * @returns {Object} jQuery object with the inputs of the group
+     * @private
+     */
+  }, {
+    key: "_findGroup",
+    value: function _findGroup(type, groupName, $el) {
+      if (!groupName && $el) return $el;
+      return this.$element.find(":".concat(type, "[name=\"").concat(groupName, "\"]"));
+    }
+
+    /**
      * Remove CSS error classes etc from an entire radio button group
      * @param {String} groupName - A string that specifies the name of a radio button group
+     * @param {Object} [$el] - jQuery object of one radio button, used when it has no name
      *
      */
   }, {
     key: "removeRadioErrorClasses",
-    value: function removeRadioErrorClasses(groupName) {
-      var $els = this.$element.find(":radio[name=\"".concat(groupName, "\"]"));
+    value: function removeRadioErrorClasses(groupName, $el) {
+      var $els = this._findGroup('radio', groupName, $el);
       var $labels = this.findRadioLabels($els);
       var $formErrors = this.findFormError($els);
       if ($labels.length) {
@@ -2319,12 +2337,13 @@ var Abide = /*#__PURE__*/function (_Plugin) {
     /**
      * Remove CSS error classes etc from an entire checkbox group
      * @param {String} groupName - A string that specifies the name of a checkbox group
+     * @param {Object} [$el] - jQuery object of one checkbox, used when it has no name
      *
      */
   }, {
     key: "removeCheckboxErrorClasses",
-    value: function removeCheckboxErrorClasses(groupName) {
-      var $els = this.$element.find(":checkbox[name=\"".concat(groupName, "\"]"));
+    value: function removeCheckboxErrorClasses(groupName, $el) {
+      var $els = this._findGroup('checkbox', groupName, $el);
       var $labels = this.findCheckboxLabels($els);
       var $formErrors = this.findFormError($els);
       if ($labels.length) {
@@ -2348,11 +2367,11 @@ var Abide = /*#__PURE__*/function (_Plugin) {
     value: function removeErrorClasses($el) {
       // radios need to clear all of the els
       if ($el[0].type === 'radio') {
-        return this.removeRadioErrorClasses($el.attr('name'));
+        return this.removeRadioErrorClasses($el.attr('name'), $el);
       }
       // checkboxes need to clear all of the els
       else if ($el[0].type === 'checkbox') {
-        return this.removeCheckboxErrorClasses($el.attr('name'));
+        return this.removeCheckboxErrorClasses($el.attr('name'), $el);
       }
       var $label = this.findLabel($el);
       var $formError = this.findFormError($el);
@@ -2399,10 +2418,10 @@ var Abide = /*#__PURE__*/function (_Plugin) {
       }
       switch ($el[0].type) {
         case 'radio':
-          this.validateRadio($el.attr('name')) || failedValidators.push('required');
+          this.validateRadio($el.attr('name'), $el) || failedValidators.push('required');
           break;
         case 'checkbox':
-          this.validateCheckbox($el.attr('name')) || failedValidators.push('required');
+          this.validateCheckbox($el.attr('name'), $el) || failedValidators.push('required');
           // validateCheckbox() adds/removes error classes
           manageErrorClasses = false;
           break;
@@ -2416,7 +2435,7 @@ var Abide = /*#__PURE__*/function (_Plugin) {
           this.validateText($el) || failedValidators.push('pattern');
       }
       if (validator) {
-        var required = $el.attr('required') ? true : false;
+        var required = $el.is('[required]');
         validator.split(' ').forEach(function (v) {
           _this7.options.validators[v]($el, required, $el.parent()) || failedValidators.push(v);
         });
@@ -2480,10 +2499,12 @@ var Abide = /*#__PURE__*/function (_Plugin) {
         return true;
       }
       this.$inputs.each(function () {
-        // Only use one checkbox per group since validateCheckbox() iterates over all associated checkboxes
+        // Only use one checkbox per group since validateCheckbox() iterates over all associated checkboxes.
+        // A checkbox without a name belongs to no group and is always validated.
         if ($__default["default"](this)[0].type === 'checkbox') {
-          if ($__default["default"](this).attr('name') === checkboxGroupName) return true;
-          checkboxGroupName = $__default["default"](this).attr('name');
+          var name = $__default["default"](this).attr('name');
+          if (name && name === checkboxGroupName) return true;
+          checkboxGroupName = name;
         }
         acc.push(_this.validateInput($__default["default"](this)));
       });
@@ -2535,20 +2556,21 @@ var Abide = /*#__PURE__*/function (_Plugin) {
     /**
      * Determines whether or a not a radio input is valid based on whether or not it is required and selected. Although the function targets a single `<input>`, it validates by checking the `required` and `checked` properties of all radio buttons in its group.
      * @param {String} groupName - A string that specifies the name of a radio button group
+     * @param {Object} [$el] - jQuery object of one radio button, used when it has no name
      * @returns {Boolean} Boolean value depends on whether or not at least one radio input has been selected (if it's required)
      */
   }, {
     key: "validateRadio",
-    value: function validateRadio(groupName) {
+    value: function validateRadio(groupName, $el) {
       // If at least one radio in the group has the `required` attribute, the group is considered required
       // Per W3C spec, all radio buttons in a group should have `required`, but we're being nice
-      var $group = this.$element.find(":radio[name=\"".concat(groupName, "\"]"));
+      var $group = this._findGroup('radio', groupName, $el);
       var valid = false,
         required = false;
 
       // For the group to be required, at least one radio needs to be required
       $group.each(function (i, e) {
-        if ($__default["default"](e).attr('required')) {
+        if ($__default["default"](e).is('[required]')) {
           required = true;
         }
       });
@@ -2567,15 +2589,16 @@ var Abide = /*#__PURE__*/function (_Plugin) {
     /**
      * Determines whether or a not a checkbox input is valid based on whether or not it is required and checked. Although the function targets a single `<input>`, it validates by checking the `required` and `checked` properties of all checkboxes in its group.
      * @param {String} groupName - A string that specifies the name of a checkbox group
+     * @param {Object} [$el] - jQuery object of one checkbox, used when it has no name
      * @returns {Boolean} Boolean value depends on whether or not at least one checkbox input has been checked (if it's required)
      */
   }, {
     key: "validateCheckbox",
-    value: function validateCheckbox(groupName) {
+    value: function validateCheckbox(groupName, $el) {
       var _this9 = this;
       // If at least one checkbox in the group has the `required` attribute, the group is considered required
       // Per W3C spec, all checkboxes in a group should have `required`, but we're being nice
-      var $group = this.$element.find(":checkbox[name=\"".concat(groupName, "\"]"));
+      var $group = this._findGroup('checkbox', groupName, $el);
       var valid = false,
         required = false,
         minRequired = 1,
@@ -2583,7 +2606,7 @@ var Abide = /*#__PURE__*/function (_Plugin) {
 
       // For the group to be required, at least one checkbox needs to be required
       $group.each(function (i, e) {
-        if ($__default["default"](e).attr('required')) {
+        if ($__default["default"](e).is('[required]')) {
           required = true;
         }
       });
@@ -2632,10 +2655,10 @@ var Abide = /*#__PURE__*/function (_Plugin) {
   }, {
     key: "matchValidation",
     value: function matchValidation($el, validators, required) {
-      var _this10 = this;
+      var _this0 = this;
       required = required ? true : false;
       var clear = validators.split(' ').map(function (v) {
-        return _this10.options.validators[v]($el, required, $el.parent());
+        return _this0.options.validators[v]($el, required, $el.parent());
       });
       return clear.indexOf(false) === -1;
     }
@@ -2775,7 +2798,9 @@ Abide.defaults = {
     // From CommonRegexJS (@talyssonoc)
     // https://github.com/talyssonoc/CommonRegexJS/blob/e2901b9f57222bc14069dc8f0598d5f412555411/lib/commonregex.js#L76
     // For more restrictive URL Regexs, see https://mathiasbynens.be/demo/url-regex.
-    url: /^((?:(https?|ftps?|file|ssh|sftp):\/\/|www\d{0,3}[.]|[a-z0-9.\-]+[.][a-z]{2,4}\/)(?:[^\s()<>]+|\((?:[^\s()<>]+|(?:\([^\s()<>]+\)))*\))+(?:\((?:[^\s()<>]+|(?:\([^\s()<>]+\)))*\)|[^\s`!()\[\]{};:\'".,<>?\xab\xbb\u201c\u201d\u2018\u2019]))$/,
+    // Changed from the original: a repeated group must not hold a repeated character class,
+    // or an invalid URL takes twice as long to reject for each extra character (CVE-2020-26304).
+    url: /^((?:(https?|ftps?|file|ssh|sftp):\/\/|www\d{0,3}[.]|[a-z0-9.\-]+[.][a-z]{2,4}\/)(?:[^\s()<>]|\((?:[^\s()<>]|(?:\([^\s()<>]+\)))*\))+(?:\((?:[^\s()<>]|(?:\([^\s()<>]+\)))*\)|[^\s`!()\[\]{};:\'".,<>?\xab\xbb\u201c\u201d\u2018\u2019]))$/,
     // abc.de
     domain: /^([a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,8}$/,
     datetime: /^([0-2][0-9]{3})\-([0-1][0-9])\-([0-3][0-9])T([0-5][0-9])\:([0-5][0-9])\:([0-5][0-9])(Z|([\-\+]([0-1][0-9])\:00))$/,
@@ -3272,9 +3297,7 @@ var AccordionMenu = /*#__PURE__*/function (_Plugin) {
       Nest.Feather(this.$element, 'accordion');
       var _this = this;
       this.$element.find('[data-submenu]').not('.is-active').slideUp(0); //.find('a').css('padding-left', '1rem');
-      this.$element.attr({
-        'aria-multiselectable': this.options.multiOpen
-      });
+
       this.$menuLinks = this.$element.find('.is-accordion-submenu-parent');
       this.$menuLinks.each(function () {
         var linkId = this.id || GetYoDigits(6, 'acc-menu-link'),
@@ -3335,6 +3358,9 @@ var AccordionMenu = /*#__PURE__*/function (_Plugin) {
           }
         }
       }).on('keydown.zf.accordionMenu', function (e) {
+        // A key press bubbles through every parent item. Only the item that holds
+        // the focused element handles it, or a parent would toggle its own submenu too.
+        if (!$__default["default"](e.target).closest('li').is(this)) return;
         var $element = $__default["default"](this),
           $elements = $element.parent('ul').children('li'),
           $prevElement,
@@ -3617,9 +3643,6 @@ var Drilldown = /*#__PURE__*/function (_Plugin) {
       if (this.options.autoApplyClass) {
         this.$element.addClass('drilldown');
       }
-      this.$element.attr({
-        'aria-multiselectable': false
-      });
       this.$submenuAnchors = this.$element.find('li.is-drilldown-submenu-parent').children('a');
       this.$submenus = this.$submenuAnchors.parent('li').children('[data-submenu]').attr('role', 'group');
       this.$menuItems = this.$element.find('li').not('.js-drilldown-back').find('a');
@@ -5085,8 +5108,10 @@ var DropdownMenu = /*#__PURE__*/function (_Plugin) {
         var functions = {
           open: openSub,
           close: function close() {
+            // Focus goes back to the tab that holds the current item
+            var $tab = $__default["default"](e.target).closest(_this.$tabs);
             _this._hide(_this.$element);
-            _this.$menuItems.eq(0).children('a').focus(); // focus to first element
+            ($tab.length ? $tab : _this.$menuItems.eq(0)).children('a').first().focus();
             e.preventDefault();
           }
         };
@@ -5888,7 +5913,7 @@ var Interchange = /*#__PURE__*/function (_Plugin) {
       var trigger = 'replaced.zf.interchange';
       var type = this.options.type;
       if (type === 'auto') {
-        if (this.$element[0].nodeName === 'IMG') type = 'src';else if (path.match(/\.(gif|jpe?g|png|svg|tiff)([?#].*)?/i)) type = 'background';else type = 'html';
+        if (this.$element[0].nodeName === 'IMG') type = 'src';else if (path.match(/\.(gif|jpe?g|png|svg|tiff|avif|webp)([?#].*)?/i)) type = 'background';else type = 'html';
       }
 
       // Replacing images
@@ -8037,7 +8062,8 @@ var Reveal = /*#__PURE__*/function (_Plugin) {
         'role': 'dialog',
         'aria-hidden': true,
         'data-yeti-box': this.id,
-        'data-resize': this.id
+        'data-resize': this.id,
+        'aria-modal': true
       });
       if (this.$overlay) {
         this.$element.detach().appendTo(this.$overlay);
@@ -8184,8 +8210,15 @@ var Reveal = /*#__PURE__*/function (_Plugin) {
     value: function _enableScroll(scrollTop) {
       scrollTop = scrollTop || parseInt($__default["default"]("html").css("top"), 10);
       if ($__default["default"](document).height() > $__default["default"](window).height()) {
+        var html = document.documentElement;
+        var scrollBehavior = html.style.scrollBehavior;
         $__default["default"]("html").css("top", "");
+
+        // Restore the position at once. With `scroll-behavior: smooth` on the page,
+        // the browser would animate it from the top of the page.
+        html.style.scrollBehavior = 'auto';
         $__default["default"](window).scrollTop(-scrollTop);
+        html.style.scrollBehavior = scrollBehavior;
       }
     }
 
@@ -10413,7 +10446,12 @@ var Toggler = /*#__PURE__*/function (_Plugin) {
         this.className = input[0] === '.' ? input.slice(1) : input;
 
         // - aria-expanded: according to the elements class set.
-        $triggers.attr('aria-expanded', this.$element.hasClass(this.className));
+        // If a trigger states the opposite in the markup, the class is one that hides the
+        // element (like `.hide`): the element is then expanded when it does not have the class.
+        var hasClass = this.$element.hasClass(this.className);
+        var stated = $triggers.filter('[aria-expanded]').first().attr('aria-expanded');
+        this.classCollapses = (stated === 'true' || stated === 'false') && stated === 'true' !== hasClass;
+        $triggers.attr('aria-expanded', hasClass !== this.classCollapses);
       }
 
       // - aria-controls: adding the element id to it if not already in it.
@@ -10465,7 +10503,7 @@ var Toggler = /*#__PURE__*/function (_Plugin) {
          */
         this.$element.trigger('off.zf.toggler');
       }
-      this._updateARIA(isOn);
+      this._updateARIA(isOn !== this.classCollapses);
       this.$element.find('[data-mutate]').trigger('mutateme.zf.trigger');
     }
   }, {
@@ -11232,7 +11270,7 @@ var ResponsiveAccordionTabs = /*#__PURE__*/function (_Plugin) {
     value: function open() {
       if (this.currentRule && typeof this.currentRule.open === 'function') {
         var _this$currentRule;
-        return (_this$currentRule = this.currentRule).open.apply(_this$currentRule, [this.currentPlugin].concat(Array.prototype.slice.call(arguments)));
+        return _callSpread((_this$currentRule = this.currentRule).open, _this$currentRule, [this.currentPlugin].concat(Array.prototype.slice.call(arguments)));
       }
     }
 
@@ -11247,7 +11285,7 @@ var ResponsiveAccordionTabs = /*#__PURE__*/function (_Plugin) {
     value: function close() {
       if (this.currentRule && typeof this.currentRule.close === 'function') {
         var _this$currentRule2;
-        return (_this$currentRule2 = this.currentRule).close.apply(_this$currentRule2, [this.currentPlugin].concat(Array.prototype.slice.call(arguments)));
+        return _callSpread((_this$currentRule2 = this.currentRule).close, _this$currentRule2, [this.currentPlugin].concat(Array.prototype.slice.call(arguments)));
       }
     }
 
@@ -11262,7 +11300,7 @@ var ResponsiveAccordionTabs = /*#__PURE__*/function (_Plugin) {
     value: function toggle() {
       if (this.currentRule && typeof this.currentRule.toggle === 'function') {
         var _this$currentRule3;
-        return (_this$currentRule3 = this.currentRule).toggle.apply(_this$currentRule3, [this.currentPlugin].concat(Array.prototype.slice.call(arguments)));
+        return _callSpread((_this$currentRule3 = this.currentRule).toggle, _this$currentRule3, [this.currentPlugin].concat(Array.prototype.slice.call(arguments)));
       }
     }
 

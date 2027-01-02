@@ -1,8 +1,8 @@
 @charset "UTF-8";
 /**
  * Foundation for Sites
- * Version 6.9.0
- * https://get.foundation
+ * Version 6.10.0
+ * https://foundationcss.com/f6/
  * Licensed under MIT Open Source
  */
 @media print, screen and (min-width: 40em) {
@@ -266,6 +266,9 @@ select {
   max-width: none !important;
 }
 
+[data-whatinput=mouse] button {
+  outline: 0;
+}
 button {
   padding: 0;
   -webkit-appearance: none;
@@ -276,9 +279,6 @@ button {
   background: transparent;
   line-height: 1;
   cursor: auto;
-}
-[data-whatinput=mouse] button {
-  outline: 0;
 }
 
 pre {
@@ -566,11 +566,6 @@ select {
   padding-right: 1.5rem;
   background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="32" height="24" viewBox="0 0 32 24"><polygon points="0,0 32,0 16,24" style="fill: rgb%28138, 138, 138%29"></polygon></svg>');
 }
-@media screen and (min-width: 0\0 ) {
-  select {
-    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAYCAYAAACbU/80AAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAIpJREFUeNrEkckNgDAMBBfRkEt0ObRBBdsGXUDgmQfK4XhH2m8czQAAy27R3tsw4Qfe2x8uOO6oYLb6GlOor3GF+swURAOmUJ+RwtEJs9WvTGEYxBXqI1MQAZhCfUQKRzDMVj+TwrAIV6jvSUEkYAr1LSkcyTBb/V+KYfX7xAeusq3sLDtGH3kEGACPWIflNZfhRQAAAABJRU5ErkJggg==");
-  }
-}
 select:focus {
   outline: none;
   border: 1px solid #8a8a8a;
@@ -600,7 +595,7 @@ select:not([multiple]) {
 
 .is-invalid-input:not(:focus) {
   border-color: #cc4b37;
-  background-color: rgb(249, 236.1, 234.1);
+  background-color: rgb(97.6470588235%, 92.5882352941%, 91.8039215686%);
 }
 .is-invalid-input:not(:focus)::-webkit-input-placeholder {
   color: #cc4b37;
@@ -772,7 +767,7 @@ a {
   cursor: pointer;
 }
 a:hover, a:focus {
-  color: rgb(19.78, 104.06, 159.96);
+  color: rgb(7.7568627451%, 40.8078431373%, 62.7294117647%);
 }
 a img {
   border: 0;
@@ -3196,7 +3191,7 @@ ul.no-bullet, ol.no-bullet {
   color: #fefefe;
 }
 .button:hover, .button:focus {
-  background-color: rgb(19.55, 102.85, 158.1);
+  background-color: rgb(7.6666666667%, 40.3333333333%, 62%);
   color: #fefefe;
 }
 .button.primary, .button.primary.disabled, .button.primary[disabled], .button.primary.disabled:hover, .button.primary[disabled]:hover, .button.primary.disabled:focus, .button.primary[disabled]:focus {
@@ -3204,7 +3199,7 @@ ul.no-bullet, ol.no-bullet {
   color: #fefefe;
 }
 .button.primary:hover, .button.primary:focus {
-  background-color: rgb(18.4, 96.8, 148.8);
+  background-color: rgb(7.2156862745%, 37.9607843137%, 58.3529411765%);
   color: #fefefe;
 }
 .button.secondary, .button.secondary.disabled, .button.secondary[disabled], .button.secondary.disabled:hover, .button.secondary[disabled]:hover, .button.secondary.disabled:focus, .button.secondary[disabled]:focus {
@@ -3212,7 +3207,7 @@ ul.no-bullet, ol.no-bullet {
   color: #fefefe;
 }
 .button.secondary:hover, .button.secondary:focus {
-  background-color: rgb(94.4, 94.4, 94.4);
+  background-color: rgb(37.0196078431%, 37.0196078431%, 37.0196078431%);
   color: #fefefe;
 }
 .button.success, .button.success.disabled, .button.success[disabled], .button.success.disabled:hover, .button.success[disabled]:hover, .button.success.disabled:focus, .button.success[disabled]:focus {
@@ -3220,7 +3215,7 @@ ul.no-bullet, ol.no-bullet {
   color: #0a0a0a;
 }
 .button.success:hover, .button.success:focus {
-  background-color: rgb(34.2386266094, 187.3613733906, 91.3030042918);
+  background-color: rgb(13.4269123959%, 73.4750483885%, 35.8050997223%);
   color: #0a0a0a;
 }
 .button.warning, .button.warning.disabled, .button.warning[disabled], .button.warning.disabled:hover, .button.warning[disabled]:hover, .button.warning.disabled:focus, .button.warning[disabled]:focus {
@@ -3228,7 +3223,7 @@ ul.no-bullet, ol.no-bullet {
   color: #0a0a0a;
 }
 .button.warning:hover, .button.warning:focus {
-  background-color: rgb(204, 139.2, 0);
+  background-color: rgb(80%, 54.5882352941%, 0%);
   color: #0a0a0a;
 }
 .button.alert, .button.alert.disabled, .button.alert[disabled], .button.alert.disabled:hover, .button.alert[disabled]:hover, .button.alert.disabled:focus, .button.alert[disabled]:focus {
@@ -3236,7 +3231,7 @@ ul.no-bullet, ol.no-bullet {
   color: #fefefe;
 }
 .button.alert:hover, .button.alert:focus {
-  background-color: rgb(165.0996015936, 58.6103585657, 42.1003984064);
+  background-color: rgb(64.7449418014%, 22.9844543395%, 16.5099601594%);
   color: #fefefe;
 }
 .button.hollow, .button.hollow:hover, .button.hollow:focus, .button.hollow.disabled, .button.hollow.disabled:hover, .button.hollow.disabled:focus, .button.hollow[disabled], .button.hollow[disabled]:hover, .button.hollow[disabled]:focus {
@@ -3247,16 +3242,16 @@ ul.no-bullet, ol.no-bullet {
   color: #1779ba;
 }
 .button.hollow:hover, .button.hollow:focus {
-  border-color: rgb(11.5, 60.5, 93);
-  color: rgb(11.5, 60.5, 93);
+  border-color: rgb(4.5098039216%, 23.7254901961%, 36.4705882353%);
+  color: rgb(4.5098039216%, 23.7254901961%, 36.4705882353%);
 }
 .button.hollow.primary, .button.hollow.primary.disabled, .button.hollow.primary[disabled], .button.hollow.primary.disabled:hover, .button.hollow.primary[disabled]:hover, .button.hollow.primary.disabled:focus, .button.hollow.primary[disabled]:focus {
   border: 1px solid #1779ba;
   color: #1779ba;
 }
 .button.hollow.primary:hover, .button.hollow.primary:focus {
-  border-color: rgb(11.5, 60.5, 93);
-  color: rgb(11.5, 60.5, 93);
+  border-color: rgb(4.5098039216%, 23.7254901961%, 36.4705882353%);
+  color: rgb(4.5098039216%, 23.7254901961%, 36.4705882353%);
 }
 .button.hollow.secondary, .button.hollow.secondary.disabled, .button.hollow.secondary[disabled], .button.hollow.secondary.disabled:hover, .button.hollow.secondary[disabled]:hover, .button.hollow.secondary.disabled:focus, .button.hollow.secondary[disabled]:focus {
   border: 1px solid #767676;
@@ -3271,24 +3266,24 @@ ul.no-bullet, ol.no-bullet {
   color: #3adb76;
 }
 .button.hollow.success:hover, .button.hollow.success:focus {
-  border-color: rgb(21.3991416309, 117.1008583691, 57.0643776824);
-  color: rgb(21.3991416309, 117.1008583691, 57.0643776824);
+  border-color: rgb(8.3918202474%, 45.9219052428%, 22.3781873264%);
+  color: rgb(8.3918202474%, 45.9219052428%, 22.3781873264%);
 }
 .button.hollow.warning, .button.hollow.warning.disabled, .button.hollow.warning[disabled], .button.hollow.warning.disabled:hover, .button.hollow.warning[disabled]:hover, .button.hollow.warning.disabled:focus, .button.hollow.warning[disabled]:focus {
   border: 1px solid #ffae00;
   color: #ffae00;
 }
 .button.hollow.warning:hover, .button.hollow.warning:focus {
-  border-color: rgb(127.5, 87, 0);
-  color: rgb(127.5, 87, 0);
+  border-color: rgb(50%, 34.1176470588%, 0%);
+  color: rgb(50%, 34.1176470588%, 0%);
 }
 .button.hollow.alert, .button.hollow.alert.disabled, .button.hollow.alert[disabled], .button.hollow.alert.disabled:hover, .button.hollow.alert[disabled]:hover, .button.hollow.alert.disabled:focus, .button.hollow.alert[disabled]:focus {
   border: 1px solid #cc4b37;
   color: #cc4b37;
 }
 .button.hollow.alert:hover, .button.hollow.alert:focus {
-  border-color: rgb(103.187250996, 36.6314741036, 26.312749004);
-  color: rgb(103.187250996, 36.6314741036, 26.312749004);
+  border-color: rgb(40.4655886259%, 14.3652839622%, 10.3187250996%);
+  color: rgb(40.4655886259%, 14.3652839622%, 10.3187250996%);
 }
 .button.clear, .button.clear:hover, .button.clear:focus, .button.clear.disabled, .button.clear.disabled:hover, .button.clear.disabled:focus, .button.clear[disabled], .button.clear[disabled]:hover, .button.clear[disabled]:focus {
   border-color: transparent;
@@ -3298,13 +3293,13 @@ ul.no-bullet, ol.no-bullet {
   color: #1779ba;
 }
 .button.clear:hover, .button.clear:focus {
-  color: rgb(11.5, 60.5, 93);
+  color: rgb(4.5098039216%, 23.7254901961%, 36.4705882353%);
 }
 .button.clear.primary, .button.clear.primary.disabled, .button.clear.primary[disabled], .button.clear.primary.disabled:hover, .button.clear.primary[disabled]:hover, .button.clear.primary.disabled:focus, .button.clear.primary[disabled]:focus {
   color: #1779ba;
 }
 .button.clear.primary:hover, .button.clear.primary:focus {
-  color: rgb(11.5, 60.5, 93);
+  color: rgb(4.5098039216%, 23.7254901961%, 36.4705882353%);
 }
 .button.clear.secondary, .button.clear.secondary.disabled, .button.clear.secondary[disabled], .button.clear.secondary.disabled:hover, .button.clear.secondary[disabled]:hover, .button.clear.secondary.disabled:focus, .button.clear.secondary[disabled]:focus {
   color: #767676;
@@ -3316,19 +3311,19 @@ ul.no-bullet, ol.no-bullet {
   color: #3adb76;
 }
 .button.clear.success:hover, .button.clear.success:focus {
-  color: rgb(21.3991416309, 117.1008583691, 57.0643776824);
+  color: rgb(8.3918202474%, 45.9219052428%, 22.3781873264%);
 }
 .button.clear.warning, .button.clear.warning.disabled, .button.clear.warning[disabled], .button.clear.warning.disabled:hover, .button.clear.warning[disabled]:hover, .button.clear.warning.disabled:focus, .button.clear.warning[disabled]:focus {
   color: #ffae00;
 }
 .button.clear.warning:hover, .button.clear.warning:focus {
-  color: rgb(127.5, 87, 0);
+  color: rgb(50%, 34.1176470588%, 0%);
 }
 .button.clear.alert, .button.clear.alert.disabled, .button.clear.alert[disabled], .button.clear.alert.disabled:hover, .button.clear.alert[disabled]:hover, .button.clear.alert.disabled:focus, .button.clear.alert[disabled]:focus {
   color: #cc4b37;
 }
 .button.clear.alert:hover, .button.clear.alert:focus {
-  color: rgb(103.187250996, 36.6314741036, 26.312749004);
+  color: rgb(40.4655886259%, 14.3652839622%, 10.3187250996%);
 }
 .button.disabled, .button[disabled] {
   opacity: 0.25;
@@ -3392,9 +3387,6 @@ a.button:hover, a.button:focus {
           flex-grow: 1;
 }
 .button-group::before, .button-group::after {
-  display: none;
-}
-.button-group::before, .button-group::after {
   display: table;
   content: " ";
   -ms-flex-preferred-size: 0;
@@ -3405,6 +3397,9 @@ a.button:hover, a.button:focus {
 }
 .button-group::after {
   clear: both;
+}
+.button-group::before, .button-group::after {
+  display: none;
 }
 .button-group .button {
   margin: 0;
@@ -3437,7 +3432,7 @@ a.button:hover, a.button:focus {
   color: #fefefe;
 }
 .button-group.primary .button:hover, .button-group.primary .button:focus {
-  background-color: rgb(18.4, 96.8, 148.8);
+  background-color: rgb(7.2156862745%, 37.9607843137%, 58.3529411765%);
   color: #fefefe;
 }
 .button-group.secondary .button, .button-group.secondary .button.disabled, .button-group.secondary .button[disabled], .button-group.secondary .button.disabled:hover, .button-group.secondary .button[disabled]:hover, .button-group.secondary .button.disabled:focus, .button-group.secondary .button[disabled]:focus {
@@ -3445,7 +3440,7 @@ a.button:hover, a.button:focus {
   color: #fefefe;
 }
 .button-group.secondary .button:hover, .button-group.secondary .button:focus {
-  background-color: rgb(94.4, 94.4, 94.4);
+  background-color: rgb(37.0196078431%, 37.0196078431%, 37.0196078431%);
   color: #fefefe;
 }
 .button-group.success .button, .button-group.success .button.disabled, .button-group.success .button[disabled], .button-group.success .button.disabled:hover, .button-group.success .button[disabled]:hover, .button-group.success .button.disabled:focus, .button-group.success .button[disabled]:focus {
@@ -3453,7 +3448,7 @@ a.button:hover, a.button:focus {
   color: #0a0a0a;
 }
 .button-group.success .button:hover, .button-group.success .button:focus {
-  background-color: rgb(34.2386266094, 187.3613733906, 91.3030042918);
+  background-color: rgb(13.4269123959%, 73.4750483885%, 35.8050997223%);
   color: #0a0a0a;
 }
 .button-group.warning .button, .button-group.warning .button.disabled, .button-group.warning .button[disabled], .button-group.warning .button.disabled:hover, .button-group.warning .button[disabled]:hover, .button-group.warning .button.disabled:focus, .button-group.warning .button[disabled]:focus {
@@ -3461,7 +3456,7 @@ a.button:hover, a.button:focus {
   color: #0a0a0a;
 }
 .button-group.warning .button:hover, .button-group.warning .button:focus {
-  background-color: rgb(204, 139.2, 0);
+  background-color: rgb(80%, 54.5882352941%, 0%);
   color: #0a0a0a;
 }
 .button-group.alert .button, .button-group.alert .button.disabled, .button-group.alert .button[disabled], .button-group.alert .button.disabled:hover, .button-group.alert .button[disabled]:hover, .button-group.alert .button.disabled:focus, .button-group.alert .button[disabled]:focus {
@@ -3469,7 +3464,7 @@ a.button:hover, a.button:focus {
   color: #fefefe;
 }
 .button-group.alert .button:hover, .button-group.alert .button:focus {
-  background-color: rgb(165.0996015936, 58.6103585657, 42.1003984064);
+  background-color: rgb(64.7449418014%, 22.9844543395%, 16.5099601594%);
   color: #fefefe;
 }
 .button-group.hollow .button, .button-group.hollow .button:hover, .button-group.hollow .button:focus, .button-group.hollow .button.disabled, .button-group.hollow .button.disabled:hover, .button-group.hollow .button.disabled:focus, .button-group.hollow .button[disabled], .button-group.hollow .button[disabled]:hover, .button-group.hollow .button[disabled]:focus {
@@ -3480,16 +3475,16 @@ a.button:hover, a.button:focus {
   color: #1779ba;
 }
 .button-group.hollow .button:hover, .button-group.hollow .button:focus {
-  border-color: rgb(11.5, 60.5, 93);
-  color: rgb(11.5, 60.5, 93);
+  border-color: rgb(4.5098039216%, 23.7254901961%, 36.4705882353%);
+  color: rgb(4.5098039216%, 23.7254901961%, 36.4705882353%);
 }
 .button-group.hollow.primary .button, .button-group.hollow.primary .button.disabled, .button-group.hollow.primary .button[disabled], .button-group.hollow.primary .button.disabled:hover, .button-group.hollow.primary .button[disabled]:hover, .button-group.hollow.primary .button.disabled:focus, .button-group.hollow.primary .button[disabled]:focus, .button-group.hollow .button.primary, .button-group.hollow .button.primary.disabled, .button-group.hollow .button.primary[disabled], .button-group.hollow .button.primary.disabled:hover, .button-group.hollow .button.primary[disabled]:hover, .button-group.hollow .button.primary.disabled:focus, .button-group.hollow .button.primary[disabled]:focus {
   border: 1px solid #1779ba;
   color: #1779ba;
 }
 .button-group.hollow.primary .button:hover, .button-group.hollow.primary .button:focus, .button-group.hollow .button.primary:hover, .button-group.hollow .button.primary:focus {
-  border-color: rgb(11.5, 60.5, 93);
-  color: rgb(11.5, 60.5, 93);
+  border-color: rgb(4.5098039216%, 23.7254901961%, 36.4705882353%);
+  color: rgb(4.5098039216%, 23.7254901961%, 36.4705882353%);
 }
 .button-group.hollow.secondary .button, .button-group.hollow.secondary .button.disabled, .button-group.hollow.secondary .button[disabled], .button-group.hollow.secondary .button.disabled:hover, .button-group.hollow.secondary .button[disabled]:hover, .button-group.hollow.secondary .button.disabled:focus, .button-group.hollow.secondary .button[disabled]:focus, .button-group.hollow .button.secondary, .button-group.hollow .button.secondary.disabled, .button-group.hollow .button.secondary[disabled], .button-group.hollow .button.secondary.disabled:hover, .button-group.hollow .button.secondary[disabled]:hover, .button-group.hollow .button.secondary.disabled:focus, .button-group.hollow .button.secondary[disabled]:focus {
   border: 1px solid #767676;
@@ -3504,24 +3499,24 @@ a.button:hover, a.button:focus {
   color: #3adb76;
 }
 .button-group.hollow.success .button:hover, .button-group.hollow.success .button:focus, .button-group.hollow .button.success:hover, .button-group.hollow .button.success:focus {
-  border-color: rgb(21.3991416309, 117.1008583691, 57.0643776824);
-  color: rgb(21.3991416309, 117.1008583691, 57.0643776824);
+  border-color: rgb(8.3918202474%, 45.9219052428%, 22.3781873264%);
+  color: rgb(8.3918202474%, 45.9219052428%, 22.3781873264%);
 }
 .button-group.hollow.warning .button, .button-group.hollow.warning .button.disabled, .button-group.hollow.warning .button[disabled], .button-group.hollow.warning .button.disabled:hover, .button-group.hollow.warning .button[disabled]:hover, .button-group.hollow.warning .button.disabled:focus, .button-group.hollow.warning .button[disabled]:focus, .button-group.hollow .button.warning, .button-group.hollow .button.warning.disabled, .button-group.hollow .button.warning[disabled], .button-group.hollow .button.warning.disabled:hover, .button-group.hollow .button.warning[disabled]:hover, .button-group.hollow .button.warning.disabled:focus, .button-group.hollow .button.warning[disabled]:focus {
   border: 1px solid #ffae00;
   color: #ffae00;
 }
 .button-group.hollow.warning .button:hover, .button-group.hollow.warning .button:focus, .button-group.hollow .button.warning:hover, .button-group.hollow .button.warning:focus {
-  border-color: rgb(127.5, 87, 0);
-  color: rgb(127.5, 87, 0);
+  border-color: rgb(50%, 34.1176470588%, 0%);
+  color: rgb(50%, 34.1176470588%, 0%);
 }
 .button-group.hollow.alert .button, .button-group.hollow.alert .button.disabled, .button-group.hollow.alert .button[disabled], .button-group.hollow.alert .button.disabled:hover, .button-group.hollow.alert .button[disabled]:hover, .button-group.hollow.alert .button.disabled:focus, .button-group.hollow.alert .button[disabled]:focus, .button-group.hollow .button.alert, .button-group.hollow .button.alert.disabled, .button-group.hollow .button.alert[disabled], .button-group.hollow .button.alert.disabled:hover, .button-group.hollow .button.alert[disabled]:hover, .button-group.hollow .button.alert.disabled:focus, .button-group.hollow .button.alert[disabled]:focus {
   border: 1px solid #cc4b37;
   color: #cc4b37;
 }
 .button-group.hollow.alert .button:hover, .button-group.hollow.alert .button:focus, .button-group.hollow .button.alert:hover, .button-group.hollow .button.alert:focus {
-  border-color: rgb(103.187250996, 36.6314741036, 26.312749004);
-  color: rgb(103.187250996, 36.6314741036, 26.312749004);
+  border-color: rgb(40.4655886259%, 14.3652839622%, 10.3187250996%);
+  color: rgb(40.4655886259%, 14.3652839622%, 10.3187250996%);
 }
 .button-group.clear .button, .button-group.clear .button:hover, .button-group.clear .button:focus, .button-group.clear .button.disabled, .button-group.clear .button.disabled:hover, .button-group.clear .button.disabled:focus, .button-group.clear .button[disabled], .button-group.clear .button[disabled]:hover, .button-group.clear .button[disabled]:focus {
   border-color: transparent;
@@ -3531,13 +3526,13 @@ a.button:hover, a.button:focus {
   color: #1779ba;
 }
 .button-group.clear .button:hover, .button-group.clear .button:focus {
-  color: rgb(11.5, 60.5, 93);
+  color: rgb(4.5098039216%, 23.7254901961%, 36.4705882353%);
 }
 .button-group.clear.primary .button, .button-group.clear.primary .button.disabled, .button-group.clear.primary .button[disabled], .button-group.clear.primary .button.disabled:hover, .button-group.clear.primary .button[disabled]:hover, .button-group.clear.primary .button.disabled:focus, .button-group.clear.primary .button[disabled]:focus, .button-group.clear .button.primary, .button-group.clear .button.primary.disabled, .button-group.clear .button.primary[disabled], .button-group.clear .button.primary.disabled:hover, .button-group.clear .button.primary[disabled]:hover, .button-group.clear .button.primary.disabled:focus, .button-group.clear .button.primary[disabled]:focus {
   color: #1779ba;
 }
 .button-group.clear.primary .button:hover, .button-group.clear.primary .button:focus, .button-group.clear .button.primary:hover, .button-group.clear .button.primary:focus {
-  color: rgb(11.5, 60.5, 93);
+  color: rgb(4.5098039216%, 23.7254901961%, 36.4705882353%);
 }
 .button-group.clear.secondary .button, .button-group.clear.secondary .button.disabled, .button-group.clear.secondary .button[disabled], .button-group.clear.secondary .button.disabled:hover, .button-group.clear.secondary .button[disabled]:hover, .button-group.clear.secondary .button.disabled:focus, .button-group.clear.secondary .button[disabled]:focus, .button-group.clear .button.secondary, .button-group.clear .button.secondary.disabled, .button-group.clear .button.secondary[disabled], .button-group.clear .button.secondary.disabled:hover, .button-group.clear .button.secondary[disabled]:hover, .button-group.clear .button.secondary.disabled:focus, .button-group.clear .button.secondary[disabled]:focus {
   color: #767676;
@@ -3549,19 +3544,19 @@ a.button:hover, a.button:focus {
   color: #3adb76;
 }
 .button-group.clear.success .button:hover, .button-group.clear.success .button:focus, .button-group.clear .button.success:hover, .button-group.clear .button.success:focus {
-  color: rgb(21.3991416309, 117.1008583691, 57.0643776824);
+  color: rgb(8.3918202474%, 45.9219052428%, 22.3781873264%);
 }
 .button-group.clear.warning .button, .button-group.clear.warning .button.disabled, .button-group.clear.warning .button[disabled], .button-group.clear.warning .button.disabled:hover, .button-group.clear.warning .button[disabled]:hover, .button-group.clear.warning .button.disabled:focus, .button-group.clear.warning .button[disabled]:focus, .button-group.clear .button.warning, .button-group.clear .button.warning.disabled, .button-group.clear .button.warning[disabled], .button-group.clear .button.warning.disabled:hover, .button-group.clear .button.warning[disabled]:hover, .button-group.clear .button.warning.disabled:focus, .button-group.clear .button.warning[disabled]:focus {
   color: #ffae00;
 }
 .button-group.clear.warning .button:hover, .button-group.clear.warning .button:focus, .button-group.clear .button.warning:hover, .button-group.clear .button.warning:focus {
-  color: rgb(127.5, 87, 0);
+  color: rgb(50%, 34.1176470588%, 0%);
 }
 .button-group.clear.alert .button, .button-group.clear.alert .button.disabled, .button-group.clear.alert .button[disabled], .button-group.clear.alert .button.disabled:hover, .button-group.clear.alert .button[disabled]:hover, .button-group.clear.alert .button.disabled:focus, .button-group.clear.alert .button[disabled]:focus, .button-group.clear .button.alert, .button-group.clear .button.alert.disabled, .button-group.clear .button.alert[disabled], .button-group.clear .button.alert.disabled:hover, .button-group.clear .button.alert[disabled]:hover, .button-group.clear .button.alert.disabled:focus, .button-group.clear .button.alert[disabled]:focus {
   color: #cc4b37;
 }
 .button-group.clear.alert .button:hover, .button-group.clear.alert .button:focus, .button-group.clear .button.alert:hover, .button-group.clear .button.alert:focus {
-  color: rgb(103.187250996, 36.6314741036, 26.312749004);
+  color: rgb(40.4655886259%, 14.3652839622%, 10.3187250996%);
 }
 .button-group.no-gaps .button {
   margin-right: -0.0625rem;
@@ -3776,7 +3771,7 @@ a.button:hover, a.button:focus {
   outline: 0;
 }
 .slider-handle:hover {
-  background-color: rgb(19.55, 102.85, 158.1);
+  background-color: rgb(7.6666666667%, 40.3333333333%, 62%);
 }
 .slider-handle.is-dragging {
   -webkit-transition: all 0s linear;
@@ -3872,13 +3867,13 @@ input:checked ~ .switch-paddle::after {
   left: 2.25rem;
 }
 input:focus-visible ~ .switch-paddle {
-  background: rgb(181.8, 181.8, 181.8);
+  background: rgb(71.2941176471%, 71.2941176471%, 71.2941176471%);
 }
 input:focus-visible ~ .switch-paddle::after {
   background: #fefefe;
 }
 input:checked:focus-visible ~ .switch-paddle {
-  background: rgb(19.55, 102.85, 158.1);
+  background: rgb(7.6666666667%, 40.3333333333%, 62%);
 }
 input:disabled ~ .switch-paddle {
   cursor: not-allowed;
@@ -3973,7 +3968,7 @@ table {
 thead,
 tbody,
 tfoot {
-  border: 1px solid rgb(241.3, 241.3, 241.3);
+  border: 1px solid rgb(94.6274509804%, 94.6274509804%, 94.6274509804%);
   background-color: #fefefe;
 }
 
@@ -3983,12 +3978,12 @@ caption {
 }
 
 thead {
-  background: rgb(247.65, 247.65, 247.65);
+  background: rgb(97.1176470588%, 97.1176470588%, 97.1176470588%);
   color: #0a0a0a;
 }
 
 tfoot {
-  background: rgb(241.3, 241.3, 241.3);
+  background: rgb(94.6274509804%, 94.6274509804%, 94.6274509804%);
   color: #0a0a0a;
 }
 
@@ -4012,14 +4007,14 @@ tbody td {
 
 tbody tr:nth-child(even) {
   border-bottom: 0;
-  background-color: rgb(241.3, 241.3, 241.3);
+  background-color: rgb(94.6274509804%, 94.6274509804%, 94.6274509804%);
 }
 
 table.unstriped tbody {
   background-color: #fefefe;
 }
 table.unstriped tbody tr {
-  border-bottom: 1px solid rgb(241.3, 241.3, 241.3);
+  border-bottom: 1px solid rgb(94.6274509804%, 94.6274509804%, 94.6274509804%);
   background-color: #fefefe;
 }
 
@@ -4047,16 +4042,16 @@ table.scroll {
 }
 
 table.hover thead tr:hover {
-  background-color: rgb(242.55, 242.55, 242.55);
+  background-color: rgb(95.1176470588%, 95.1176470588%, 95.1176470588%);
 }
 table.hover tfoot tr:hover {
-  background-color: rgb(236.2, 236.2, 236.2);
+  background-color: rgb(92.6274509804%, 92.6274509804%, 92.6274509804%);
 }
 table.hover tbody tr:hover {
-  background-color: rgb(248.9, 248.9, 248.9);
+  background-color: rgb(97.6078431373%, 97.6078431373%, 97.6078431373%);
 }
 table.hover:not(.unstriped) tr:nth-of-type(even):hover {
-  background-color: rgb(236.15, 236.15, 236.15);
+  background-color: rgb(92.6078431373%, 92.6078431373%, 92.6078431373%);
 }
 
 .table-scroll {
@@ -4136,7 +4131,7 @@ table.hover:not(.unstriped) tr:nth-of-type(even):hover {
 }
 
 .callout {
-  background-color: rgb(254.85, 254.85, 254.85);
+  background-color: rgb(99.9411764706%, 99.9411764706%, 99.9411764706%);
   color: #0a0a0a;
   position: relative;
   margin: 0 0 1rem 0;
@@ -4151,23 +4146,23 @@ table.hover:not(.unstriped) tr:nth-of-type(even):hover {
   margin-bottom: 0;
 }
 .callout.primary {
-  background-color: rgb(214.8186602871, 235.9894736842, 250.0313397129);
+  background-color: rgb(84.2426118773%, 92.5448916409%, 98.0515057698%);
   color: #0a0a0a;
 }
 .callout.secondary {
-  background-color: rgb(234.45, 234.45, 234.45);
+  background-color: rgb(91.9411764706%, 91.9411764706%, 91.9411764706%);
   color: #0a0a0a;
 }
 .callout.success {
-  background-color: rgb(225.45, 249.6, 234.45);
+  background-color: rgb(88.4117647059%, 97.8823529412%, 91.9411764706%);
   color: #0a0a0a;
 }
 .callout.warning {
-  background-color: rgb(255, 242.85, 216.75);
+  background-color: rgb(100%, 95.2352941176%, 85%);
   color: #0a0a0a;
 }
 .callout.alert {
-  background-color: rgb(247.35, 228, 225);
+  background-color: rgb(97%, 89.4117647059%, 88.2352941176%);
   color: #0a0a0a;
 }
 .callout.small {
@@ -4710,7 +4705,7 @@ table.hover:not(.unstriped) tr:nth-of-type(even):hover {
   color: #fefefe;
 }
 .tabs.primary > li > a:hover, .tabs.primary > li > a:focus {
-  background: rgb(21.85, 114.95, 176.7);
+  background: rgb(8.568627451%, 45.0784313725%, 69.2941176471%);
 }
 
 .tabs-title {
@@ -4728,7 +4723,7 @@ table.hover:not(.unstriped) tr:nth-of-type(even):hover {
 }
 .tabs-title > a:hover {
   background: #fefefe;
-  color: rgb(19.78, 104.06, 159.96);
+  color: rgb(7.7568627451%, 40.8078431373%, 62.7294117647%);
 }
 .tabs-title > a:focus, .tabs-title > a[aria-selected=true] {
   background: #e6e6e6;

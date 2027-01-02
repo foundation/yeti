@@ -1,4 +1,4 @@
-# [Foundation for Sites](https://foundationcss.com/f6/) (v6.9.0)
+# [Foundation for Sites](https://foundationcss.com/f6/) (v6.10.0)
 
 Foundation is the most advanced responsive front-end framework in the world. Quickly go from prototype to production, building sites or apps that work on any kind of device with Foundation. Includes layout constructs, like a fully customizable, responsive grid, commonly used JavaScript plugins, and full A11Y support.
 

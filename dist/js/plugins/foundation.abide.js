@@ -25,13 +25,12 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var jquery__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! jquery */ "jquery");
 /* harmony import */ var jquery__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(jquery__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _foundation_core_plugin__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./foundation.core.utils */ "./foundation.core");
-/* harmony import */ var _foundation_core_plugin__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_foundation_core_plugin__WEBPACK_IMPORTED_MODULE_1__);
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _classCallCheck(a, o) { if (!{}.isPrototypeOf.call(o.prototype, a)) throw new TypeError("Cannot call a class as a function"); }
 function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
 function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof t || !t) return t; for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o; throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value"); }
 function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
 function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
 function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
@@ -195,7 +194,7 @@ var Abide = /*#__PURE__*/function (_Plugin) {
   }, {
     key: "requiredCheck",
     value: function requiredCheck($el) {
-      if (!$el.attr('required')) return true;
+      if (!$el.is('[required]')) return true;
       var isGood = true;
       switch ($el[0].type) {
         case 'checkbox':
@@ -401,14 +400,31 @@ var Abide = /*#__PURE__*/function (_Plugin) {
     }
 
     /**
+     * Get the radio buttons or checkboxes that are validated together: the inputs sharing
+     * `groupName`, or `$el` alone when it has no name. An input without a name belongs to no group.
+     * @param {String} type - `radio` or `checkbox`
+     * @param {String} groupName - A string that specifies the name of the group
+     * @param {Object} [$el] - jQuery object of one input of the group
+     * @returns {Object} jQuery object with the inputs of the group
+     * @private
+     */
+  }, {
+    key: "_findGroup",
+    value: function _findGroup(type, groupName, $el) {
+      if (!groupName && $el) return $el;
+      return this.$element.find(":".concat(type, "[name=\"").concat(groupName, "\"]"));
+    }
+
+    /**
      * Remove CSS error classes etc from an entire radio button group
      * @param {String} groupName - A string that specifies the name of a radio button group
+     * @param {Object} [$el] - jQuery object of one radio button, used when it has no name
      *
      */
   }, {
     key: "removeRadioErrorClasses",
-    value: function removeRadioErrorClasses(groupName) {
-      var $els = this.$element.find(":radio[name=\"".concat(groupName, "\"]"));
+    value: function removeRadioErrorClasses(groupName, $el) {
+      var $els = this._findGroup('radio', groupName, $el);
       var $labels = this.findRadioLabels($els);
       var $formErrors = this.findFormError($els);
       if ($labels.length) {
@@ -426,12 +442,13 @@ var Abide = /*#__PURE__*/function (_Plugin) {
     /**
      * Remove CSS error classes etc from an entire checkbox group
      * @param {String} groupName - A string that specifies the name of a checkbox group
+     * @param {Object} [$el] - jQuery object of one checkbox, used when it has no name
      *
      */
   }, {
     key: "removeCheckboxErrorClasses",
-    value: function removeCheckboxErrorClasses(groupName) {
-      var $els = this.$element.find(":checkbox[name=\"".concat(groupName, "\"]"));
+    value: function removeCheckboxErrorClasses(groupName, $el) {
+      var $els = this._findGroup('checkbox', groupName, $el);
       var $labels = this.findCheckboxLabels($els);
       var $formErrors = this.findFormError($els);
       if ($labels.length) {
@@ -455,11 +472,11 @@ var Abide = /*#__PURE__*/function (_Plugin) {
     value: function removeErrorClasses($el) {
       // radios need to clear all of the els
       if ($el[0].type === 'radio') {
-        return this.removeRadioErrorClasses($el.attr('name'));
+        return this.removeRadioErrorClasses($el.attr('name'), $el);
       }
       // checkboxes need to clear all of the els
       else if ($el[0].type === 'checkbox') {
-        return this.removeCheckboxErrorClasses($el.attr('name'));
+        return this.removeCheckboxErrorClasses($el.attr('name'), $el);
       }
       var $label = this.findLabel($el);
       var $formError = this.findFormError($el);
@@ -506,10 +523,10 @@ var Abide = /*#__PURE__*/function (_Plugin) {
       }
       switch ($el[0].type) {
         case 'radio':
-          this.validateRadio($el.attr('name')) || failedValidators.push('required');
+          this.validateRadio($el.attr('name'), $el) || failedValidators.push('required');
           break;
         case 'checkbox':
-          this.validateCheckbox($el.attr('name')) || failedValidators.push('required');
+          this.validateCheckbox($el.attr('name'), $el) || failedValidators.push('required');
           // validateCheckbox() adds/removes error classes
           manageErrorClasses = false;
           break;
@@ -523,7 +540,7 @@ var Abide = /*#__PURE__*/function (_Plugin) {
           this.validateText($el) || failedValidators.push('pattern');
       }
       if (validator) {
-        var required = $el.attr('required') ? true : false;
+        var required = $el.is('[required]');
         validator.split(' ').forEach(function (v) {
           _this7.options.validators[v]($el, required, $el.parent()) || failedValidators.push(v);
         });
@@ -587,10 +604,12 @@ var Abide = /*#__PURE__*/function (_Plugin) {
         return true;
       }
       this.$inputs.each(function () {
-        // Only use one checkbox per group since validateCheckbox() iterates over all associated checkboxes
+        // Only use one checkbox per group since validateCheckbox() iterates over all associated checkboxes.
+        // A checkbox without a name belongs to no group and is always validated.
         if (jquery__WEBPACK_IMPORTED_MODULE_0___default()(this)[0].type === 'checkbox') {
-          if (jquery__WEBPACK_IMPORTED_MODULE_0___default()(this).attr('name') === checkboxGroupName) return true;
-          checkboxGroupName = jquery__WEBPACK_IMPORTED_MODULE_0___default()(this).attr('name');
+          var name = jquery__WEBPACK_IMPORTED_MODULE_0___default()(this).attr('name');
+          if (name && name === checkboxGroupName) return true;
+          checkboxGroupName = name;
         }
         acc.push(_this.validateInput(jquery__WEBPACK_IMPORTED_MODULE_0___default()(this)));
       });
@@ -642,20 +661,21 @@ var Abide = /*#__PURE__*/function (_Plugin) {
     /**
      * Determines whether or a not a radio input is valid based on whether or not it is required and selected. Although the function targets a single `<input>`, it validates by checking the `required` and `checked` properties of all radio buttons in its group.
      * @param {String} groupName - A string that specifies the name of a radio button group
+     * @param {Object} [$el] - jQuery object of one radio button, used when it has no name
      * @returns {Boolean} Boolean value depends on whether or not at least one radio input has been selected (if it's required)
      */
   }, {
     key: "validateRadio",
-    value: function validateRadio(groupName) {
+    value: function validateRadio(groupName, $el) {
       // If at least one radio in the group has the `required` attribute, the group is considered required
       // Per W3C spec, all radio buttons in a group should have `required`, but we're being nice
-      var $group = this.$element.find(":radio[name=\"".concat(groupName, "\"]"));
+      var $group = this._findGroup('radio', groupName, $el);
       var valid = false,
         required = false;
 
       // For the group to be required, at least one radio needs to be required
       $group.each(function (i, e) {
-        if (jquery__WEBPACK_IMPORTED_MODULE_0___default()(e).attr('required')) {
+        if (jquery__WEBPACK_IMPORTED_MODULE_0___default()(e).is('[required]')) {
           required = true;
         }
       });
@@ -674,15 +694,16 @@ var Abide = /*#__PURE__*/function (_Plugin) {
     /**
      * Determines whether or a not a checkbox input is valid based on whether or not it is required and checked. Although the function targets a single `<input>`, it validates by checking the `required` and `checked` properties of all checkboxes in its group.
      * @param {String} groupName - A string that specifies the name of a checkbox group
+     * @param {Object} [$el] - jQuery object of one checkbox, used when it has no name
      * @returns {Boolean} Boolean value depends on whether or not at least one checkbox input has been checked (if it's required)
      */
   }, {
     key: "validateCheckbox",
-    value: function validateCheckbox(groupName) {
+    value: function validateCheckbox(groupName, $el) {
       var _this9 = this;
       // If at least one checkbox in the group has the `required` attribute, the group is considered required
       // Per W3C spec, all checkboxes in a group should have `required`, but we're being nice
-      var $group = this.$element.find(":checkbox[name=\"".concat(groupName, "\"]"));
+      var $group = this._findGroup('checkbox', groupName, $el);
       var valid = false,
         required = false,
         minRequired = 1,
@@ -690,7 +711,7 @@ var Abide = /*#__PURE__*/function (_Plugin) {
 
       // For the group to be required, at least one checkbox needs to be required
       $group.each(function (i, e) {
-        if (jquery__WEBPACK_IMPORTED_MODULE_0___default()(e).attr('required')) {
+        if (jquery__WEBPACK_IMPORTED_MODULE_0___default()(e).is('[required]')) {
           required = true;
         }
       });
@@ -739,10 +760,10 @@ var Abide = /*#__PURE__*/function (_Plugin) {
   }, {
     key: "matchValidation",
     value: function matchValidation($el, validators, required) {
-      var _this10 = this;
+      var _this0 = this;
       required = required ? true : false;
       var clear = validators.split(' ').map(function (v) {
-        return _this10.options.validators[v]($el, required, $el.parent());
+        return _this0.options.validators[v]($el, required, $el.parent());
       });
       return clear.indexOf(false) === -1;
     }
@@ -882,7 +903,9 @@ Abide.defaults = {
     // From CommonRegexJS (@talyssonoc)
     // https://github.com/talyssonoc/CommonRegexJS/blob/e2901b9f57222bc14069dc8f0598d5f412555411/lib/commonregex.js#L76
     // For more restrictive URL Regexs, see https://mathiasbynens.be/demo/url-regex.
-    url: /^((?:(https?|ftps?|file|ssh|sftp):\/\/|www\d{0,3}[.]|[a-z0-9.\-]+[.][a-z]{2,4}\/)(?:[^\s()<>]+|\((?:[^\s()<>]+|(?:\([^\s()<>]+\)))*\))+(?:\((?:[^\s()<>]+|(?:\([^\s()<>]+\)))*\)|[^\s`!()\[\]{};:\'".,<>?\xab\xbb\u201c\u201d\u2018\u2019]))$/,
+    // Changed from the original: a repeated group must not hold a repeated character class,
+    // or an invalid URL takes twice as long to reject for each extra character (CVE-2020-26304).
+    url: /^((?:(https?|ftps?|file|ssh|sftp):\/\/|www\d{0,3}[.]|[a-z0-9.\-]+[.][a-z]{2,4}\/)(?:[^\s()<>]|\((?:[^\s()<>]|(?:\([^\s()<>]+\)))*\))+(?:\((?:[^\s()<>]|(?:\([^\s()<>]+\)))*\)|[^\s`!()\[\]{};:\'".,<>?\xab\xbb\u201c\u201d\u2018\u2019]))$/,
     // abc.de
     domain: /^([a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,8}$/,
     datetime: /^([0-2][0-9]{3})\-([0-1][0-9])\-([0-3][0-9])T([0-5][0-9])\:([0-5][0-9])\:([0-5][0-9])(Z|([\-\+]([0-1][0-9])\:00))$/,
@@ -962,6 +985,12 @@ module.exports = __WEBPACK_EXTERNAL_MODULE_jquery__;
 /******/ 		};
 /******/ 	
 /******/ 		// Execute the module function
+/******/ 		if (!(moduleId in __webpack_modules__)) {
+/******/ 			delete __webpack_module_cache__[moduleId];
+/******/ 			var e = new Error("Cannot find module '" + moduleId + "'");
+/******/ 			e.code = 'MODULE_NOT_FOUND';
+/******/ 			throw e;
+/******/ 		}
 /******/ 		__webpack_modules__[moduleId](module, module.exports, __webpack_require__);
 /******/ 	
 /******/ 		// Return the exports of the module
@@ -970,48 +999,40 @@ module.exports = __WEBPACK_EXTERNAL_MODULE_jquery__;
 /******/ 	
 /************************************************************************/
 /******/ 	/* webpack/runtime/compat get default export */
-/******/ 	!function() {
-/******/ 		// getDefaultExport function for compatibility with non-harmony modules
-/******/ 		__webpack_require__.n = function(module) {
-/******/ 			var getter = module && module.__esModule ?
-/******/ 				function() { return module['default']; } :
-/******/ 				function() { return module; };
-/******/ 			__webpack_require__.d(getter, { a: getter });
-/******/ 			return getter;
-/******/ 		};
-/******/ 	}();
+/******/ 	// getDefaultExport function for compatibility with non-harmony modules
+/******/ 	__webpack_require__.n = function(module) {
+/******/ 		var getter = module && module.__esModule ?
+/******/ 			function() { return module['default']; } :
+/******/ 			function() { return module; };
+/******/ 		__webpack_require__.d(getter, { a: getter });
+/******/ 		return getter;
+/******/ 	};
 /******/ 	
 /******/ 	/* webpack/runtime/define property getters */
-/******/ 	!function() {
-/******/ 		// define getter functions for harmony exports
-/******/ 		__webpack_require__.d = function(exports, definition) {
-/******/ 			for(var key in definition) {
-/******/ 				if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
-/******/ 					Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
-/******/ 				}
+/******/ 	// define getter/value functions for harmony exports
+/******/ 	__webpack_require__.d = function(exports, definition) {
+/******/ 		for(var key in definition) {
+/******/ 			if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
+/******/ 				Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
 /******/ 			}
-/******/ 		};
-/******/ 	}();
+/******/ 		}
+/******/ 	};
 /******/ 	
 /******/ 	/* webpack/runtime/hasOwnProperty shorthand */
-/******/ 	!function() {
-/******/ 		__webpack_require__.o = function(obj, prop) { return Object.prototype.hasOwnProperty.call(obj, prop); }
-/******/ 	}();
+/******/ 	__webpack_require__.o = function(obj, prop) { return Object.prototype.hasOwnProperty.call(obj, prop); };
 /******/ 	
 /******/ 	/* webpack/runtime/make namespace object */
-/******/ 	!function() {
-/******/ 		// define __esModule on exports
-/******/ 		__webpack_require__.r = function(exports) {
-/******/ 			if(typeof Symbol !== 'undefined' && Symbol.toStringTag) {
-/******/ 				Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
-/******/ 			}
-/******/ 			Object.defineProperty(exports, '__esModule', { value: true });
-/******/ 		};
-/******/ 	}();
+/******/ 	// define __esModule on exports
+/******/ 	__webpack_require__.r = function(exports) {
+/******/ 		if(typeof Symbol !== 'undefined' && Symbol.toStringTag) {
+/******/ 			Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
+/******/ 		}
+/******/ 		Object.defineProperty(exports, '__esModule', { value: true });
+/******/ 	};
 /******/ 	
 /************************************************************************/
 var __webpack_exports__ = {};
-// This entry need to be wrapped in an IIFE because it need to be isolated against other modules in the chunk.
+// This entry needs to be wrapped in an IIFE because it needs to be isolated against other modules in the chunk.
 !function() {
 /*!************************************************!*\
   !*** ./js/entries/plugins/foundation.abide.js ***!
@@ -1022,7 +1043,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   Foundation: function() { return /* reexport safe */ _foundation_core__WEBPACK_IMPORTED_MODULE_0__.Foundation; }
 /* harmony export */ });
 /* harmony import */ var _foundation_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./foundation.core */ "./foundation.core");
-/* harmony import */ var _foundation_core__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_foundation_core__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _foundation_abide__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../foundation.abide */ "./js/foundation.abide.js");
 
 
