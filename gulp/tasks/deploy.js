@@ -20,9 +20,10 @@ var CONFIG = require('../config.js');
 var CURRENT_VERSION = require('../../package.json').version;
 var NEXT_VERSION;
 
-gulp.task('deploy', gulp.series('deploy:prompt', 'deploy:version', 'deploy:dist', 'deploy:plugins', 'deploy:settings', 'deploy:commit', 'deploy:templates'));
+// deploy:settings is not part of these two tasks: see the note above it.
+gulp.task('deploy', gulp.series('deploy:prompt', 'deploy:version', 'deploy:dist', 'deploy:plugins', 'deploy:commit', 'deploy:templates'));
 
-gulp.task('deploy:prep', gulp.series('deploy:prompt', 'deploy:version', 'deploy:dist', 'deploy:plugins', 'deploy:settings'));
+gulp.task('deploy:prep', gulp.series('deploy:prompt', 'deploy:version', 'deploy:dist', 'deploy:plugins'));
 gulp.task('deploy:dist', gulp.series('sass:foundation', 'javascript:foundation', 'deploy:dist:clean', 'deploy:dist:files', 'deploy:dist:bundles'));
 gulp.task('deploy:plugins', gulp.series('deploy:plugins:sources', 'deploy:plugins:sourcemaps'));
 
@@ -143,6 +144,14 @@ gulp.task('deploy:plugins:sourcemaps', function () {
 });
 
 // Generates a settings file
+//
+// Run it by hand, and only after a change to the Sass variables. The file it
+// writes needs three corrections before it is committed:
+//   - put `@use "sass:color";` back above `@import 'util/util';`
+//   - put `@include add-foundation-colors;` back at the end of section 1
+//   - remove the section "Undefined" with `$primary-color: null;`
+// Without them the primary color is empty and the file does not compile.
+// bin/check-release.sh fails while one of them is missing.
 gulp.task('deploy:settings', function(done) {
   var options = {
     title: 'Foundation for Sites Settings',
@@ -166,11 +175,13 @@ gulp.task('deploy:settings', function(done) {
   octophant('./scss', options, done);
 });
 
-// Writes a commit with the changes to the version numbers
-gulp.task('deploy:commit', function() {
-  exec('git commit -am "Bump to version "' + NEXT_VERSION);
-  exec('git tag v' + NEXT_VERSION);
-  exec('git push origin develop --follow-tags');
+// Writes a commit with the changes to the version numbers, tags it and pushes
+// both. Version 6 is released from the v6 branch: develop is Yeti.
+gulp.task('deploy:commit', function(done) {
+  exec('git commit -am "chore: bump to version ' + NEXT_VERSION + '"');
+  exec('git tag -a v' + NEXT_VERSION + ' -m "v' + NEXT_VERSION + '"');
+  exec('git push origin v6 --follow-tags');
+  done();
 });
 
 // This part of the deploy process hasn't been tested! It should be done manually for now

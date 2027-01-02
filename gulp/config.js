@@ -29,6 +29,7 @@ module.exports = {
     'meteor-README.md',
     'package.js',
     'package.json',
+    'package.nuspec',
     'scss/foundation.scss',
     'scss/settings/_settings.scss'
   ],
