@@ -5,7 +5,8 @@
 # Usage: bash bin/check-release.sh
 # Exits 0 when every check passes, 1 when one does not (and names it).
 #
-# It changes nothing: it packs with --dry-run and only reads the gulp tasks.
+# It changes nothing in the repository: it packs with --dry-run, only reads
+# the gulp tasks, and tests bin/release.sh in a copy in a temporary folder.
 
 cd "$(dirname "$0")/.." || exit 1
 
@@ -88,13 +89,15 @@ grep -q '^@include add-foundation-colors;$' "$settings" || fail "$settings lacks
 grep -q '^\$primary-color: null' "$settings" && fail "$settings sets \$primary-color to null"
 
 # 5. The version bump reaches every file that names the version.
-#    dist/ is rebuilt by the release, docs/ is an archive.
+#    dist/ is rebuilt by the release, docs/ is an archive, and the Markdown
+#    files and bin/ name versions only in sentences. meteor-README.md is the
+#    one Markdown file that is bumped, and it is in the list.
 version=$(node -p 'require("./package.json").version')
 versioned=$(node -p 'require("./gulp/config.js").VERSIONED_FILES.join("\n")')
 while IFS= read -r file; do
   [ -z "$file" ] && continue
   echo "$versioned" | grep -qxF "$file" || fail "$file names version $version but is not in VERSIONED_FILES"
-done < <(git grep -lF "$version" -- . ':!dist' ':!docs' ':!yarn.lock')
+done < <(git grep -lF "$version" -- . ':!dist' ':!docs' ':!yarn.lock' ':!bin' ':!*.md')
 
 # 6. The build tools require only packages that package.json names.
 missing=$(node -e '
@@ -118,6 +121,42 @@ missing=$(node -e '
 ')
 if [ -n "$missing" ]; then
   while IFS= read -r line; do fail "$line"; done <<< "$missing"
+fi
+
+# 7. bin/release.sh refuses to start from the wrong place. The last three
+#    cases run in a copy of the repository in a temporary folder.
+refuses() { # name, words its message must hold, then the command
+  local name=$1 words=$2 out
+  shift 2
+  if out=$("$@" 2>&1); then
+    fail "bin/release.sh $name: it did not stop"
+  elif ! echo "$out" | grep -q "$words"; then
+    fail "bin/release.sh $name: its message lacks \"$words\""
+  fi
+}
+if [ ! -f bin/release.sh ]; then
+  fail "there is no bin/release.sh"
+else
+  refuses "without a version" "Usage:" bash bin/release.sh
+  refuses "with 6.10" "not a version" bash bin/release.sh 6.10
+  refuses "with the current version" "already" bash bin/release.sh "$version"
+  copy=$(mktemp -d)
+  if git clone -q . "$copy/repo" 2>/dev/null; then
+    cp bin/release.sh "$copy/repo/bin/release.sh"
+    git -C "$copy/repo" checkout -q -b elsewhere
+    refuses "on another branch" "released from v6" bash "$copy/repo/bin/release.sh" 99.0.0
+    git -C "$copy/repo" checkout -q v6
+    echo >> "$copy/repo/README.md"
+    refuses "with changes in the tree" "has changes" bash "$copy/repo/bin/release.sh" 99.0.0
+    git -C "$copy/repo" checkout -q -- README.md
+    if [ -z "$(git -C "$copy/repo" status --porcelain)" ]; then
+      git -C "$copy/repo" -c user.name=check -c user.email=check@localhost commit -q --allow-empty -m "test: ahead of origin"
+      refuses "ahead of origin" "not level with origin" bash "$copy/repo/bin/release.sh" 99.0.0
+    fi
+  else
+    fail "could not copy the repository to test bin/release.sh"
+  fi
+  rm -rf "$copy"
 fi
 
 if [ "$failed" -eq 0 ]; then

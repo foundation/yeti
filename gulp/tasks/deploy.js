@@ -27,7 +27,13 @@ gulp.task('deploy:prep', gulp.series('deploy:prompt', 'deploy:version', 'deploy:
 gulp.task('deploy:dist', gulp.series('sass:foundation', 'javascript:foundation', 'deploy:dist:clean', 'deploy:dist:files', 'deploy:dist:bundles'));
 gulp.task('deploy:plugins', gulp.series('deploy:plugins:sources', 'deploy:plugins:sourcemaps'));
 
+// bin/release.sh gives the version in RELEASE_VERSION, so nothing is asked.
 gulp.task('deploy:prompt', function(cb) {
+  if (process.env.RELEASE_VERSION) {
+    NEXT_VERSION = process.env.RELEASE_VERSION;
+    return cb();
+  }
+
   var rl = readline.createInterface({
     input: process.stdin,
     output: process.stdout
