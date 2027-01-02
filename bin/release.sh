@@ -151,7 +151,9 @@ Read the diff (git diff --stat, git diff -- . ':!dist'), then:
   npm publish --dry-run          # look at the file list: about 341 files
   npm publish                    # a release candidate: add --tag beta
 
-  gh release create v$version --title "Foundation v$version Release" --notes-file <your notes>
+  # Only after the push above. --verify-tag stops if the tag is not on GitHub;
+  # without it GitHub makes the tag itself, on the develop branch, which is Yeti.
+  gh release create v$version --verify-tag --title "Foundation v$version Release" --notes-file <your notes>
 
 Then the steps in RELEASING.md under "After the publish": the download
 ZIP ($zip), the website, Packagist and the security advisory.

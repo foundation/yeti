@@ -55,6 +55,8 @@ git tag -a v6.10.0 -m "v6.10.0"
 git push origin v6 --follow-tags
 ```
 
+The push starts two CI runs on the same commit, one for the branch and one for the tag. The BrowserStack job of the second run waits until the first one has ended.
+
 The tag has to be an annotated one (`-a`): `--follow-tags` does not push a lightweight tag. `yarn deploy` does the version, the build and these three commands in one go, without the checks.
 
 ## 5. Publish
@@ -66,9 +68,13 @@ npm publish
 
 Look at the file list of the dry run first: about 341 files, from `dist`, `js`, `scss`, `_vendor` and `assets`. A release candidate gets `--tag beta`, so that it does not become `latest`.
 
+Make the GitHub release only after the push in step 4. If the tag is not on GitHub yet, `gh release create` makes the tag itself, on the default branch. That branch is `develop`, which is Yeti, so the release and the tag would point at Yeti code. `--verify-tag` stops the command in that case.
+
 ```bash
-gh release create v6.10.0 --title "Foundation v6.10.0 Release" --notes-file <your notes>
+gh release create v6.10.0 --verify-tag --title "Foundation v6.10.0 Release" --notes-file <your notes>
 ```
+
+If a release was made too early: push the tag with `git push --force origin v6.10.0`, then run `gh release edit v6.10.0 --target v6`. The release stays published. This happened with 6.10.0.
 
 Packagist and Bower read the new tag on their own. Check after a few minutes that Packagist shows the version, for both package names:
 
@@ -77,9 +83,9 @@ Packagist and Bower read the new tag on their own. Check after a few minutes tha
 
 ## 6. After the publish
 
-- **Download ZIP.** The "Download Foundation" button on the installation page of the docs goes to `https://static.foundationcss.com/sites-css-latest`, which redirects to a ZIP file in storage. Replace that file with `.customizer/Foundation-Sites-CSS.zip`.
+- **Download ZIP.** The "Download Foundation" button on the installation page of the docs goes to `https://static.foundationcss.com/sites-css-latest`, which redirects to a ZIP file in storage. Replace that file with `.customizer/Foundation-Sites-CSS.zip`, and give the new file public read access: a replaced file does not keep the access of the old one. Then open the address in a private browser window. It must download the ZIP, not show "Access Denied".
 - **Website.** The docs at foundationcss.com/f6 hold a copy of the framework for their examples, and the installation page names the version in its CDN links. In the website repository, follow "After the 6.10.0 release" in `bin/f6/README.md`, then check that the CDN links on the live installation page answer.
-- **Security fix.** Set the fixed version on the GitHub security advisory, so that scanners stop reporting it.
+- **Security fix.** When a release fixes a published advisory, set the fixed version on it, so that scanners stop reporting it. An advisory in the GitHub Advisory Database is changed with "Suggest improvements for this advisory" on its page, which opens a pull request for GitHub to review.
 - **Announcement.** For 6.10.0: a comment on the pinned issue "Foundation for Sites is becoming Yeti".
 
 ## No longer part of a release

@@ -159,6 +159,15 @@ else
   rm -rf "$copy"
 fi
 
+# 8. The GitHub release is made from a tag that is already on GitHub. Without
+# --verify-tag, "gh release create" makes a missing tag itself, on the default
+# branch, and that branch is Yeti. It happened with 6.10.0.
+for file in bin/release.sh RELEASING.md; do
+  if grep 'gh release create' "$file" | grep -qv -- '--verify-tag'; then
+    fail "$file: a \"gh release create\" line has no --verify-tag"
+  fi
+done
+
 if [ "$failed" -eq 0 ]; then
   echo "OK: the package, the deploy task and the build tools are ready for a release"
 fi
